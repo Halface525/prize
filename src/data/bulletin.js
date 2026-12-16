@@ -18,6 +18,48 @@
 /** kind: "notice"（公告） | "dispatch"（通讯，含谈话记录与介绍） */
 export const bulletins = [
   {
+    // 第 9–13 期一并补记（迟延，见各期开奖记录备注）。date 仍取各自应公示日，
+    // 与第 7、8 期同一存法：期次按应公示日归档，迟延在正文里写明。
+    id: "2026-12-12-round-13-vacant",
+    kind: "notice",
+    date: "2026-12-12",
+    title: "第 13 期评选结束公告",
+    titleEn: "Notice: round 13 closed",
+    file: "content/bulletin/2026-12-12-round-13-vacant.md",
+  },
+  {
+    id: "2026-12-05-round-12-vacant",
+    kind: "notice",
+    date: "2026-12-05",
+    title: "第 12 期评选结束公告",
+    titleEn: "Notice: round 12 closed",
+    file: "content/bulletin/2026-12-05-round-12-vacant.md",
+  },
+  {
+    id: "2026-11-28-round-11-vacant",
+    kind: "notice",
+    date: "2026-11-28",
+    title: "第 11 期评选结束公告",
+    titleEn: "Notice: round 11 closed",
+    file: "content/bulletin/2026-11-28-round-11-vacant.md",
+  },
+  {
+    id: "2026-11-21-round-10-vacant",
+    kind: "notice",
+    date: "2026-11-21",
+    title: "第 10 期评选结束公告",
+    titleEn: "Notice: round 10 closed",
+    file: "content/bulletin/2026-11-21-round-10-vacant.md",
+  },
+  {
+    id: "2026-11-14-round-9-vacant",
+    kind: "notice",
+    date: "2026-11-14",
+    title: "第 9 期评选结束公告",
+    titleEn: "Notice: round 9 closed",
+    file: "content/bulletin/2026-11-14-round-9-vacant.md",
+  },
+  {
     // 第 8 期。正文落款是实际发出的 11-13，而 date 记该期公示日 11-07 ——
     // 与第 7 期同一存法：期次按应公示日归档，迟延在正文里写明。
     id: "2026-11-07-round-8-award",

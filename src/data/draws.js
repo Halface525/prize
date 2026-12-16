@@ -18,6 +18,81 @@ import { domains } from "./domains.js";
 
 export const draws = [
   {
+    id: "2026-12-12",
+    period: 13,
+    date: "2026-12-12",
+
+    // 第 1 期开奖后账户归零，之后未再存入 —— 本期空缺，与「奖金为零」是两件独立的事。
+    pool: 0,
+    perWinner: 0,
+    balanceAfter: 0,
+
+    file: "content/draws/2026-12-12.md",
+
+    // 空缺：本期无人获奖，数组留空即可。
+    winners: [],
+  },
+  {
+    id: "2026-12-05",
+    period: 12,
+    date: "2026-12-05",
+
+    // 第 1 期开奖后账户归零，之后未再存入 —— 本期空缺，与「奖金为零」是两件独立的事。
+    pool: 0,
+    perWinner: 0,
+    balanceAfter: 0,
+
+    file: "content/draws/2026-12-05.md",
+
+    // 空缺：本期无人获奖，数组留空即可。
+    winners: [],
+  },
+  {
+    id: "2026-11-28",
+    period: 11,
+    date: "2026-11-28",
+
+    // 第 1 期开奖后账户归零，之后未再存入 —— 本期空缺，与「奖金为零」是两件独立的事。
+    pool: 0,
+    perWinner: 0,
+    balanceAfter: 0,
+
+    file: "content/draws/2026-11-28.md",
+
+    // 空缺：本期无人获奖，数组留空即可。
+    winners: [],
+  },
+  {
+    id: "2026-11-21",
+    period: 10,
+    date: "2026-11-21",
+
+    // 第 1 期开奖后账户归零，之后未再存入 —— 本期空缺，与「奖金为零」是两件独立的事。
+    pool: 0,
+    perWinner: 0,
+    balanceAfter: 0,
+
+    file: "content/draws/2026-11-21.md",
+
+    // 空缺：本期无人获奖，数组留空即可。
+    winners: [],
+  },
+  {
+    id: "2026-11-14",
+    period: 9,
+    date: "2026-11-14",
+
+    // 第 1 期开奖后账户归零，之后未再存入 —— 本期空缺，与「奖金为零」是两件独立的事。
+    pool: 0,
+    perWinner: 0,
+    balanceAfter: 0,
+
+    file: "content/draws/2026-11-14.md",
+
+    // 空缺：本期无人获奖，数组留空即可。
+    winners: [],
+  },
+  {
     id: "2026-11-07",
     period: 8,
     date: "2026-11-07",
