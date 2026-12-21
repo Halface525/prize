@@ -11,10 +11,10 @@
  */
 export const fund = {
   // 2026-12-16 存入 ¥50，用于第 14 期（12-18 评选，12-19 公示）。
-  // 开奖后按第十一条归零：届时把 balance 改回 0，并在该期 draws 条目里记 pool: 50。
+  // 第 14 期空缺；经委员会决定余额不清零，¥50 保留并结转至第 15 期（2026-12-21 记）。
   balance: 50,
   currencyMark: "¥",
-  updatedAt: "2026-12-16",
+  updatedAt: "2026-12-21",
   source: "全部来源于 halface 的个人储蓄。",
   sourceEn: "Funded entirely from the personal savings of halface.",
   policy: "本奖不接受任何社会捐助。",
