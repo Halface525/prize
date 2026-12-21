@@ -18,6 +18,16 @@
 /** kind: "notice"（公告） | "dispatch"（通讯，含谈话记录与介绍） */
 export const bulletins = [
   {
+    // 第 14 期空缺，2026-12-21 补记（应公示 12-19，迟延二日，见开奖记录备注）。
+    // date 仍取应公示日，与第 7–13 期同一存法：期次按应公示日归档，迟延在正文里写明。
+    id: "2026-12-19-round-14-vacant",
+    kind: "notice",
+    date: "2026-12-19",
+    title: "第 14 期评选结束公告",
+    titleEn: "Notice: round 14 closed",
+    file: "content/bulletin/2026-12-19-round-14-vacant.md",
+  },
+  {
     // 第 9–13 期一并补记（迟延，见各期开奖记录备注）。date 仍取各自应公示日，
     // 与第 7、8 期同一存法：期次按应公示日归档，迟延在正文里写明。
     id: "2026-12-12-round-13-vacant",

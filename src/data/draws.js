@@ -18,6 +18,22 @@ import { domains } from "./domains.js";
 
 export const draws = [
   {
+    id: "2026-12-19",
+    period: 14,
+    date: "2026-12-19",
+
+    // 本期开奖时账户余额 ¥50（2026-12-16 存入）；本期空缺、无奖金支出，
+    // 经委员会决定余额不清零，¥50 保留并结转至第 15 期 —— 与「本期空缺」是两件独立的事。
+    pool: 50,
+    perWinner: 0,
+    balanceAfter: 50,
+
+    file: "content/draws/2026-12-19.md",
+
+    // 空缺：本期无人获奖，数组留空即可。
+    winners: [],
+  },
+  {
     id: "2026-12-12",
     period: 13,
     date: "2026-12-12",
