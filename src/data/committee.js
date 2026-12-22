@@ -36,9 +36,9 @@ export const committee = [
     sinceEn: "19 September 2026",
   },
   {
-    id: "hajixian",
-    name: "哈基仙",
-    nameEn: "Hajixian",
+    id: "shudaonan",
+    name: "鼠道难",
+    nameEn: "Shu Daonan",
     role: "委员",
     roleEn: "Member",
     term: "长期",
