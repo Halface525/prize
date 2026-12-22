@@ -21,8 +21,9 @@ export const bulletins = [
     id: "2026-12-22-wp-interest-is-all-you-need",
     kind: "dispatch",
     date: "2026-12-22",
-    title: "工作论文 WP-HF-2026-01：兴趣就是你所需要的一切——AI 时代的内卷贬值、有趣升值与探索的回归",
-    titleEn: "Working Paper WP-HF-2026-01: Interest Is All You Need: On the Depreciation of Involution and the Revaluation of the Interesting in the Age of Artificial Intelligence",
+    // 通讯标题只取主标题，不带论文副标题（破折号 / 冒号后半段）
+    title: "工作论文 WP-HF-2026-01：兴趣就是你所需要的一切",
+    titleEn: "Working Paper WP-HF-2026-01: Interest Is All You Need",
     file: "content/bulletin/2026-12-22-wp-interest-is-all-you-need.md",
   },
   {

@@ -105,8 +105,11 @@ def main():
                 continue
             copies.append((png, assets_root / lang / png.name))
 
-    title_zh = f"工作论文 {args.paper_id}：{meta['title']['zh']}"
-    title_en = f"Working Paper {args.paper_id}: {meta['title']['en']}"
+    # 通讯标题只取主标题：去掉副标题（中文用「——」分隔，英文用第一个 ": " 分隔）
+    main_zh = meta["title"]["zh"].split("——", 1)[0].strip()
+    main_en = meta["title"]["en"].split(": ", 1)[0].strip()
+    title_zh = f"工作论文 {args.paper_id}：{main_zh}"
+    title_en = f"Working Paper {args.paper_id}: {main_en}"
     entry = (
         "  {\n"
         f"    id: {js_string(bid)},\n"
