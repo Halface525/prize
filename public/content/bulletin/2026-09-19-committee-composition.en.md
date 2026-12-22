@@ -7,7 +7,7 @@ On 18 September 2026 the Committee issued letters of appointment to two candidat
 The two new members are published as:
 
 - Anonymous
-- Hajixian
+- Shu Daonan
 
 Both have asked to be published under a pseudonym. Under Article 34, the Prize does not disclose their identities.
 

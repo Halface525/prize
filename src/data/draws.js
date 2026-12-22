@@ -167,8 +167,8 @@ export const draws = [
     // 计量在列表里各重复三遍，读起来像三个人分别得了同一个奖。
     winners: [
       {
-        name: "半面、哈基仙、匿名者",
-        nameEn: "Halface, HA Jixian, NI Mingzhe",
+        name: "半面、鼠道难、匿名者",
+        nameEn: "Halface, SHU Daonan, NI Mingzhe",
         domainId: "expression",
         award: "接话型友谊奖",
         awardEn: "Reply-Maintained Friendship Prize",
