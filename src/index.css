@@ -385,6 +385,14 @@ body {
   border-radius: 2px;
 }
 
+/* 工作论文（公报 · 通讯）里的 KaTeX 公式：长公式在窄屏可横向滚动，不撑破栏宽 */
+.charter-body .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5rem 0;
+  margin: 1.25rem 0;
+}
+
 .charter-body ul,
 .charter-body ol {
   margin-left: 1.5rem;

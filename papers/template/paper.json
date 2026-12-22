@@ -1,0 +1,10 @@
+{
+  "id": "WP-HF-YYYY-NN",
+  "slug": "paper-slug-kebab-case",
+  "langs": ["zh", "en"],
+  "title": {
+    "zh": "中文标题",
+    "en": "English Title"
+  },
+  "date": "YYYY-MM"
+}

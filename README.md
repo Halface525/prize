@@ -187,6 +187,12 @@ public/content/bulletin/2026-09-25-something.en.md    # 英文
 
 栏目做成**只有公告也完全成立**的形态。通讯要真写（约人、提问、整理），没把握时不要承诺频率。
 
+## 工作论文（公报 · 通讯）
+
+委员会的工作论文放在 **`papers/`**，每篇一个 `WP-HF-YYYY-NN` 目录，共享版式、构建与发布脚本统一维护，规范见 [`papers/README.md`](papers/README.md)。
+
+发布到「公报 · 通讯」用 `papers/publish.py`：它把中英两版 md 转成站点正文、把图和 PDF 拷到 `public/content/bulletin/<id>/`，并打印要粘进 `src/data/bulletin.js` 的 `dispatch` 条目。正文里的 `$...$` / `$$...$$` 由 `MarkdownBody` 的 `remark-math` + `rehype-katex` 渲染（KaTeX 样式本地打包，不走 CDN）。
+
 ## 章程锚点
 
 章程的每一章、每一条都有锚点 id，供全站「依据章程第X条」这类说法精确跳转：
@@ -316,7 +322,7 @@ GitHub Pages 在中国大陆访问不稳定。这不影响申请——**申请�
 
 ## 待补素材
 
-- **`public/og.png`** —— 微信分享卡（1200×630），已生成。源文件在 `scripts/og-card.html`，
+- **`public/og.png`** —— 微信分享卡（1200×630），已生成。源文件在 `design/og-card/og-card.html`，
   改动后用无头 Chrome 重新截图即可（命令见该文件头部的注释）。微信不执行 JS，
   分享预览必须是静态图。同一张图也可以用作 GitHub 仓库的
   Social preview（Settings 页顶部），但那是两个不同的地方。
@@ -327,7 +333,7 @@ GitHub Pages 在中国大陆访问不稳定。这不影响申请——**申请�
   > `index.html` 里的 `og:image` 必须是**绝对**网址——爬虫不会相对当前页面解析，
   > 写成 `./og.png` 的后果是图**根本不出现**，同样不报错。换域名时要跟着改。
 
-  早期那版米色稿留在 `scripts/og-card.v1.html`，未使用，仅作备份。
+  早期那版米色稿留在 `design/og-card/og-card.v1.html`，未使用，仅作备份。
 - **hero 的金色飘带**目前是内联 SVG 占位（`src/components/HeroCard.jsx`），
   要更接近参考站可以换成位图。
 
