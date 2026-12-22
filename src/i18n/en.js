@@ -51,11 +51,8 @@ The Committee holds that interesting is the one quality that cannot be optimised
 **On the Committee.** The Prize was founded by one person, and the Committee began as that person alone. One person opposing meritocracy is like one person opposing the weather.`,
     originClosing: "do something interesting.",
 
+    // 只有领域页的表头小标签还在用这一节；首页的领域卡片已移除
     domainsEyebrow: "Domains",
-    domainsTitle: "Seven Domains and a Special Prize",
-    domainsDesc:
-      "The domains are set at the level of the Charter and may not be added to, removed, merged or renamed except by the amendment procedure of Chapter 7. Individual awards are unrestricted and are created freely by the Committee at each drawing.",
-    viewAllAwards: "View all awards →",
     latestEyebrow: "Latest",
     latestTitle: "Most recent drawing",
     viewAllDraws: "Archive of past drawings →",
