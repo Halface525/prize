@@ -50,11 +50,8 @@ export const zh = {
 **关于委员会。** 本奖由一个人设立，委员会最初也只有一人。一个人反对优绩主义，就像一个人反对天气。`,
     originClosing: "do something interesting.",
 
+    // 只有领域页的表头小标签还在用这一节；首页的领域卡片已移除
     domainsEyebrow: "领域",
-    domainsTitle: "七个领域与特别奖",
-    domainsDesc:
-      "领域为章程级设置，非经章程修改程序不得增减。具体奖项不设限制，由委员会每期开奖时自由创设。",
-    viewAllAwards: "查看全部奖项 →",
     latestEyebrow: "最新",
     latestTitle: "最新一期开奖",
     viewAllDraws: "历期开奖档案 →",

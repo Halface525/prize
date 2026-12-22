@@ -5,17 +5,26 @@ import { FundPanel } from "../components/FundPanel";
 import { Countdown } from "../components/Countdown";
 import { SectionHeading } from "../components/SectionHeading";
 import { MarkdownBody } from "../components/MarkdownBody";
-import { DomainCard } from "../components/DomainCard";
 import { DrawRecord } from "../components/DrawRecord";
 import { GoldButton } from "../components/GoldButton";
 import { RecentUpdates } from "../components/RecentUpdates";
-import { domains } from "../data/domains";
 import { latestDraw } from "../data/draws";
 import { site } from "../data/site";
 import { useArticle } from "../hooks/useArticle";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useI18n, localizedPath } from "../i18n";
 
+/**
+ * 首页模块顺序：
+ *   Hero → 奖金账户 + 倒计时 → 最新一期 → 最近动态 → 缘起 → 申请入口
+ *
+ * 先给「这是什么、现在什么状态」（标语、余额、倒计时），再给「最近发生了什么」
+ * （两条记录挨在一起，不再被缘起隔开），然后才是「为什么设这个奖」的立场长文，
+ * 最后用缘起那句收尾接到申请。
+ *
+ * 领域卡片（七个领域与特别奖）不在首页 —— 主导航「奖项」就是它的完整版，
+ * 首页再铺一遍九张卡只重复内容、徒增篇幅。
+ */
 export function HomePage() {
   useDocumentTitle(null);
   const { lang, t } = useI18n();
@@ -50,51 +59,6 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* ── 缘起 ─────────────────────────────── */}
-      <section className="mt-20">
-        <SectionHeading eyebrow={t.home.originEyebrow} title={t.home.originTitle} />
-
-        <div
-          className="mt-8 rounded-2xl border px-6 py-8 sm:px-10 sm:py-10"
-          style={{ borderColor: "var(--line)", background: "var(--cream)" }}
-        >
-          <MarkdownBody>{t.home.origin}</MarkdownBody>
-
-          {/* 收尾换成人的声音：全站唯一一处不是公文腔 */}
-          <p
-            className="font-display mt-10 border-t pt-8 text-center text-xl italic text-[var(--muted)]"
-            style={{ borderColor: "var(--line)" }}
-          >
-            {t.home.originClosing}
-          </p>
-        </div>
-      </section>
-
-      {/* ── 七领域 ───────────────────────────── */}
-      <section className="mt-20">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionHeading
-            eyebrow={t.home.domainsEyebrow}
-            title={t.home.domainsTitle}
-            description={t.home.domainsDesc}
-          />
-          <Link
-            to="/domains"
-            className="font-sans shrink-0 text-[13px] transition-opacity hover:opacity-60"
-            style={{ color: "var(--gold)" }}
-          >
-            {t.home.viewAllAwards}
-          </Link>
-        </div>
-
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {domains.map((d) => (
-            // 首页是窄卡片（三列），预览少放一个奖项名，免得每张卡都拖很高
-            <DomainCard key={d.id} domain={d} maxAwards={3} />
-          ))}
-        </div>
-      </section>
-
       {/* ── 最新一期 ─────────────────────────── */}
       {latest && (
         <section className="mt-20">
@@ -120,8 +84,7 @@ export function HomePage() {
       )}
 
       {/* ── 最近动态 ─────────────────────────── */}
-      {/* 静态摘要列表，不是轮播。排除「最新一期」已经整块展示的那期，免得重复。
-          放在「最新一期」之后而不是 hero 正下方 —— 余额与倒计时要留在首屏。 */}
+      {/* 静态摘要列表，不是轮播。排除「最新一期」已经整块展示的那期，免得重复。 */}
       {latest && (
         <section className="mt-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -139,6 +102,26 @@ export function HomePage() {
           </div>
         </section>
       )}
+
+      {/* ── 缘起 ─────────────────────────────── */}
+      <section className="mt-20">
+        <SectionHeading eyebrow={t.home.originEyebrow} title={t.home.originTitle} />
+
+        <div
+          className="mt-8 rounded-2xl border px-6 py-8 sm:px-10 sm:py-10"
+          style={{ borderColor: "var(--line)", background: "var(--cream)" }}
+        >
+          <MarkdownBody>{t.home.origin}</MarkdownBody>
+
+          {/* 收尾换成人的声音：全站唯一一处不是公文腔 */}
+          <p
+            className="font-display mt-10 border-t pt-8 text-center text-xl italic text-[var(--muted)]"
+            style={{ borderColor: "var(--line)" }}
+          >
+            {t.home.originClosing}
+          </p>
+        </div>
+      </section>
 
       {/* ── 申请入口 ─────────────────────────── */}
       <section className="mt-20">
