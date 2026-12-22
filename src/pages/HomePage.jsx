@@ -8,6 +8,7 @@ import { MarkdownBody } from "../components/MarkdownBody";
 import { DomainCard } from "../components/DomainCard";
 import { DrawRecord } from "../components/DrawRecord";
 import { GoldButton } from "../components/GoldButton";
+import { RecentUpdates } from "../components/RecentUpdates";
 import { domains } from "../data/domains";
 import { latestDraw } from "../data/draws";
 import { site } from "../data/site";
@@ -114,6 +115,27 @@ export function HomePage() {
             >
               {t.home.viewAllDraws}
             </Link>
+          </div>
+        </section>
+      )}
+
+      {/* ── 最近动态 ─────────────────────────── */}
+      {/* 静态摘要列表，不是轮播。排除「最新一期」已经整块展示的那期，免得重复。
+          放在「最新一期」之后而不是 hero 正下方 —— 余额与倒计时要留在首屏。 */}
+      {latest && (
+        <section className="mt-20">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <SectionHeading eyebrow={t.home.recentEyebrow} title={t.home.recentTitle} />
+            <Link
+              to="/bulletin"
+              className="font-sans shrink-0 text-[13px] transition-opacity hover:opacity-60"
+              style={{ color: "var(--gold)" }}
+            >
+              {t.home.recentViewAll}
+            </Link>
+          </div>
+          <div className="mt-8">
+            <RecentUpdates excludeDrawId={latest.id} limit={6} />
           </div>
         </section>
       )}
