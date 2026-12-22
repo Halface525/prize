@@ -46,7 +46,7 @@ The Committee does not define "interesting." It states only what is not:
 
 The Committee holds that interesting is the one quality that cannot be optimised. You may deliberately use less AI, or deliberately eat in the canteen more often — the Committee does not check, and does not mark you down for it. It is only that people who do so tend not to win.
 
-**On money.** The prize comes entirely from the personal savings of halface. The Committee accumulates no capital, conducts no investment, and returns the account to zero after every drawing. The explanation: money left in an account does not become more interesting.
+**On money.** The prize comes entirely from the personal savings of Halface. The Committee accumulates no capital, conducts no investment, and returns the account to zero after every drawing. The explanation: money left in an account does not become more interesting.
 
 **On the Committee.** The Prize was founded by one person, and the Committee began as that person alone. One person opposing meritocracy is like one person opposing the weather.`,
     originClosing: "do something interesting.",
@@ -230,7 +230,7 @@ The Committee does not publish its deliberations, and is under no duty to give r
 **7. Withdrawal.** An applicant may withdraw at any time before the drawing. Withdrawal is not possible after the drawing — by then the record has entered the archive.`,
     noDonationTitle: "No donations accepted",
     noDonationBefore:
-      "The prize is funded entirely from the personal savings of halface. This prize",
+      "The prize is funded entirely from the personal savings of Halface. This prize",
     noDonationStrong: "accepts no donation from any source",
     noDonationAfter:
       " and maintains no channel for receiving funds. Any fundraising conducted under the name of the Halface Prize has nothing to do with it.",
@@ -239,7 +239,7 @@ The Committee does not publish its deliberations, and is under no duty to give r
   footer: {
     subtitle: "HALFACE PRIZE · 半面奖",
     blurb:
-      "Founded by halface as an individual. Affiliated with no government, company, university or international organisation.",
+      "Founded by Halface as an individual. Affiliated with no government, company, university or international organisation.",
     menu: "Menu",
     contact: "Contact",
     mailOnly: "Applications are accepted by email only",
