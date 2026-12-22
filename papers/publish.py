@@ -65,7 +65,13 @@ def make_site_markdown(dist_md: str, paper_id: str, bulletin_id: str, lang: str)
     body = body.rstrip("\n") + "\n\n---\n\n" + ATTACHMENT[lang].format(
         text_id=paper_id, bid=bulletin_id, lang=lang
     )
-    return body
+    # 论文编号与「工作论文」字样不进站点标题（标题只显示主标题），放在摘要正上方
+    kicker = (
+        f"**半面奖评选委员会 · 工作论文\u3000{paper_id}**"
+        if lang == "zh"
+        else f"**Halface Prize Selection Committee · Working Paper\u3000{paper_id}**"
+    )
+    return kicker + "\n\n" + body
 
 
 def main():
@@ -105,11 +111,10 @@ def main():
                 continue
             copies.append((png, assets_root / lang / png.name))
 
-    # 通讯标题只取主标题：去掉副标题（中文用「——」分隔，英文用第一个 ": " 分隔）
-    main_zh = meta["title"]["zh"].split("——", 1)[0].strip()
-    main_en = meta["title"]["en"].split(": ", 1)[0].strip()
-    title_zh = f"工作论文 {args.paper_id}：{main_zh}"
-    title_en = f"Working Paper {args.paper_id}: {main_en}"
+    # 通讯标题只显示论文主标题：不带「工作论文 + 编号」前缀，也不带副标题
+    # （中文副标题用「——」分隔，英文用第一个 ": " 分隔）
+    title_zh = meta["title"]["zh"].split("——", 1)[0].strip()
+    title_en = meta["title"]["en"].split(": ", 1)[0].strip()
     entry = (
         "  {\n"
         f"    id: {js_string(bid)},\n"

@@ -21,9 +21,9 @@ export const bulletins = [
     id: "2026-12-22-wp-interest-is-all-you-need",
     kind: "dispatch",
     date: "2026-12-22",
-    // 通讯标题只取主标题，不带论文副标题（破折号 / 冒号后半段）
-    title: "工作论文 WP-HF-2026-01：兴趣就是你所需要的一切",
-    titleEn: "Working Paper WP-HF-2026-01: Interest Is All You Need",
+    // 通讯标题只显示论文主标题：不带编号前缀，也不带副标题
+    title: "有趣是你所需要的一切",
+    titleEn: "Interest Is All You Need",
     file: "content/bulletin/2026-12-22-wp-interest-is-all-you-need.md",
   },
   {
