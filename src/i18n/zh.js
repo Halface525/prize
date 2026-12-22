@@ -58,6 +58,11 @@ export const zh = {
     latestEyebrow: "最新",
     latestTitle: "最新一期开奖",
     viewAllDraws: "历期开奖档案 →",
+    recentEyebrow: "近况",
+    recentTitle: "最近动态",
+    recentKindDraw: "开奖",
+    recentAwardSep: "、",
+    recentViewAll: "查看全部公报 →",
     ctaEyebrow: "申请",
     ctaTitle: "本奖采申请制",
     ctaDesc:

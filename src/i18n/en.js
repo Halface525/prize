@@ -59,6 +59,11 @@ The Committee holds that interesting is the one quality that cannot be optimised
     latestEyebrow: "Latest",
     latestTitle: "Most recent drawing",
     viewAllDraws: "Archive of past drawings →",
+    recentEyebrow: "Recent",
+    recentTitle: "Latest updates",
+    recentKindDraw: "Drawing",
+    recentAwardSep: ", ",
+    recentViewAll: "All gazette notices →",
     ctaEyebrow: "Application",
     ctaTitle: "This prize is by application",
     ctaDesc:
