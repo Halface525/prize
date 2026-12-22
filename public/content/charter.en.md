@@ -6,7 +6,7 @@
 
 **Article 1 (Name)** This prize is named the Halface Prize, 「半面奖」 in Chinese, hereafter "the Prize."
 
-**Article 2 (Establishment)** The Prize is established by halface as an individual. The Prize is affiliated with no government, company, university, political party, religious body or international organisation, and receives funding or direction from none of them.
+**Article 2 (Establishment)** The Prize is established by Halface as an individual. The Prize is affiliated with no government, company, university, political party, religious body or international organisation, and receives funding or direction from none of them.
 
 **Article 3 (Purpose)** The Prize rewards the developer in the internet industry with the lowest rate of artificial-intelligence use; the university student with the least screen time; the person who has eaten in the canteens of the University of Electronic Science and Technology of China more times than anyone else; and any person, animal, artificial intelligence or object that displays an equally interesting quality in daily life.
 
@@ -20,7 +20,7 @@
 
 ## Chapter 2 — The Prize
 
-**Article 7 (Source)** The prize money comes entirely from the personal savings of halface.
+**Article 7 (Source)** The prize money comes entirely from the personal savings of Halface.
 
 **Article 8 (No donations)** The Prize accepts no donation, sponsorship, gift, matching contribution or financial support of any kind. The Prize maintains no channel for receiving funds. Any fundraising conducted under the name of the Halface Prize has nothing to do with the Prize.
 

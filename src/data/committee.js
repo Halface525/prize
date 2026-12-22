@@ -14,7 +14,9 @@
 export const committee = [
   {
     id: "halface",
-    name: "halface",
+    // 中文一格统一用「半面」，英文一格统一用「Halface」
+    name: "半面",
+    nameEn: "Halface",
     role: "设立人 · 委员",
     roleEn: "Founder · Member",
     term: "长期",

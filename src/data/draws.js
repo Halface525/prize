@@ -168,7 +168,7 @@ export const draws = [
     winners: [
       {
         name: "半面、哈基仙、匿名者",
-        nameEn: "BAN Mian, HA Jixian, NI Mingzhe",
+        nameEn: "Halface, HA Jixian, NI Mingzhe",
         domainId: "expression",
         award: "接话型友谊奖",
         awardEn: "Reply-Maintained Friendship Prize",
@@ -273,7 +273,8 @@ export const draws = [
     // award 则相反，是当时实际授予的奖项名，照实记录（章程第三十三条：记录不予修改）。
     winners: [
       {
-        name: "halface",
+        name: "半面",
+        nameEn: "Halface",
         domainId: "labor",
         award: "无报酬职务奖",
         awardEn: "Unpaid Post Prize",
