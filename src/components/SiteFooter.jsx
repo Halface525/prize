@@ -16,9 +16,8 @@ export function SiteFooter() {
         <div className="flex flex-col gap-10 sm:flex-row sm:items-start sm:justify-between">
           {/* 签名式站点标记 */}
           <div>
-            <div className="font-display text-4xl font-bold italic tracking-wide">
-              {lang === "zh" ? "半面" : "Halface"}
-            </div>
+            {/* 页脚签名中英文页一律用 Halface，不随语言切换 */}
+            <div className="font-display text-4xl font-bold italic tracking-wide">Halface</div>
             <div className="font-sans mt-2 text-[11px] font-medium tracking-[0.3em] text-white/50">
               {t.footer.subtitle}
             </div>
