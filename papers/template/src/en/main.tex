@@ -1,0 +1,70 @@
+% !TEX program = xelatex
+% ============================================================================
+%  Halface Prize Working Paper — English edition template
+%
+%  Copy papers/template to papers/WP-HF-YYYY-NN, fill in paper.json and the
+%  metadata block below, mirror the Chinese source in src/zh/main.tex, then:
+%      python papers/build.py WP-HF-YYYY-NN
+%
+%  Layout lives entirely in papers/shared/halface-paper.sty — do not restyle.
+% ============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[en]{../../../shared/halface-paper}
+
+% ---- CJK support for the Chinese abstract and proper names -----------------
+\usepackage{xeCJK}
+\setCJKmainfont[AutoFakeBold=2.2, BoldFont=SimHei, ItalicFont=KaiTi,
+  BoldItalicFont=SimHei]{SimSun}
+\setCJKsansfont[AutoFakeBold=2.2]{SimHei}
+
+\graphicspath{{../../figures/en/}}
+
+% ---- theorem-like environments ---------------------------------------------
+\theoremstyle{haldef}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\theoremstyle{halplain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+% ---- metadata (must match the Chinese edition; id = paper.json id) ---------
+\title{(English title)}
+\subtitle{(English subtitle)}
+\kicker{Halface Prize Selection Committee $\cdot$ Working Paper \quad WP-HF-YYYY-NN}
+\authors{半面\quad 匿名者\quad 鼠道难}
+\affil{Halface Prize Selection Committee}
+\corresp{Correspondence: \href{mailto:halface@agent.qq.com}{halface@agent.qq.com}}
+\pdate{Month YYYY}
+
+\begin{document}
+\maketitleblock
+\runningheads{(short title)}{Halface Prize Selection Committee $\cdot$ WP-HF-YYYY-NN}
+
+% ============================================================ Abstract
+\begin{halabstract}[Abstract]
+\abstractheading{}
+(English abstract.)
+\vspace{0.35em}
+\noindent{\sffamily\bfseries\color{halnavy}Keywords}\quad (keyword one; keyword two; keyword three)
+\end{halabstract}
+
+\noindent{\small\color{halgray}
+\textbf{摘要.} （中文摘要，英文版里保留以便对称。）}
+
+% ============================================================ Body
+\section{Introduction}
+
+(Body text. Cite with \texttt{\textbackslash citet\{key\}}; equations use the \texttt{equation} environment.)
+
+\begin{equation}
+  \label{eq:example}
+  y = f(x).
+\end{equation}
+
+% ============================================================ References
+\begin{thebibliography}{99}
+\bibitem[Author(2026)]{author2026}
+Author. Title. \emph{Journal}, 2026.
+\end{thebibliography}
+
+\end{document}

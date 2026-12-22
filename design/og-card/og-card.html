@@ -9,7 +9,7 @@
     "<Chrome>" --headless=new --disable-gpu --hide-scrollbars \
       --force-device-scale-factor=1 --window-size=1200,630 \
       --virtual-time-budget=8000 --user-data-dir=<临时目录> \
-      --screenshot=public/og.png scripts/og-card.html
+      --screenshot=public/og.png design/og-card/og-card.html
 
   --virtual-time-budget 不能省：Chrome 默认不等 webfont 加载完就截图，
   产出的字会掉回系统衬线体，而且不报任何错。

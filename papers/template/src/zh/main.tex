@@ -1,0 +1,81 @@
+% !TEX program = xelatex
+% ============================================================================
+%  半面奖工作论文 — 中文版模板
+%
+%  新建一篇：
+%    1. 复制整个 papers/template 为 papers/WP-HF-YYYY-NN
+%    2. 改 paper.json（id / slug / title / date）
+%    3. 改本文件的元数据块与正文；英文版改 src/en/main.tex
+%    4. 写 scripts/make_figures.py（可先不写，build.py 会自动跳过）
+%    5. python papers/build.py WP-HF-YYYY-NN
+%
+%  格式固定：版式全部来自 papers/shared/halface-paper.sty，不要在各篇里另改版式。
+% ============================================================================
+\documentclass[11pt,a4paper,fontset=none]{ctexart}
+\usepackage[zh]{../../../shared/halface-paper}
+
+% ---- 中文字体（Windows 系统字体）-------------------------------------------
+\setCJKmainfont[AutoFakeBold=2.2, BoldFont=SimHei, ItalicFont=KaiTi,
+  BoldItalicFont=SimHei]{SimSun}
+\setCJKsansfont[AutoFakeBold=2.2]{SimHei}
+\setCJKmonofont{FangSong}
+\newCJKfontfamily\heiti{SimHei}
+\newCJKfontfamily\songti{SimSun}
+\newCJKfontfamily\kaishu{KaiTi}[AutoFakeBold=2.2]
+
+% ---- 节号用阿拉伯数字（不用 ctex 的中文数字）--------------------------------
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+\renewcommand{\refname}{参考文献}
+\graphicspath{{../../figures/zh/}}
+
+% ---- 定理体 -----------------------------------------------------------------
+\theoremstyle{haldef}
+\newtheorem{definition}{定义}
+\newtheorem{assumption}{假设}
+\theoremstyle{halplain}
+\newtheorem{proposition}{命题}
+\newtheorem{corollary}{推论}
+
+% ---- 元数据（中英两版必须一致；编号与 paper.json 的 id 相同）------------------
+\title{（中文主标题）}
+\subtitle{（中文副标题）}
+\kicker{半面奖评选委员会 · 工作论文 \quad WP-HF-YYYY-NN}
+\authors{半面\quad 匿名者\quad 鼠道难}
+\affil{半面奖评选委员会}
+\corresp{通讯邮箱：\href{mailto:halface@agent.qq.com}{halface@agent.qq.com}}
+\pdate{YYYY 年 M 月}
+
+\begin{document}
+\maketitleblock
+\runningheads{（页眉左：短标题）}{半面奖评选委员会 · 工作论文 WP-HF-YYYY-NN}
+
+% ============================================================ 摘要
+\begin{halabstract}[摘要]
+\abstractheading{}
+（中文摘要。）
+\vspace{0.35em}
+\noindent{\sffamily\bfseries\color{halnavy}关键词}\quad （关键词一；关键词二；关键词三）
+\end{halabstract}
+
+\noindent{\small\color{halgray}
+\textbf{Abstract.} （English abstract, kept in the Chinese edition for symmetry.）}
+
+% ============================================================ 正文
+\section{引言}
+
+（正文。引用用 \texttt{\textbackslash citet\{key\}}，公式用 \texttt{equation} 环境并打标签。）
+
+\begin{equation}
+  \label{eq:example}
+  y = f(x).
+\end{equation}
+
+% ============================================================ 参考文献
+\begin{thebibliography}{99}
+\bibitem[Author(2026)]{author2026}
+Author. Title. \emph{Journal}, 2026.
+\end{thebibliography}
+
+\end{document}

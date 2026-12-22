@@ -1,6 +1,9 @@
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkBreaks from "remark-breaks";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
+import "katex/dist/katex.min.css";
 import { chapterId, articleId } from "../utils/charterAnchors";
 
 /**
@@ -51,11 +54,26 @@ const COMPONENTS = {
   p: anchored("p", paragraphAnchor),
 };
 
+/**
+ * remark-math 把独占一行的 `$$...$$`（单行写法）当成行内公式解析，KaTeX 在行内模式下
+ * 不认 `\tag`。这里把单行的 `$$...$$` 拆成三行块级写法，让它走 displayMode。
+ */
+function normalizeDisplayMath(src) {
+  if (typeof src !== "string") return src;
+  return src.replace(/^\$\$(.+?)\$\$[ \t]*$/gm, (_, body) => `$$\n${body.trim()}\n$$`);
+}
+
 export function MarkdownBody({ children, className = "" }) {
   return (
     <div className={`charter-body ${className}`}>
-      <ReactMarkdown remarkPlugins={[remarkGfm, remarkBreaks]} components={COMPONENTS}>
-        {children}
+      {/* remark-math + rehype-katex：工作论文（公报·通讯）正文含 $...$ / $$...$$ 公式，
+          KaTeX 的样式与字体随 npm 包本地打包，不依赖外部 CDN */}
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm, remarkBreaks, remarkMath]}
+        rehypePlugins={[rehypeKatex]}
+        components={COMPONENTS}
+      >
+        {normalizeDisplayMath(children)}
       </ReactMarkdown>
     </div>
   );
