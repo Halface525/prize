@@ -66,10 +66,10 @@ python papers/publish.py WP-HF-YYYY-NN --date 2026-MM-DD --write    # 写入 pub
 | --- | --- |
 | 公报 id | `<date>-wp-<slug>` |
 | 正文文件 | `public/content/bulletin/<id>.md` 与 `<id>.en.md` |
-| 正文内容 | `dist` md 去掉标题块（第一个 `---` 及之前）——详情页抬头已渲染类别、日期、标题 |
+| 正文内容 | `dist` md 去掉标题块（第一个 `---` 及之前）——详情页抬头已渲染类别、日期、标题；改在正文最上方（摘要之上）放一行「半面奖评选委员会 · 工作论文　WP-HF-YYYY-NN」 |
 | 图片 | `figures/figX.png` 改写到 `content/bulletin/<id>/<lang>/figX.png`，资源拷到对应位置 |
 | PDF 附件 | `public/content/bulletin/<id>/<id>-<lang>.pdf`，正文末尾统一追加「附件 / Attachment」一节 |
-| 元数据 | **不自动改** `src/data/bulletin.js`；脚本打印带 `kind: "dispatch"` 的条目，手工粘到 `bulletins` 数组最前面。条目标题只取主标题（`paper.json` 的 `title` 去掉副标题：中文 `——` 后半段、英文第一个 `: ` 后半段） |
+| 元数据 | **不自动改** `src/data/bulletin.js`；脚本打印带 `kind: "dispatch"` 的条目，手工粘到 `bulletins` 数组最前面。条目标题只显示论文主标题——不加「工作论文 + 编号」前缀，也不加副标题（`paper.json` 的 `title` 截掉中文 `——` 后半段 / 英文第一个 `: ` 后半段） |
 
 发布后：`npm run check` 必须通过；`npm run build` 后本地 `npm run dev` 看一眼公式（KaTeX）、表格、图是否正常。
 开奖内容只在获奖名单出现；工作论文只在公报·通讯出现，两边不重复。

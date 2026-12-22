@@ -2,7 +2,7 @@
 
 **半面奖评选委员会 · 工作论文　WP-HF-2026-01**
 
-- **标题**：兴趣就是你所需要的一切——AI 时代的内卷贬值、有趣升值与探索的回归
+- **标题**：有趣是你所需要的一切——AI 时代的内卷贬值、有趣升值与探索的回归
   *(Interest Is All You Need: On the Depreciation of Involution and the Revaluation of the Interesting in the Age of Artificial Intelligence)*
 - **作者**：半面　匿名者　鼠道难
 - **机构**：半面奖评选委员会
