@@ -49,7 +49,7 @@ export function DomainsPage() {
 
   return (
     <div className="edition">
-      <SectionHeading eyebrow={"The Halface Atlas · " + t.domains.awardsCount + " " + awards.length}
+      <SectionHeading eyebrow={"The Halface Atlas · " + t.domains.awardCount(awards.length)}
         title={zh ? "七个领域，以及一个例外。" : "Seven domains and one exception."}
         description={zh ? "任何一件生活里的事，原则上都能归入其中。" : "In principle, there’s a place here for everything you do."}>
         <button type="button" className="action" onClick={surprise}>

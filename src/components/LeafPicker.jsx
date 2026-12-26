@@ -40,16 +40,19 @@ export function LeafPicker() {
 
   return (
     <div className="mt-6">
-      <p className="text-[15px] leading-relaxed">{text.markBody}</p>
       <div className="mt-5 rounded-2xl border border-line bg-cream px-5 py-6 sm:p-8">
-        <div className="grid items-center gap-6 sm:grid-cols-[180px_1fr] sm:gap-9">
+        <div className="grid items-center gap-6 sm:grid-cols-[minmax(180px,35%)_1fr] sm:gap-9">
           <label className="relative mx-auto block rounded-xl focus-within:ring-2 focus-within:ring-navy">
-            <Mark size={174} />
+            <Mark size={220} />
             <input type="color" aria-label={text.leafPick} value={color}
               className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
               onChange={(e) => choose(e.target.value)} />
           </label>
           <div className="min-w-0">
+            <div className="mark-parts" aria-hidden="true">
+              <i /> + <i /> + <i style={{background:color}} />
+            </div>
+            <p className="mb-5">{text.markBody}</p>
             <h3 className="font-display text-xl font-bold text-navy">{text.leafTitle}</h3>
             <p className="mt-2 text-[15px] leading-relaxed">{text.leafNote}</p>
             <div className="mt-4 flex flex-wrap gap-1" role="group" aria-label={text.leafPick}>
