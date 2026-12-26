@@ -1,6 +1,6 @@
 import { SectionHeading } from "../components/SectionHeading";
 import { MarkdownBody } from "../components/MarkdownBody";
-import { Mark } from "../components/Mark";
+import { LeafPicker } from "../components/LeafPicker";
 import { committee, history } from "../data/committee";
 import { site } from "../data/site";
 import { formatDate } from "../utils/time";
@@ -23,12 +23,6 @@ function SectionHead({ title, right }) {
 export function CommitteePage() {
   const { lang, t } = useI18n();
   useDocumentTitle(t.committee.pageTitle);
-
-  const colors = [
-    { name: t.committee.markNavy, hex: "#16264D" },
-    { name: t.committee.markGold, hex: "#BC934C" },
-    { name: t.committee.markJade, hex: "#39836B" },
-  ];
 
   return (
     <div className="mx-auto max-w-3xl px-6">
@@ -63,29 +57,7 @@ export function CommitteePage() {
       <section className="mt-14">
         <SectionHead title={t.committee.markTitle} />
 
-        <div
-          className="mt-6 flex flex-wrap items-center gap-8 rounded-2xl border p-7"
-          style={{ borderColor: "var(--line)", background: "var(--cream)" }}
-        >
-          <Mark size={92} />
-
-          <div className="min-w-[15rem] flex-1">
-            <MarkdownBody>{t.committee.markBody}</MarkdownBody>
-
-            <dl className="font-sans mt-5 flex flex-wrap gap-x-8 gap-y-2 text-[13px]">
-              {colors.map((c) => (
-                <div key={c.hex} className="flex items-center gap-2">
-                  <span
-                    className="inline-block h-3.5 w-3.5 shrink-0 rounded-full"
-                    style={{ background: c.hex }}
-                  />
-                  <dt className="text-[var(--ink)]">{c.name}</dt>
-                  <dd className="text-[var(--muted)]">{c.hex}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </div>
+        <LeafPicker />
       </section>
 
       {/* 现任委员 */}

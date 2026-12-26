@@ -1,8 +1,10 @@
-// 与浏览器图标和分享卡共用 public/mark.svg。
+import { useLeaf } from "../hooks/useLeaf";
+
 export function Mark({ size = 30, className = "" }) {
+  const { url } = useLeaf();
   return (
     <img
-      src={import.meta.env.BASE_URL + "mark.svg"}
+      src={url}
       width={size}
       height={size}
       alt=""
