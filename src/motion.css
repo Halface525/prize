@@ -1,0 +1,93 @@
+/* Keep the hit area and label still while the indicator travels. */
+.sliding-pill { position: relative; isolation: isolate; }
+.pill-marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  background: var(--cream);
+}
+.sliding-pill > :is(a, button) { position: relative; }
+.switcher .pill-marker { background: var(--ink); }
+.switcher button { color: white; mix-blend-mode: difference; }
+.swatches .pill-marker { background: none; outline-offset: -5px; outline: 2px solid var(--ink); border: none; z-index: 1; }
+.mobile-menu a[aria-current] { background: var(--cream); }
+.nav-track a:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; }
+.sliding-pill button:focus-visible { outline: 2px solid #8d823f; outline-offset: -2px; }
+
+.leaf-arrow {
+  position: relative;
+  vertical-align: middle;
+  display: inline-grid;
+  place-items: center;
+  width: 1.2em;
+  height: 1.2em;
+  min-width: 17px;
+  flex: none;
+  line-height: 1;
+  text-decoration: none;
+  --travel: 4px;
+}
+.leaf-arrow.reverse { --travel: -4px; }
+.leaf-arrow > * { grid-area: 1 / 1; pointer-events: none; }
+.arrow-glyph { display: grid; place-items: center; }
+.arrow-leaf {
+  position: absolute;
+  width: 1em;
+  height: 1.36em;
+  max-height: 24px;
+  opacity: 0;
+  transform: translateY(3px) rotate(-38deg) scale(.42);
+}
+.reverse .arrow-leaf { scale: -1 1; }
+:is(a,button):is(:focus-visible,:active) .arrow-leaf { opacity: 1; transform: none; }
+:is(a,button):is(:focus-visible,:active) .arrow-glyph { opacity: 0; transform: translate(var(--travel),-3px); }
+@media (hover: hover) {
+  :is(a,button):hover .arrow-leaf { opacity: 1; transform: none; }
+  :is(a,button):hover .arrow-glyph { opacity: 0; transform: translate(var(--travel),-3px); }
+  .nav-track a:not([aria-current]):hover { background: #bc934c16; }
+  .switcher button:not([aria-pressed=true]):hover { background: #ffffff15; }
+  .swatches button:hover span { transform: scale(1.09); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pill-marker {
+    transition: transform .34s cubic-bezier(.22,.82,.24,1), width .3s ease, height .3s ease;
+  }
+  .arrow-leaf { transition: opacity .18s ease, transform .32s cubic-bezier(.2,.84,.32,1.28), fill .22s; }
+  .arrow-glyph { transition: transform .2s ease, opacity .15s ease; }
+  .nav-track a,.mobile-menu a,.swatches button span,.toc a,.notice-row,.archive-row,.gazette-row {
+    transition: background-color .2s ease, color .2s ease, transform .2s ease;
+  }
+  :is(.btn-gold,.btn-ghost,.edition .action,.pill-nav button,.cover-controls button,.toc-trigger,.appointment button,.committee a[download]) {
+    transition: color .2s ease, background-color .22s ease, border-color .22s ease, transform .2s ease;
+  }
+  :is(.btn-gold,.btn-ghost,.edition .action,.pill-nav button,.cover-controls button,.toc-trigger,.appointment button,.committee a[download]):active {
+    transform: scale(.96);
+    transition-duration: .09s;
+  }
+  .award-card,.origin-file,.plate,.cover-story { transition: transform .25s ease, border-color .22s ease; }
+  .award-card:active,.origin-file:active,.plate:active,.cover-story:active { transform: scale(.99); }
+  .mobile-menu,.toc.expanded,.surprise,.poem[open] { animation: lift-in .24s ease-out; }
+  .poem[open]::backdrop { animation: dim-in .2s ease-out; }
+  .letter :is(input,textarea,select) { transition: border-color .2s ease; }
+  .letter :is(input,textarea,select):focus { border-color: var(--gold); }
+  @media (hover: hover) {
+    .award-card:hover,.origin-file:hover,.cover-story:hover { transform: translateY(-3px); }
+    .edition .action:hover,.btn-ghost:hover { transform: translateY(-1px); }
+  }
+}
+@keyframes lift-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes dim-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .btn-gold,.btn-ghost,.pill-nav *,.edition *,.prize-home * { transition: none; animation: none; }
+  .btn-gold:hover,.plate:is(:hover,:focus-visible) .atlas-art { transform: none; }
+}
+@media (forced-colors: active) {
+  .switcher button { mix-blend-mode: normal; color: ButtonText; }
+  .sliding-pill :is([aria-current],[aria-pressed=true]) { outline: 2px solid Highlight; outline-offset: -3px; }
+}

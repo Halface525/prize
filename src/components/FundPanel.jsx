@@ -1,3 +1,4 @@
+import { LeafArrow } from "./LeafArrow";
 import { Link } from "react-router";
 import { fund, formatAmount } from "../data/fund";
 import { useI18n } from "../i18n";
@@ -41,7 +42,7 @@ export function FundPanel({ compact = false }) {
             className={charterRefClass}
             style={{ color: "var(--gold)" }}
           >
-            {t.fund.charterRef}
+            {t.fund.charterRef} <LeafArrow>→</LeafArrow>
           </Link>
         </div>
       )}

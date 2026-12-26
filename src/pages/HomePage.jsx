@@ -1,3 +1,4 @@
+import { LeafArrow } from "../components/LeafArrow";
 import { LaureateName } from "../components/LaureateName";
 import { Link } from "react-router";
 import { HeroCard } from "../components/HeroCard";
@@ -11,7 +12,6 @@ import { site } from "../data/site";
 import { charterLink } from "../utils/charter";
 import { formatDate } from "../utils/time";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
-import { useLeaf } from "../hooks/useLeaf";
 import { useI18n, pick } from "../i18n";
 import "./home.css";
 
@@ -19,19 +19,6 @@ const latest = latestDraw();
 const awards = sortedDraws().flatMap(draw =>
   draw.winners.map(winner => ({ draw, winner }))
 ).slice(0, 4);
-
-function LeafArrow() {
-  const { color } = useLeaf();
-  return (
-    <span className="leaf-arrow" aria-hidden="true">
-      <span>↗</span>
-      <svg viewBox="120 104 50 75" width="19" height="28">
-        <path d="M126 173 C124 135 133 120 164 110 C168 146 155 164 126 173Z"
-          fill={color} stroke="#16264d" strokeOpacity=".22" />
-      </svg>
-    </span>
-  );
-}
 
 function Result() {
   const { lang, t } = useI18n();
@@ -49,7 +36,7 @@ function Result() {
         </div>
         <div>
           <span>{t.draw.pool} · {formatAmount(latest.pool)}</span>
-          <Link to={"/winners/" + latest.id}>{t.home.record} →</Link>
+          <Link to={"/winners/" + latest.id}>{t.home.record} <LeafArrow>→</LeafArrow></Link>
         </div>
       </section>
     );
@@ -102,7 +89,7 @@ export function HomePage() {
           <p>{lang === "zh" ? fund.source + fund.policy : fund.sourceEn + " " + fund.policyEn}</p>
           <div className="status-foot">
             <time dateTime={fund.updatedAt}>{t.fund.asOf} {fund.updatedAt}</time>
-            <Link className="home-link" to={charterLink.chapter(2)}>{t.fund.charterRef}</Link>
+            <Link className="home-link" to={charterLink.chapter(2)}>{t.fund.charterRef} <LeafArrow>→</LeafArrow></Link>
           </div>
         </section>
         <Countdown className="selection-summary" />
@@ -112,7 +99,7 @@ export function HomePage() {
         <section className="home-list">
           <div className="news-head">
             <h2>{h.laureates}</h2>
-            <Link className="home-link" to="/winners?view=all">{h.viewAllDraws}</Link>
+            <Link className="home-link" to="/winners?view=all">{h.viewAllDraws} <LeafArrow>→</LeafArrow></Link>
           </div>
           <div className="award-grid">
             {awards.map(({ draw, winner }, i) => (
@@ -132,7 +119,7 @@ export function HomePage() {
       <section className="home-list">
         <div className="news-head">
           <h2>{h.gazette}</h2>
-          <Link className="home-link" to="/bulletin">{h.recentViewAll}</Link>
+          <Link className="home-link" to="/bulletin">{h.recentViewAll} <LeafArrow>→</LeafArrow></Link>
         </div>
         {sortedBulletins().slice(0, 3).map(n => (
           <Link className="notice-row" key={n.id} to={"/bulletin/" + n.id}>

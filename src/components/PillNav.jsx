@@ -1,3 +1,4 @@
+import { SlidingPill } from "./SlidingPill";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { footerItems, navItems, site } from "../data/site";
@@ -37,7 +38,9 @@ export function PillNav() {
     () => typeof window !== "undefined" && window.scrollY > 24
   );
 
-  const current = navItems.find((i) => i.path === pathname)?.id;
+  const current = footerItems.find(i =>
+    i.path === pathname || pathname.startsWith(i.path + "/")
+  )?.id;
 
   /**
    * 滚动检测。三个要点：
@@ -106,24 +109,24 @@ export function PillNav() {
             宁可在 640–900 这段用汉堡菜单，也不要赌像素。
             no-scrollbar 是兜底：万一还是宽了，变成可横向滚动，
             而不是撑破布局。 */}
-        <div className="no-scrollbar hidden items-center gap-1 overflow-x-auto min-[900px]:flex lg:gap-3">
+        <SlidingPill className="nav-track no-scrollbar hidden items-center gap-1 overflow-x-auto min-[900px]:flex lg:gap-3">
           {navItems
             .filter((i) => i.id !== "apply")
             .map((item) => (
               <Link
                 key={item.id}
                 to={item.path}
+                aria-current={current === item.id ? "page" : undefined}
                 className="font-sans shrink-0 whitespace-nowrap rounded-full px-2.5 py-2.5 text-[15px] transition-colors lg:px-4"
                 style={{
                   color: current === item.id ? "var(--ink)" : "var(--muted)",
-                  background: current === item.id ? "var(--cream)" : "transparent",
                   fontWeight: current === item.id ? 500 : 400,
                 }}
               >
                 {t.nav[item.id]}
               </Link>
             ))}
-        </div>
+        </SlidingPill>
 
         {/* 右：语言 + 申请 + 窄屏菜单键 */}
         <div className="flex shrink-0 items-center gap-1.5">
@@ -137,7 +140,7 @@ export function PillNav() {
             {t.short}
           </button>
 
-          <Link to="/apply" className="btn-gold min-h-10 !px-4 !py-2 !text-[14px] sm:!px-6">
+          <Link to="/apply" aria-current={current === "apply" ? "page" : undefined} className="btn-gold min-h-10 !px-4 !py-2 !text-[14px] sm:!px-6">
             {t.nav.apply}
           </Link>
 
@@ -157,15 +160,17 @@ export function PillNav() {
       {/* 窄屏展开的菜单：挂在胶囊下方，胶囊本身保持药丸形状 */}
       {open && (
         <div
-          className="absolute left-0 right-0 top-full mt-2 overflow-hidden rounded-2xl border shadow-lg min-[900px]:hidden"
+          className="mobile-menu absolute left-0 right-0 top-full mt-2 overflow-hidden rounded-2xl border shadow-lg min-[900px]:hidden"
           style={{ borderColor: "var(--line)", background: "rgba(255,255,255,0.97)" }}
         >
           {menuItems.map((item) => {
-            const active = pathname === item.path;
+            const active = current === item.id;
             return (
               <Link
                 key={item.id}
                 to={item.path}
+                aria-current={active ? "page" : undefined}
+                onClick={() => setOpen(false)}
                 className="block border-t px-5 py-3 text-[15px] transition-colors first:border-t-0"
                 style={{
                   borderColor: "var(--line)",

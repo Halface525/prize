@@ -61,12 +61,12 @@ export const en = {
     domainsEyebrow: "Domains",
     latestEyebrow: "Latest",
     latestTitle: "Most recent drawing",
-    viewAllDraws: "Archive of past drawings →",
+    viewAllDraws: "Archive of past drawings",
     recentEyebrow: "Recent",
     recentTitle: "Latest updates",
     recentKindDraw: "Drawing",
     recentAwardSep: ", ",
-    recentViewAll: "All gazette notices →",
+    recentViewAll: "All gazette notices",
     ctaEyebrow: "Application",
     ctaTitle: "This prize is by application",
     ctaDesc:
@@ -82,7 +82,7 @@ export const en = {
     note1:
       "The total prize for each drawing equals the entire balance of the account at the moment of the drawing, divided equally among that drawing's laureates.",
     note1Strong: "The account returns to zero after every drawing.",
-    charterRef: "Under Chapter 2 of the Charter, “The Prize” →",
+    charterRef: "Under Chapter 2 of the Charter, “The Prize”",
   },
 
   countdown: {
@@ -110,8 +110,8 @@ export const en = {
     noAwards:
       "No award exists in this domain yet. The Committee may create one at any drawing.",
     moreAwards: (n) => `${n} more`,
-    back: "← Back to the Prizes",
-    viewDomain: "View all →",
+    back: "Back to the Prizes",
+    viewDomain: "View all",
     awardsCount: "Awards in the library",
     awardsCountNote:
       "This number only rises. The Committee may create awards as it sees fit, but never withdraws one already in the library — withdrawal would leave past drawings without foundation.",
@@ -124,7 +124,7 @@ export const en = {
       "A round opens every Friday after the A-share market closes, with no limit on the number of laureates. A published record is not amended; where an error has genuinely occurred it is listed separately as an erratum, without overwriting the original.",
     empty: "No drawings on record yet.",
     count: (n) => `${n} drawing${n === 1 ? "" : "s"}`,
-    back: "← Back to the Laureates",
+    back: "Back to the Laureates",
     vacancyTitle: "On vacancies",
     vacancyDesc:
       "Where a drawing receives no application, or none sufficient to constitute grounds for an award, the Committee may declare that drawing “vacant.” A vacancy is numbered in sequence and is neither postponed nor merged. The vacancy is itself the result of that drawing.",
@@ -139,7 +139,7 @@ export const en = {
     kindDispatch: "Dispatches",
     empty: "Nothing published yet.",
     emptyFiltered: "Nothing of this kind yet.",
-    back: "← Back to the Gazette",
+    back: "Back to the Gazette",
     count: (n) => `${n} item${n === 1 ? "" : "s"}`,
   },
 
@@ -211,7 +211,7 @@ The Committee does not publish its deliberations, and is under no duty to give r
     desc: (committee) => `This Charter is made and construed by the ${committee}.`,
     footnote:
       "The interpretation of these articles rests with the Committee. The Committee's understanding may change over time, but never retroactively as to drawings already published.",
-    refArticle: (n) => `Charter, Article ${n} →`,
+    refArticle: (n) => `Charter, Article ${n}`,
   },
 
   apply: {

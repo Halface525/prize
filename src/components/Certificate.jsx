@@ -1,3 +1,4 @@
+import { LeafArrow } from "./LeafArrow";
 import { LaureateName } from "./LaureateName";
 import { Link } from "react-router";
 import { getDomain } from "../data/domains";
@@ -33,7 +34,7 @@ export function Certificate({ draw, home = false }) {
       <div className="ceremony-meta">
         <h2>{home ? t.home.latestTitle : "The Halface Prize"} · {t.draw.period(draw.period)}</h2>
         <time dateTime={draw.date}>{formatDate(draw.date, lang)}</time>
-        {home && <Link to={"/winners/" + draw.id}>{t.home.record} →</Link>}
+        {home && <Link to={"/winners/" + draw.id}>{t.home.record} <LeafArrow>→</LeafArrow></Link>}
       </div>
     </section>
   );

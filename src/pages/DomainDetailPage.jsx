@@ -1,3 +1,4 @@
+import { LeafArrow } from "../components/LeafArrow";
 import { LaureateName } from "../components/LaureateName";
 import { plateStyle } from "../data/plates";
 import { Atlas } from "../components/Atlas";
@@ -29,7 +30,7 @@ export function DomainDetailPage() {
           className="font-sans mt-6 inline-block text-[13px] transition-opacity hover:opacity-60"
           style={{ color: "var(--gold)" }}
         >
-          {t.domains.back}
+          <LeafArrow reverse>←</LeafArrow> {t.domains.back}
         </Link>
       </div>
     );
@@ -47,7 +48,7 @@ export function DomainDetailPage() {
         className="font-sans text-[13px] transition-opacity hover:opacity-60"
         style={{ color: "var(--gold)" }}
       >
-        {t.domains.back}
+        <LeafArrow reverse>←</LeafArrow> {t.domains.back}
       </Link>
 
       <header className={"plate-hero" + (domain.special ? " special" : "")} style={plateStyle(domain)}>
@@ -114,7 +115,7 @@ export function DomainDetailPage() {
               <Link key={d.id + "-" + i} to={"/winners/" + d.id}>
                 <span>{t.draw.period(d.period)}</span>
                 <strong><LaureateName name={pick(w, "name", lang)} /></strong>
-                <span>{pick(w, "award", lang)} ↗</span>
+                <span>{pick(w, "award", lang)} <LeafArrow /></span>
               </Link>
             )))}
           </section>
@@ -123,7 +124,7 @@ export function DomainDetailPage() {
           <MarkdownBody>{lang === "zh"
             ? "具体奖项**不设限制**，委员会可于任一期开奖时创设新奖项。已创设的奖项列入奖项库，供后续各期沿用，且**一经入库不得撤销**。"
             : "Individual awards are **unrestricted**. The Committee may create one at any drawing. An award once in the library may be reused in later drawings and **may not be withdrawn**."}</MarkdownBody>
-          <Link to={charterLink.article(17)} className="text-link">{t.charter.refArticle(17)}</Link>
+          <Link to={charterLink.article(17)} className="text-link">{t.charter.refArticle(17)} <LeafArrow>→</LeafArrow></Link>
         </section>
       </div>
       {/* 前后领域 */}
@@ -138,7 +139,7 @@ export function DomainDetailPage() {
               className="font-sans text-[13px] transition-opacity hover:opacity-60"
               style={{ color: "var(--muted)" }}
             >
-              ← {pick(prev, "name", lang)}
+              <LeafArrow reverse>←</LeafArrow> {pick(prev, "name", lang)}
             </Link>
           ) : (
             <span />
@@ -149,7 +150,7 @@ export function DomainDetailPage() {
               className="font-sans text-[13px] transition-opacity hover:opacity-60"
               style={{ color: "var(--muted)" }}
             >
-              {pick(next, "name", lang)} →
+              {pick(next, "name", lang)} <LeafArrow>→</LeafArrow>
             </Link>
           )}
         </nav>

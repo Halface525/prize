@@ -1,3 +1,4 @@
+import { LeafArrow } from "../components/LeafArrow";
 import { useRef } from "react";
 import { Monogram } from "../components/Monogram";
 import { SectionHeading } from "../components/SectionHeading";
@@ -29,7 +30,7 @@ function Introduction({ member }) {
   return (
     <>
       <button type="button" className="text-link" aria-haspopup="dialog" onClick={() => dialog.current.showModal()}>
-        {lang === "zh" ? "读《" + title + "》" : "Read the poem (Chinese)"} ↗
+        {lang === "zh" ? "读《" + title + "》" : "Read the poem (Chinese)"} <LeafArrow />
       </button>
       <dialog ref={dialog} className="poem" lang="zh" aria-labelledby={member.id + "-title"}>
         <form method="dialog">
