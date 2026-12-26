@@ -150,6 +150,7 @@ export const zh = {
     vacantNote: "本期无人获奖。空缺按期数正常编号，不顺延、不合并。",
     pool: "奖金池",
     perWinnerLabel: "每人",
+    awardShareCount: (n) => `${n} 名获奖者`,
     winnerCountBadge: (n) => `获奖 ${n} 名`,
     viewDetail: "查看详情 →",
     metricDefault: "公示数据",
