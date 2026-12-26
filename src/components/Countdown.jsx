@@ -38,13 +38,13 @@ export function Countdown({ className = "" }) {
   return (
     <div className={className}>
       <h2 className="eyebrow mb-4">{t.countdown.toNext}</h2>
-      <div className="flex items-stretch gap-2 sm:gap-3 mb-4">
+      <div className="clock-parts">
         {UNIT_KEYS.map((key) => (
           <div
             key={key}
             className="min-w-0 flex-1 text-center"
           >
-            <div className="figure text-2xl leading-none sm:text-3xl">
+            <div className="figure">
               {String(parts[key]).padStart(2, "0")}
             </div>
             <div className="font-sans mt-1.5 text-[11px] tracking-[0.12em] text-[var(--muted)]">

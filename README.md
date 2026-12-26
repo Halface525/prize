@@ -323,7 +323,7 @@ GitHub Pages 在中国大陆访问不稳定。这不影响申请——**申请�
 ## 品牌素材
 
 - 图形标使用 `public/mark.svg`，中英文组合标使用 `public/signature.svg`。同名 PNG 可用于不支持矢量图的场景。
-- 官网与分享卡共用图形标。个人叶色保存在浏览器本地，仅影响网页徽记、标签页图标和个人下载。邮件与分享图固定使用翡翠绿。更新母版时须保持叶片填色与 `src/hooks/useLeaf.js` 的 DEFAULT_LEAF 一致。
+- 官网与分享卡共用图形标。个人叶色保存在浏览器本地，用于网页徽记、首页链接的叶片、标签页图标和个人下载。邮件与分享图固定使用翡翠绿。更新母版时须保持叶片填色与 `src/hooks/useLeaf.js` 的 DEFAULT_LEAF 一致。
 
 - **`public/og.png`** —— 微信分享卡（1200×630），已生成。源文件在 `design/og-card/og-card.html`，
   改动后用无头 Chrome 重新截图即可（命令见该文件头部的注释）。微信不执行 JS，
@@ -337,7 +337,7 @@ GitHub Pages 在中国大陆访问不稳定。这不影响申请——**申请�
   > 写成 `./og.png` 的后果是图**根本不出现**，同样不报错。换域名时要跟着改。
 
   早期那版米色稿留在 `design/og-card/og-card.v1.html`，未使用，仅作备份。
-- 首页宽幅插画为 `public/prize-ribbon.jpg`，叶片在 `HeroCard.jsx` 单独绘制，跟随个人叶色。轮播手动切换，最近授奖和最新一期分别取数。
+- 首页轮播依次展示品牌、最新一期（含空缺）、最新通讯。背景图依次为 `public/prize-{ribbon,laurel,dispatch}.jpg`，底部申请区使用 `public/prize-mist.jpg`。
 
 
 ## 一处已知未决
