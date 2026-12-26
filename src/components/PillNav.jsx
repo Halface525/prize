@@ -88,7 +88,7 @@ export function PillNav() {
     <nav className={`pill-nav ${showSurface ? "is-scrolled" : ""}`}>
       <div className="nav-inner flex items-center justify-between gap-2 py-2 sm:gap-3">
         {/* 左：标记 + 站名（站名窄屏隐藏，腾地方给右侧） */}
-        <Link to="/" className="flex shrink-0 items-center gap-2.5">
+        <Link to="/" aria-label={lang === "zh" ? "半面奖" : "The Halface Prize"} className="flex shrink-0 items-center gap-2.5">
           <Mark />
           <span className="hidden leading-none sm:block">
             <span className="font-display block text-[16px] font-bold tracking-wide">

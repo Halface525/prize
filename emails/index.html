@@ -31,10 +31,15 @@
     font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
     color: var(--muted); margin-bottom: 26px;
   }
-  .mark { margin: 0 auto 26px; border-collapse: collapse; }
-  .mark td { width: 30px; height: 60px; font-size: 0; line-height: 0; }
-  .mark .m-left  { background: var(--goldlight); border-radius: 30px 0 0 30px; }
-  .mark .m-right { background: var(--navy); border-radius: 0 30px 30px 0; }
+  /* 邮件徽记按 60px 网格绘制，不依赖外部图片。 */
+  .mark { margin: 0 auto 28px; border-collapse: separate; border-spacing: 0; }
+  .mark td { padding: 0; font-size: 0; line-height: 0; }
+  .mark .m-left { padding-bottom: 8px; padding-right: 3px; }
+  .mark .m-right { padding-top: 8px; }
+  .m-disc { width: 25px; height: 50px; background: #16264d; border-radius: 25px 0 0 25px; }
+  .m-ring { width: 25px; height: 28px; padding: 11px 0; box-sizing: content-box; background: #bc934c; border-radius: 0 25px 25px 0; }
+  .m-space { width: 14px; height: 16px; padding: 7px 0 5px; box-sizing: content-box; background: #faf9f7; border-radius: 0 14px 14px 0; }
+  .m-leaf { width: 10px; height: 16px; background: #39836b; border-radius: 100% 0 100% 0; }
   h1 { font-size: 34px; font-weight: 600; letter-spacing: 0.02em; }
   .sub { font-size: 14px; font-style: italic; color: var(--muted); margin-top: 6px; }
 
@@ -108,15 +113,17 @@
   <div class="head">
     <div class="logo">Halface Prize</div>
     <table role="presentation" class="mark" cellpadding="0" cellspacing="0" border="0" align="center">
-      <tr><td class="m-left">&nbsp;</td><td class="m-right">&nbsp;</td></tr>
+      <tr>
+        <td class="m-left"><div class="m-disc">&nbsp;</div></td>
+        <td class="m-right"><div class="m-ring"><div class="m-space"><div class="m-leaf">&nbsp;</div></div></div></td>
+      </tr>
     </table>
     <h1>邮件模板</h1>
     <div class="sub">Email Templates</div>
   </div>
 
   <p class="intro">
-    委员会对外发送的五封信。深色块用藏青（与站点页脚同色），半面标记左金右藏青，
-    与网站 logo 同构。
+    委员会对外发送的五封信。深色块用藏青（与站点页脚同色），徽记由藏青半圆、古金半环与翡翠绿叶组成。
   </p>
 
   <div class="note">

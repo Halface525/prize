@@ -51,7 +51,7 @@ HTML 邮件和网页是两种东西。下面每一条都是踩过坑的：
 
 - **用 table 排版，不用 `display:flex`** —— **Outlook 用 Word 的渲染引擎，不认 flex**。
   细节行（`.details`）本来很容易写成 flex，那样在 Outlook 里标签和值会挤成一行。
-- **不依赖图片** —— 图片默认被屏蔽，所以半面标记是两格 table 拼的，不是图
+- **不依赖图片** —— 图片默认被屏蔽，所以半面标记用表格和 CSS 绘制，不是图
 - **宽度 560px 上限** —— 邮件客户端的通行惯例
 - **每封都有一段隐藏的「预header」** —— 就是收件箱列表里那行摘要。改它能改列表里显示什么
 - **深色块用藏青 `#1b2a6b`**，与站点页脚同色；金色 `#c9a961` 做点缀
@@ -76,23 +76,9 @@ HTML 邮件和网页是两种东西。下面每一条都是踩过坑的：
 
 ### 半面标记
 
-站点 logo 是**左金右藏青的半圆**。邮件里画不出圆——不能用 SVG，图片又默认被屏蔽——
-所以用两格 table 拼：
+邮件使用表格与圆角色块近似绘制官网徽记（参见 `public/mark.svg`）。藏青半圆 #16264D、古金半环 #BC934C、翡翠绿叶 #39836B。五封邮件与目录页须同步更新。
 
-```html
-<table role="presentation" class="mark" cellpadding="0" cellspacing="0" border="0" align="center">
-  <tr><td class="m-left">&nbsp;</td><td class="m-right">&nbsp;</td></tr>
-</table>
-```
-
-```css
-.mark td { width: 26px; height: 52px; font-size: 0; line-height: 0; }
-.mark .m-left  { background: #c9a961; border-radius: 26px 0 0 26px; }  /* 金，左半 */
-.mark .m-right { background: #1b2a6b; border-radius: 0 26px 26px 0; }  /* 藏青，右半 */
-```
-
-`border-radius` 在 Outlook 里不生效，那里会退化成**两色方块**——不难看，可以接受。
-`font-size:0; line-height:0` 是防止 `&nbsp;` 把格子撑高。
+不支持圆角的客户端可能显示矩形色块。邮件顶部始终保留文字署名。
 
 ### 字体的降级
 

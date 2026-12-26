@@ -162,8 +162,9 @@ The Committee holds that interesting is the one quality that cannot be optimised
     historyTitle: "History",
     markTitle: "Mark",
     markBody:
-      "The Prize and its Committee share one mark: a circle, gold on the left half and navy on the right.\n\n「半面」 — half a face — names the half this prize looks at: not merit, but interesting.",
-    markGold: "Gold",
+      "The Prize and its Committee share one mark: a navy semicircle and an antique gold half-ring, slightly offset, with a jade green leaf inside the ring.\n\n「半面」 — half a face — names the half this prize looks at: not merit, but interesting.",
+    markGold: "Antique gold",
+    markJade: "Jade green",
     markNavy: "Navy",
     membersTitle: "Members",
     memberCount: (n) => `${n} member${n === 1 ? "" : "s"}`,
