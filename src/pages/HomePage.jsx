@@ -11,93 +11,119 @@ import { site } from "../data/site";
 import { charterLink } from "../utils/charter";
 import { formatDate } from "../utils/time";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import { useLeaf } from "../hooks/useLeaf";
 import { useI18n, pick } from "../i18n";
 import "./home.css";
+
+const latest = latestDraw();
+const awards = sortedDraws().flatMap(draw =>
+  draw.winners.map(winner => ({ draw, winner }))
+).slice(0, 4);
+
+function LeafArrow() {
+  const { color } = useLeaf();
+  return (
+    <span className="leaf-arrow" aria-hidden="true">
+      <span>↗</span>
+      <svg viewBox="120 104 50 75" width="19" height="28">
+        <path d="M126 173 C124 135 133 120 164 110 C168 146 155 164 126 173Z"
+          fill={color} stroke="#16264d" strokeOpacity=".22" />
+      </svg>
+    </span>
+  );
+}
+
+function Result() {
+  const { lang, t } = useI18n();
+  if (!latest) return null;
+  return (
+    <section className="ceremony">
+      <span className="seal"><Mark size={44} /></span>
+      <h2 className="eyebrow">{t.home.latestTitle} · {t.draw.period(latest.period)}</h2>
+      <h3>{latest.winners.length
+        ? latest.winners.map(w => pick(w, "award", lang)).join(t.home.recentAwardSep)
+        : t.draw.vacant}</h3>
+      <p>{latest.winners.length
+        ? latest.winners.map(w => pick(w, "name", lang)).join(t.home.recentAwardSep)
+        : t.home.vacancy}</p>
+      <p className="ceremony-meta">
+        <time dateTime={latest.date}>{formatDate(latest.date, lang)}</time>
+        <span>{t.draw.pool} · {formatAmount(latest.pool)}</span>
+      </p>
+      <Link to={"/winners/" + latest.id}>{t.home.record} →</Link>
+    </section>
+  );
+}
 
 export function HomePage() {
   useDocumentTitle(null);
   const { lang, t } = useI18n();
   const h = t.home;
-  const latest = latestDraw();
-  const awards = sortedDraws().filter(d => d.winners.length).slice(0, 4);
-  const notices = sortedBulletins().filter(n => !/-round-\d+-(vacant|award|closed)$/.test(n.id)).slice(0, 3);
   return (
     <div className="prize-home">
       <HeroCard />
-      <div className="home-content">
-        <div className="home-status">
-          {latest && (
-            <Link to={"/winners/" + latest.id} className="round-summary">
-              <h2 className="eyebrow">{h.latestTitle} · {t.draw.period(latest.period)}</h2>
-              <div className="status-value">{latest.winners.length
-                ? latest.winners.map(w => pick(w, "award", lang)).join(h.recentAwardSep) : t.draw.vacant}</div>
-              <p>{latest.winners.length
-                ? latest.winners.map(w => pick(w, "name", lang)).join(h.recentAwardSep) : t.draw.vacantNote}</p>
-              <div className="status-foot">
-                <time>{formatDate(latest.date, lang)}</time>
-                <span className="home-link">{h.record} →</span>
-              </div>
-            </Link>
-          )}
-          <section>
-            <h2 className="eyebrow">{h.account}</h2>
-            <div className="status-value figure">{formatAmount(fund.balance)}</div>
-            <p>{lang === "zh" ? fund.source + fund.policy : fund.sourceEn + " " + fund.policyEn}</p>
-            <div className="status-foot">
-              <time>{t.fund.asOf} {fund.updatedAt}</time>
-              <Link className="home-link" to={charterLink.chapter(2)}>{t.fund.charterRef}</Link>
-            </div>
-          </section>
-          <Countdown className="selection-summary" />
-        </div>
-        <div className="home-news">
-          {awards.length > 0 && <section className="home-awards">
-            <div className="news-head flex flex-wrap items-baseline justify-between gap-3">
-              <h2>{h.laureates}</h2>
-              <Link className="home-link" to="/winners">{h.viewAllDraws}</Link>
-            </div>
-            {awards.map(d => <Link key={d.id} className="award-row" to={"/winners/" + d.id}>
-              <span className="font-sans text-sm text-muted">{t.draw.period(d.period)}</span>
-              <strong className="text-xl">{d.winners.map(w => pick(w,"award",lang)).join(h.recentAwardSep)}</strong>
-              <span>{d.winners.map(w => pick(w,"name",lang)).join(h.recentAwardSep)}</span>
-              <span className="text-gold" aria-hidden="true">↗</span>
-            </Link>)}
-          </section>}
-          <section className="home-notices">
-            <div className="news-head flex flex-wrap items-baseline justify-between gap-2">
-              <h2>{t.bulletin.title}</h2>
-              <Link className="home-link" to="/bulletin">{h.recentViewAll}</Link>
-            </div>
-            {notices.map(n => <Link className="notice-row" key={n.id} to={"/bulletin/" + n.id}>
-              <div>
-                <div className="mb-1 font-sans text-xs text-muted">
-                  {n.date} · {n.kind === "dispatch" ? t.bulletin.kindDispatch : t.bulletin.kindNotice}
-                </div>
-                {pick(n, "title", lang)}
-              </div>
-              <span className="text-gold" aria-hidden="true">↗</span>
-            </Link>)}
-          </section>
-        </div>
-        <div className="home-about">
-          <section className="origin-copy">
-            <h2>{h.originTitle}</h2>
-            <div className="min-w-0">
-              <MarkdownBody>{h.origin}</MarkdownBody>
-              <p className="font-display mt-6 text-xl italic text-muted">{h.originClosing}</p>
-            </div>
-          </section>
-          <section className="home-apply">
-            <div>
-              <Mark size={52} />
-              <h2>{h.ctaTitle}</h2>
-              <p className="mt-3 leading-relaxed text-muted">{h.ctaDesc}</p>
-              <a className="home-link mt-3 inline-block" href={"mailto:" + site.email}>{site.email}</a>
-            </div>
-            <GoldButton to="/apply">{h.ctaButton}</GoldButton>
-          </section>
-        </div>
+      <div className="home-status">
+        <section>
+          <h2 className="eyebrow">{h.account}</h2>
+          <div className="status-value figure">{formatAmount(fund.balance)}</div>
+          <p>{lang === "zh" ? fund.source + fund.policy : fund.sourceEn + " " + fund.policyEn}</p>
+          <div className="status-foot">
+            <time dateTime={fund.updatedAt}>{t.fund.asOf} {fund.updatedAt}</time>
+            <Link className="home-link" to={charterLink.chapter(2)}>{t.fund.charterRef}</Link>
+          </div>
+        </section>
+        <Countdown className="selection-summary" />
       </div>
+      <Result />
+      {awards.length > 0 && (
+        <section className="home-list">
+          <div className="news-head">
+            <h2>{h.laureates}</h2>
+            <Link className="home-link" to="/winners">{h.viewAllDraws}</Link>
+          </div>
+          <div className="award-grid">
+            {awards.map(({ draw, winner }, i) => (
+              <Link key={draw.id + i} className="award-card" to={"/winners/" + draw.id}>
+                <div className="award-top">
+                  <span>{t.draw.period(draw.period)}</span>
+                  <LeafArrow />
+                </div>
+                <h3>{pick(winner, "award", lang)}</h3>
+                <p>{pick(winner, "name", lang)}</p>
+                <time dateTime={draw.date}>{formatDate(draw.date, lang)}</time>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+      <section className="home-list">
+        <div className="news-head">
+          <h2>{h.gazette}</h2>
+          <Link className="home-link" to="/bulletin">{h.recentViewAll}</Link>
+        </div>
+        {sortedBulletins().slice(0, 3).map(n => (
+          <Link className="notice-row" key={n.id} to={"/bulletin/" + n.id}>
+            <time dateTime={n.date}>{n.date}</time>
+            <span className="notice-kind">{n.kind === "dispatch" ? t.bulletin.kindDispatch : t.bulletin.kindNotice}</span>
+            <span className="notice-title">{pick(n, "title", lang)}</span>
+            <LeafArrow />
+          </Link>
+        ))}
+      </section>
+      <section className="origin-copy">
+        <h2>{h.originTitle}</h2>
+        <div className="mx-auto max-w-[720px]">
+          <MarkdownBody>{h.origin}</MarkdownBody>
+          <p className="font-display mt-8 text-center text-xl italic">{h.originClosing}</p>
+        </div>
+      </section>
+      <section className="home-apply">
+        <img alt="" src={import.meta.env.BASE_URL + "prize-mist.jpg"} loading="lazy" />
+        <h2>{h.ctaTitle}</h2>
+        <p>{h.ctaDesc}</p>
+        <a className="home-link" href={"mailto:" + site.email}>{site.email}</a>
+        <GoldButton to="/apply">{h.ctaButton}</GoldButton>
+      </section>
     </div>
   );
 }

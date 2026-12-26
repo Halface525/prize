@@ -1,21 +1,21 @@
 import { useRef, useState } from "react";
 import { GoldButton } from "./GoldButton";
-import { useLeaf } from "../hooks/useLeaf";
+import { formatDate } from "../utils/time";
 import { useI18n, pick } from "../i18n";
-import { sortedDraws } from "../data/draws";
-import { getBulletin } from "../data/bulletin";
+import { latestDraw } from "../data/draws";
+import { sortedBulletins } from "../data/bulletin";
 
-const awarded = sortedDraws().find((draw) => draw.winners.length);
-const paper = getBulletin("2026-12-22-wp-interest-is-all-you-need");
+const latest = latestDraw();
+const dispatch = sortedBulletins("dispatch")[0];
 
 export function HeroCard() {
   const { lang, t } = useI18n();
-  const { color, setColor } = useLeaf();
   const [index, setIndex] = useState(0);
   const touch = useRef(null);
   const h = t.home;
   const slides = [
     {
+      art: "ribbon",
       label: "The Halface Prize",
       title: h.slogan,
       subtitle: h.sloganLatin,
@@ -23,29 +23,33 @@ export function HeroCard() {
       primary: [h.applyButton, "/apply"],
       secondary: [h.charterButton, "/charter"],
     },
-    awarded && {
-      label: h.lastAward + "  /  " + t.draw.period(awarded.period),
-      title: pick(awarded.winners[0], "award", lang),
-      subtitle: awarded.winners.map(w => pick(w, "name", lang)).join(h.recentAwardSep),
-      description: awarded.winners.length === 1
-        ? pick(awarded.winners[0], "metricLabel", lang) + "  ·  " + awarded.winners[0].metric
-        : t.draw.laureatesCount(awarded.winners.length),
-      primary: [h.readAward, "/winners/" + awarded.id],
+    latest && {
+      art: "laurel",
+      label: h.latestTitle + "  /  " + t.draw.period(latest.period),
+      title: latest.winners.length
+        ? latest.winners.map(w => pick(w, "award", lang)).join(h.recentAwardSep)
+        : t.draw.vacant,
+      subtitle: formatDate(latest.date, lang),
+      description: latest.winners.length
+        ? latest.winners.map(w => pick(w, "name", lang)).join(h.recentAwardSep)
+        : h.vacancy,
+      primary: [h.record, "/winners/" + latest.id],
       secondary: [t.nav.winners, "/winners"],
     },
-    paper && {
-      label: h.paper + "  /  WP-HF-2026-01",
-      title: pick(paper, "title", lang),
-      subtitle: pick(paper, "title", lang === "zh" ? "en" : "zh"),
-      description: h.question,
-      primary: [h.readPaper, "/bulletin/" + paper.id],
+    dispatch && {
+      art: "dispatch",
+      label: h.latestDispatch,
+      title: pick(dispatch, "title", lang),
+      subtitle: pick(dispatch, "title", lang === "zh" ? "en" : "zh"),
+      description: formatDate(dispatch.date, lang),
+      primary: [h.readDispatch, "/bulletin/" + dispatch.id],
       secondary: [h.notices, "/bulletin"],
     },
   ].filter(Boolean);
   const step = delta => setIndex(i => (i + delta + slides.length) % slides.length);
 
   return (
-    <section className="prize-cover" aria-label={h.highlights}
+    <section className="prize-cover" data-art={slides[index].art} aria-label={h.highlights}
       onTouchStart={e => { touch.current = e.touches[0]; }}
       onTouchEnd={e => {
         if (!touch.current) return;
@@ -55,20 +59,14 @@ export function HeroCard() {
         touch.current = null;
       }}
       onKeyDown={e => {
-        if (e.target.tagName === "INPUT") return;
         if (e.key === "ArrowRight") step(1);
         if (e.key === "ArrowLeft") step(-1);
       }}>
       <div className="cover-art">
-        <img src={import.meta.env.BASE_URL + "prize-ribbon.jpg"} alt="" fetchPriority="high" />
-        <label className="cover-leaf" title={t.committee.leafPick}>
-          <svg viewBox="120 104 50 75" aria-hidden="true">
-            <path d="M126 173 C124 135 133 120 164 110 C168 146 155 164 126 173Z" fill={color} />
-            <path d="M126 173 Q138 142 156 122" fill="none" stroke="#fff" strokeOpacity=".52" />
-          </svg>
-          <input aria-label={t.committee.leafPick} type="color" value={color}
-            onChange={e => setColor(e.target.value.toUpperCase())} />
-        </label>
+        {slides.map(({ art }, i) => (
+          <img key={art} src={import.meta.env.BASE_URL + "prize-" + art + ".jpg"}
+            alt="" fetchPriority={i ? "low" : "high"} className={i === index ? "is-active" : ""} />
+        ))}
       </div>
       <div aria-live="polite" aria-atomic="true" className="relative grid min-w-0 pointer-events-none">
         {slides.map((slide, i) => (
