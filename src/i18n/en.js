@@ -34,8 +34,6 @@ export const en = {
     laureates: "Past laureates",
     selection: "Selection",
     record: "See the record",
-    vacantResult: "The vacancy is itself the result of this drawing.",
-    committeeGazette: "Committee Gazette",
     notices: "All notices",
     account: "Prize account",
     schedule: "Selection begins after the A-share market closes each Friday.",
