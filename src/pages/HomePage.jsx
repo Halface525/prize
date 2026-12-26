@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import { HeroCard } from "../components/HeroCard";
 import { Countdown } from "../components/Countdown";
 import { GoldButton } from "../components/GoldButton";
-import { getDomain } from "../data/domains";
+import { Certificate } from "../components/Certificate";
 import { latestDraw, sortedDraws } from "../data/draws";
 import { sortedBulletins } from "../data/bulletin";
 import { formatAmount, fund } from "../data/fund";
@@ -53,33 +53,7 @@ function Result() {
       </section>
     );
   }
-  return (
-    <section className="ceremony">
-      <div className="certificate-body">
-        <div>
-          {latest.winners.map((winner, i) => {
-            const domain = getDomain(winner.domainId);
-            return (
-              <div className="recipient" key={i}>
-                {domain && <p className="award-domain">Domain {domain.indexEn} · {domain.nameEn}</p>}
-                <h3 lang="en">{pick(winner, "award", "en")}</h3>
-                <p><span lang="zh">「{winner.award}」</span> · {pick(winner, "name", lang)}</p>
-              </div>
-            );
-          })}
-        </div>
-        <div className="certificate-amount">
-          <strong className="figure">{formatAmount(latest.perWinner)}</strong>
-          <p>{t.draw.pool} {formatAmount(latest.pool)} ÷ {t.draw.awardShareCount(latest.winners.length)}</p>
-        </div>
-      </div>
-      <div className="ceremony-meta">
-        <h2>{t.home.latestTitle} · {t.draw.period(latest.period)}</h2>
-        <time dateTime={latest.date}>{formatDate(latest.date, lang)}</time>
-        <Link to={"/winners/" + latest.id}>{t.home.record} →</Link>
-      </div>
-    </section>
-  );
+  return <Certificate draw={latest} home />;
 }
 
 function Origin() {

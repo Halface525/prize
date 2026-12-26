@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router";
 import { MarkdownBody } from "../components/MarkdownBody";
 import { EmptyState } from "../components/EmptyState";
-import { getBulletin } from "../data/bulletin";
+import { getBulletin, bulletinNumber, paperURL } from "../data/bulletin";
 import { useArticle } from "../hooks/useArticle";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useI18n, pick, localizedPath } from "../i18n";
@@ -35,36 +35,16 @@ export function BulletinItemPage() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-6">
-      <Link
-        to="/bulletin"
-        className="font-sans text-[13px] transition-opacity hover:opacity-60"
-        style={{ color: "var(--gold)" }}
-      >
-        {t.bulletin.back}
-      </Link>
-
-      <header className="mt-8 border-b pb-7" style={{ borderColor: "var(--line)" }}>
-        <div className="flex flex-wrap items-center gap-3">
-          <span
-            className="font-sans rounded-full px-2.5 py-1 text-[11px] tracking-wide"
-            style={{
-              background: item.kind === "interview" ? "var(--gold)" : "var(--cream)",
-              color: item.kind === "interview" ? "#fff" : "var(--muted)",
-            }}
-          >
-            {t.bulletin[KIND_LABEL_KEY[item.kind]]}
-          </span>
-          <span className="font-sans text-[13px] text-[var(--muted)]">
-            {formatDate(item.date, lang)}
-          </span>
+    <div className="edition reader">
+      <Link to="/bulletin" className="text-link">{t.bulletin.back}</Link>
+      <header className={"mt-8 " + (item.kind === "notice" ? "notice-heading" : "story-heading")}>
+        <div className="folio">{t.bulletin[KIND_LABEL_KEY[item.kind]]} · {bulletinNumber(item)}</div>
+        <h1>{pick(item,"title",lang)}</h1>
+        <div className="pair flex-wrap">
+          <time>{formatDate(item.date,lang)}</time>
+          {item.pdf && <a className="action" href={paperURL(item,lang)} download>{lang === "zh" ? "下载论文" : "Download paper"} PDF ↓</a>}
         </div>
-
-        <h1 className="font-display mt-4 text-3xl font-bold leading-tight sm:text-4xl">
-          {pick(item, "title", lang)}
-        </h1>
       </header>
-
       <div className="mt-8">
         {loading && <p className="py-12 text-center text-sm text-[var(--muted)]">{t.common.loading}</p>}
 

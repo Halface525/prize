@@ -1,100 +1,62 @@
-import { useState } from "react";
-import { Link } from "react-router";
+import { useEffect } from "react";
+import { Link, useLocation, useSearchParams } from "react-router";
 import { SectionHeading } from "../components/SectionHeading";
-import { EmptyState } from "../components/EmptyState";
-import { sortedBulletins, BULLETIN_KINDS } from "../data/bulletin";
+import { sortedBulletins, bulletinNumber } from "../data/bulletin";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useI18n, pick } from "../i18n";
-import { formatDate } from "../utils/time";
 
-const KIND_LABEL_KEY = { notice: "kindNotice", dispatch: "kindDispatch" };
+function Entry({ item }) {
+  const {lang,t} = useI18n();
+  return <Link className="gazette-row" to={"/bulletin/" + item.id}>
+    <time>{item.date}</time>
+    <span>{pick(item,"title",lang)}</span>
+    <small>{item.kind === "notice" ? t.bulletin.kindNotice : t.bulletin.kindDispatch} ↗</small>
+  </Link>;
+}
 
 export function BulletinPage() {
-  const { lang, t } = useI18n();
+  const {lang,t} = useI18n();
+  const zh = lang === "zh";
+  const [params,setParams] = useSearchParams();
+  const kind = params.get("kind");
+  const {hash} = useLocation();
+  useEffect(() => {
+    if (hash === "#issues") document.getElementById("issues")?.scrollIntoView();
+  }, [hash,kind]);
+  const notices = sortedBulletins("notice");
+  const [featured,...past] = sortedBulletins("dispatch");
+  const list = sortedBulletins(["notice","dispatch"].includes(kind) ? kind : null);
   useDocumentTitle(t.bulletin.pageTitle);
-
-  const [filter, setFilter] = useState(null); // null = 全部
-  const list = sortedBulletins(filter);
-
-  const tabs = [
-    { key: null, label: t.bulletin.filterAll },
-    ...BULLETIN_KINDS.map((k) => ({ key: k, label: t.bulletin[KIND_LABEL_KEY[k]] })),
-  ];
-
-  return (
-    <div className="mx-auto max-w-3xl px-6">
-      <SectionHeading
-        eyebrow={t.nav.bulletin}
-        title={t.bulletin.title}
-        description={t.bulletin.desc}
-      />
-
-      {/* 分类 */}
-      <div className="mt-8 flex flex-wrap items-center gap-2">
-        {tabs.map((tab) => {
-          const active = filter === tab.key;
-          return (
-            <button
-              key={tab.key ?? "all"}
-              type="button"
-              onClick={() => setFilter(tab.key)}
-              className="font-sans rounded-full border px-3.5 py-1.5 text-[13px] transition-colors"
-              style={{
-                borderColor: active ? "var(--ink)" : "var(--line)",
-                background: active ? "var(--ink)" : "transparent",
-                color: active ? "var(--paper)" : "var(--muted)",
-              }}
-            >
-              {tab.label}
-            </button>
-          );
-        })}
-        <span className="font-sans ml-auto text-[12px] text-[var(--muted)]">
-          {t.bulletin.count(list.length)}
-        </span>
+  return <div className="edition">
+    <SectionHeading eyebrow="The Halface Bulletin" title={t.home.gazette}/>
+    {featured && <section className="gazette">
+      <Link className="cover-story" to={"/bulletin/" + featured.id}>
+        <div className="pair"><span>{t.bulletin.kindDispatch} / {bulletinNumber(featured)}</span><time>{featured.date}</time></div>
+        <img src={import.meta.env.BASE_URL + (featured.cover || "prize-dispatch.jpg")} alt="" />
+        <h2>{pick(featured,"title",lang)}</h2>
+        {featured.summary && <p>{pick(featured,"summary",lang)}</p>}
+        <span className="text-link">{zh ? "阅读全文" : "Read the story"} ↗</span>
+      </Link>
+      <div>
+        <h2 className="section-title">{zh ? "最近公告" : "Recent notices"}</h2>
+        {notices.slice(0,5).map(item => <Entry key={item.id} item={item}/>)}
+        <Link className="text-link" to="/bulletin?kind=notice#issues">{zh ? "查看全部公告" : "All notices"} →</Link>
       </div>
-
-      {/* 列表 */}
-      {list.length === 0 ? (
-        <EmptyState
-          className="mt-8"
-          text={filter ? t.bulletin.emptyFiltered : t.bulletin.empty}
-        />
-      ) : (
-        <ul className="mt-8">
-          {list.map((b) => (
-            <li
-              key={b.id}
-              className="border-t first:border-t-0"
-              style={{ borderColor: "var(--line)" }}
-            >
-              <Link
-                to={`/bulletin/${b.id}`}
-                className="group block py-6 transition-opacity hover:opacity-70"
-              >
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1.5">
-                  <span
-                    className="font-sans rounded-full px-2 py-0.5 text-[11px] tracking-wide"
-                    style={{
-                      background: b.kind === "interview" ? "var(--gold)" : "var(--cream)",
-                      color: b.kind === "interview" ? "#fff" : "var(--muted)",
-                    }}
-                  >
-                    {t.bulletin[KIND_LABEL_KEY[b.kind]]}
-                  </span>
-                  <span className="font-sans text-[12px] text-[var(--muted)]">
-                    {formatDate(b.date, lang)}
-                  </span>
-                </div>
-
-                <h3 className="font-display mt-2.5 text-xl font-bold leading-snug">
-                  {pick(b, "title", lang)}
-                </h3>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
+    </section>}
+    {past.length > 0 && <section className="mt-14">
+      <h2 className="section-title">{zh ? "往期通讯" : "Previous dispatches"}</h2>
+      {past.map(item => <Entry key={item.id} item={item}/>)}
+    </section>}
+    <section id="issues" className="anchor-target mt-16">
+      <div className="pair flex-wrap mb-6">
+        <h2 className="section-title">{zh ? "公报目录" : "Index"} · {list.length}</h2>
+        <div className="switcher">
+          {[[null,t.bulletin.filterAll],["notice",t.bulletin.kindNotice],["dispatch",t.bulletin.kindDispatch]].map(([id,label]) =>
+            <button key={label} aria-pressed={id === kind} onClick={() => setParams(id ? {kind:id} : {})}>{label}</button>)}
+        </div>
+      </div>
+      {list.map(item => <Entry key={item.id} item={item}/>)}
+      {!list.length && <p>{t.bulletin.emptyFiltered}</p>}
+    </section>
+  </div>;
 }

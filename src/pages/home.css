@@ -94,13 +94,14 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border-radius: 22px;
+  border-radius: 10px;
+  border: 1px solid #ddd8ce;
   padding: 32px clamp(24px, 3vw, 46px);
 }
 .home-status .eyebrow { font: 600 15px/1.5 var(--font-sans); letter-spacing: .1em; }
 .status-value { margin: 12px 0; font: 700 clamp(30px, 3vw, 44px)/1.25 var(--font-display); }
 .home-status p { font-size: 15px; line-height: 1.7; text-wrap: pretty; }
-.account-slip { background: #f9e8be; color: #513716; }
+.account-slip { background: #faf8f2; color: var(--ink); }
 .account-slip .status-value { font-size: clamp(44px,4vw,62px); }
 .account-slip p { margin-bottom: 22px; }
 .status-foot {
@@ -109,23 +110,16 @@
   justify-content: space-between;
   gap: 6px 12px;
   margin-top: auto;
-  border-top: 1px dashed #ad874a;
+  border-top: 1px solid #d5c7aa;
   padding-top: 16px;
   font: 400 13px/1.5 var(--font-sans);
 }
-.status-foot::before, .status-foot::after {
-  content: "";
-  position: absolute;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: white;
-  margin-top: -30px;
-}
-.status-foot::before { left: -13px; }
-.status-foot::after { right: -13px; }
-.selection-summary { background: #e3f1e9; color: #174f43; isolation: isolate; }
-.week-art { position: absolute; z-index: -1; width: min(35%,280px); top: 0; right: 0; }
+.home-status .account-slip { border-top: 3px solid #b58e4c; }
+.home-status .selection-summary { background: #f8faf9; border-color: #dae3df; border-top: 3px solid #356555; color: var(--ink); isolation: isolate; }
+.home-status .account-slip .eyebrow { color: #80591b; }
+.home-status .selection-summary .eyebrow { color: #305d50; }
+.home-status p, .status-foot { color: #505962; }
+.week-art { position: absolute; z-index: -1; width: min(30%,230px); top: 2%; right: 2%; opacity: .65; }
 .selection-summary p { margin-bottom: 24px; }
 .clock-parts { display: flex; gap: clamp(8px,1.3vw,20px); margin: 14px 0; font: 13px var(--font-sans); }
 .clock-parts .figure { font-size: clamp(26px, 3vw, 44px); line-height: 1.2; margin-right: 4px; font-variant-numeric: tabular-nums; }

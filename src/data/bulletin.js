@@ -20,6 +20,10 @@ export const bulletins = [
   {
     id: "2026-12-22-wp-interest-is-all-you-need",
     kind: "dispatch",
+    number: "WP-HF-2026-01",
+    pdf: true,
+    summary: "当执行变得便宜，做什么、问什么、为何而做，成了更稀缺的能力。",
+    summaryEn: "When execution gets cheaper, choosing what to do, what to ask and why becomes the scarce skill.",
     date: "2026-12-22",
     // 通讯标题只显示论文主标题：不带编号前缀，也不带副标题
     title: "有趣是你所需要的一切",
@@ -198,4 +202,12 @@ export function sortedBulletins(kind = null) {
 /** 按 id 取一条 */
 export function getBulletin(id) {
   return bulletins.find((b) => b.id === id);
+}
+
+export function bulletinNumber(item) {
+  return item.number || item.id;
+}
+
+export function paperURL(item, lang) {
+  return import.meta.env.BASE_URL + "content/bulletin/" + item.id + "/" + item.id + "-" + lang + ".pdf";
 }
