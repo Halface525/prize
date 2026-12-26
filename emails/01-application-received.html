@@ -42,12 +42,15 @@
     margin-bottom: 28px;
   }
 
-  /* 半面标记：左金右藏青，与站点的半圆标记同构。
-     邮件里画不出圆（不能用 SVG，图片又默认被屏蔽），所以用两格 table 拼。 */
-  .mark { margin: 0 auto 28px; border-collapse: collapse; }
-  .mark td { width: 26px; height: 52px; font-size: 0; line-height: 0; }
-  .mark .m-left  { background: #c9a961; border-radius: 26px 0 0 26px; }
-  .mark .m-right { background: #1b2a6b; border-radius: 0 26px 26px 0; }
+  /* 邮件徽记按 60px 网格绘制，不依赖外部图片。 */
+  .mark { margin: 0 auto 28px; border-collapse: separate; border-spacing: 0; }
+  .mark td { padding: 0; font-size: 0; line-height: 0; }
+  .mark .m-left { padding-bottom: 8px; padding-right: 3px; }
+  .mark .m-right { padding-top: 8px; }
+  .m-disc { width: 25px; height: 50px; background: #16264d; border-radius: 25px 0 0 25px; }
+  .m-ring { width: 25px; height: 28px; padding: 11px 0; box-sizing: content-box; background: #bc934c; border-radius: 0 25px 25px 0; }
+  .m-space { width: 14px; height: 16px; padding: 7px 0 5px; box-sizing: content-box; background: #fff; border-radius: 0 14px 14px 0; }
+  .m-leaf { width: 10px; height: 16px; background: #39836b; border-radius: 100% 0 100% 0; }
 
   h1 { font-size: 30px; font-weight: 600; margin-bottom: 8px; letter-spacing: 0.02em; }
 
@@ -118,8 +121,8 @@
     <div class="logo">Halface Prize · 半面奖</div>
     <table role="presentation" class="mark" cellpadding="0" cellspacing="0" border="0" align="center">
       <tr>
-        <td class="m-left">&nbsp;</td>
-        <td class="m-right">&nbsp;</td>
+        <td class="m-left"><div class="m-disc">&nbsp;</div></td>
+        <td class="m-right"><div class="m-ring"><div class="m-space"><div class="m-leaf">&nbsp;</div></div></div></td>
       </tr>
     </table>
     <h1>申请回执</h1>

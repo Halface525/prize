@@ -25,8 +25,9 @@ export function CommitteePage() {
   useDocumentTitle(t.committee.pageTitle);
 
   const colors = [
-    { name: t.committee.markGold, hex: "#C9A961" },
-    { name: t.committee.markNavy, hex: "#1B2A6B" },
+    { name: t.committee.markNavy, hex: "#16264D" },
+    { name: t.committee.markGold, hex: "#BC934C" },
+    { name: t.committee.markJade, hex: "#39836B" },
   ];
 
   return (

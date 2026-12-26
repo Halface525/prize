@@ -27,7 +27,7 @@ export function DrawCard({ draw }) {
     <Link to={`/winners/${draw.id}`} className="block">
       <article className="prize-card overflow-hidden">
         {/* 抬头。底边用金线而不是灰线：灰线在白底上几乎看不见，抬头就不成立。
-            左边压一个半面标记 —— 两个主题色被设计成一对就是在这个图形里，
+            左边压一个半面标记，
             放在每条记录上等于盖印。它是固定尺寸，不随内容变。 */}
         <header
           className="flex items-center gap-3.5 border-b px-6 py-4"

@@ -31,7 +31,7 @@ export function DrawRecord({ draw, content, loading, error }) {
   return (
     <article className="prize-card overflow-hidden">
       {/* 抬头。底边用金线而不是灰线：灰线在白底上几乎看不见，抬头就不成立。
-          左边压一个半面标记 —— 两个主题色被设计成一对就是在这个图形里。 */}
+          左边压一个半面标记。 */}
       <header
         className="flex items-center gap-4 border-b px-6 py-5 sm:px-8"
         style={{ borderColor: "var(--goldlight)", background: "var(--cream)" }}
