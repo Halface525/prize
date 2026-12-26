@@ -25,18 +25,10 @@ export function Countdown({ className = "" }) {
   if (drawPhase(now) === "judging") {
     return (
       <div className={className}>
-        <div className="text-center">
-          <h2 className="eyebrow mb-4">{t.home.selection}</h2>
-          <div
-            className="font-display text-2xl font-bold leading-none sm:text-3xl"
-            style={{ color: "var(--gold)" }}
-          >
-            {t.countdown.judging}
-          </div>
-          <p className="mx-auto mt-3 max-w-[22rem] text-[13.5px] leading-relaxed text-[var(--muted)]">
-            {t.home.schedule} {t.countdown.judgingNote}
-          </p>
-        </div>
+        <h2 className="eyebrow">{t.home.selection}</h2>
+        <div className="status-value">{t.countdown.judging}</div>
+        <p>{t.countdown.judgingNote}</p>
+        <div className="status-foot">{t.home.schedule}</div>
       </div>
     );
   }
@@ -45,8 +37,8 @@ export function Countdown({ className = "" }) {
 
   return (
     <div className={className}>
-      <h2 className="eyebrow mb-3 text-center">{t.countdown.toNext}</h2>
-      <div className="flex items-stretch justify-center gap-2 sm:gap-3">
+      <h2 className="eyebrow mb-4">{t.countdown.toNext}</h2>
+      <div className="flex items-stretch gap-2 sm:gap-3 mb-4">
         {UNIT_KEYS.map((key) => (
           <div
             key={key}
@@ -61,7 +53,7 @@ export function Countdown({ className = "" }) {
           </div>
         ))}
       </div>
-      <p className="font-sans mt-4 text-center text-[12px] text-[var(--muted)]">
+      <p className="status-foot">
         {t.countdown.nextAt}: {formatDrawTime(target, lang)}
         {t.countdown.beijingTime}
       </p>
