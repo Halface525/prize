@@ -45,24 +45,16 @@ export const en = {
       "For people, animals, artificial intelligences and objects whose days are going rather well.",
 
     originEyebrow: "Origin",
-    originTitle: "Why this prize exists",
-    origin: `Merit has no shortage. Every year brings enough prizes, enough rankings, enough performance reviews, enough "best of the year." A prize for merit does not lack company.
-
-So this prize does not reward merit. It rewards interesting.
-
-The Committee does not define "interesting." It states only what is not:
-
-- comparable
-- accumulable
-- displayable
-- optimisable
-- fit for a CV
-
-The Committee holds that interesting is the one quality that cannot be optimised. You may deliberately use less AI, or deliberately eat in the canteen more often — the Committee does not check, and does not mark you down for it. It is only that people who do so tend not to win.
-
-**On money.** The prize comes entirely from the personal savings of Halface. The Committee accumulates no capital, conducts no investment, and returns the account to zero after every drawing. The explanation: money left in an account does not become more interesting.
-
-**On the Committee.** The Prize was founded by one person, and the Committee began as that person alone. One person opposing meritocracy is like one person opposing the weather.`,
+    originTitle: "For the other half of life",
+    origin: {
+      intro: "No one applied for the first Halface Prize. The charter allowed the Committee to choose a winner anyway. So Halface, its sole member, awarded the prize to himself, out of his own savings.",
+      principle: "One person opposing meritocracy is like one person opposing the weather.",
+      observation: "The weather went on as usual. Every Friday, the Committee makes a ceremony of things that never make it onto a CV. If nothing interesting turns up, the prize stays vacant.",
+      closing: "There are enough “best of the year” awards. For the other half of life, interesting is enough.",
+      archive: "From the first round",
+      excerpt: "The Committee notes that this person has received no remuneration from the post. The figure published above is that fact.",
+      read: "Read the first record",
+    },
     originClosing: "do something interesting.",
 
     // 只有领域页的表头小标签还在用这一节；首页的领域卡片已移除

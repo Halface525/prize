@@ -1,7 +1,6 @@
 import { Link } from "react-router";
 import { HeroCard } from "../components/HeroCard";
 import { Countdown } from "../components/Countdown";
-import { MarkdownBody } from "../components/MarkdownBody";
 import { GoldButton } from "../components/GoldButton";
 import { Mark } from "../components/Mark";
 import { latestDraw, sortedDraws } from "../data/draws";
@@ -36,21 +35,66 @@ function LeafArrow() {
 function Result() {
   const { lang, t } = useI18n();
   if (!latest) return null;
+  if (!latest.winners.length) {
+    return (
+      <section className="vacancy-strip">
+        <div>
+          <h2>{t.home.latestTitle} · {t.draw.period(latest.period)}</h2>
+          <time dateTime={latest.date}>{formatDate(latest.date, lang)}</time>
+        </div>
+        <div>
+          <h3>{t.draw.vacant}</h3>
+          <p>{t.home.vacancy}</p>
+        </div>
+        <div>
+          <span>{t.draw.pool} · {formatAmount(latest.pool)}</span>
+          <Link to={"/winners/" + latest.id}>{t.home.record} →</Link>
+        </div>
+      </section>
+    );
+  }
   return (
     <section className="ceremony">
       <span className="seal"><Mark size={44} /></span>
       <h2 className="eyebrow">{t.home.latestTitle} · {t.draw.period(latest.period)}</h2>
-      <h3>{latest.winners.length
-        ? latest.winners.map(w => pick(w, "award", lang)).join(t.home.recentAwardSep)
-        : t.draw.vacant}</h3>
-      <p>{latest.winners.length
-        ? latest.winners.map(w => pick(w, "name", lang)).join(t.home.recentAwardSep)
-        : t.home.vacancy}</p>
+      <h3>{latest.winners.map(w => pick(w, "award", lang)).join(t.home.recentAwardSep)}</h3>
+      <p>{latest.winners.map(w => pick(w, "name", lang)).join(t.home.recentAwardSep)}</p>
       <p className="ceremony-meta">
         <time dateTime={latest.date}>{formatDate(latest.date, lang)}</time>
         <span>{t.draw.pool} · {formatAmount(latest.pool)}</span>
       </p>
       <Link to={"/winners/" + latest.id}>{t.home.record} →</Link>
+    </section>
+  );
+}
+
+function Origin() {
+  const { lang, t: { home: h } } = useI18n();
+  const o = h.origin;
+  const first = sortedDraws().find(d => d.period === 1);
+  const winner = first.winners[0];
+  return (
+    <section className="origin-copy">
+      <div className="origin-lead">
+        <div className="eyebrow">{h.originEyebrow}</div>
+        <h2>{h.originTitle}</h2>
+        <p>{o.intro}</p>
+        <p className="origin-principle">{o.principle}</p>
+        <p>{o.observation}</p>
+        <p>{o.closing}</p>
+        <p className="origin-signature">{h.originClosing}</p>
+      </div>
+      <Link className="origin-file" to={"/winners/" + first.id}>
+        <div className="file-head"><span>{o.archive}</span><time>{first.date}</time></div>
+        <h3>{pick(winner, "award", lang)}</h3>
+        <p>{pick(winner, "name", lang)}</p>
+        <div className="file-metric">
+          <span>{pick(winner, "metricLabel", lang)}</span>
+          <strong className="figure">{winner.metric}</strong>
+        </div>
+        <blockquote>{o.excerpt}</blockquote>
+        <div className="file-foot">{o.read}<LeafArrow /></div>
+      </Link>
     </section>
   );
 }
@@ -110,13 +154,7 @@ export function HomePage() {
           </Link>
         ))}
       </section>
-      <section className="origin-copy">
-        <h2>{h.originTitle}</h2>
-        <div className="mx-auto max-w-[720px]">
-          <MarkdownBody>{h.origin}</MarkdownBody>
-          <p className="font-display mt-8 text-center text-xl italic">{h.originClosing}</p>
-        </div>
-      </section>
+      <Origin />
       <section className="home-apply">
         <img alt="" src={import.meta.env.BASE_URL + "prize-mist.jpg"} loading="lazy" />
         <h2>{h.ctaTitle}</h2>
