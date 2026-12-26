@@ -1,4 +1,5 @@
-import { Atlas, plateStyle } from "../components/Atlas";
+import { plateStyle } from "../data/plates";
+import { Atlas } from "../components/Atlas";
 import { drawsByDomain } from "../data/draws";
 import { Link, useParams } from "react-router";
 import { MarkdownBody } from "../components/MarkdownBody";

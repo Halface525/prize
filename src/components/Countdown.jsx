@@ -28,9 +28,9 @@ export function Countdown({ className = "" }) {
   return (
     <section className={className}>
       <svg className="week-art" viewBox="0 0 260 150" aria-hidden="true" fill="none">
-        <circle cx="167" cy="64" r="36" fill="#edb85d" />
+        <circle cx="167" cy="64" r="36" fill="#bc934c" />
         {Array.from({ length: 12 }, (_, i) => (
-          <path key={i} d={`M0 ${146+i*4} Q68 ${140-i*4} 135 ${85+i*4} T280 ${59+i*7}`} stroke="#70a591" strokeWidth=".9" />
+          <path key={i} d={`M0 ${146+i*4} Q68 ${140-i*4} 135 ${85+i*4} T280 ${59+i*7}`} stroke="#6a877e" strokeWidth=".9" />
         ))}
         <path d="M64 42q7 -3 13 3q2 -7 10 -9M91 25q5 -2 9 2q2 -5 7 -6" stroke="#386657" strokeWidth="1.6" />
       </svg>

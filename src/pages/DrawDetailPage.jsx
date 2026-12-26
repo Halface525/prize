@@ -38,7 +38,7 @@ export function DrawDetailPage() {
   const older = idx >= 0 && idx < ordered.length - 1 ? ordered[idx + 1] : null;
 
   return (
-    <div className="mx-auto max-w-3xl px-6">
+    <div className="edition record-page">
       <Link
         to="/winners"
         className="font-sans text-[13px] transition-opacity hover:opacity-60"

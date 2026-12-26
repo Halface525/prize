@@ -1,7 +1,8 @@
+import { plateStyle } from "../data/plates";
 import { Link } from "react-router";
 import { awardsOfDomain } from "../data/awards";
 import { useI18n, pick } from "../i18n";
-import { Atlas, plateStyle } from "./Atlas";
+import { Atlas } from "./Atlas";
 
 export function DomainCard({ domain }) {
   const { lang, t } = useI18n();

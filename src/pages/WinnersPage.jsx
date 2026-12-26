@@ -1,90 +1,44 @@
-import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { SectionHeading } from "../components/SectionHeading";
 import { DrawCard } from "../components/DrawCard";
-import { EmptyState } from "../components/EmptyState";
 import { drawsByDomain, domainsWithLaureates } from "../data/draws";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useI18n, pick } from "../i18n";
-import { charterLink, charterRefClass } from "../utils/charter";
+import { charterLink } from "../utils/charter";
 
 export function WinnersPage() {
   const { lang, t } = useI18n();
   useDocumentTitle(t.winners.pageTitle);
-
-  const [domainId, setDomainId] = useState(null);
-  const list = drawsByDomain(domainId);
-
-  // 只列出「出过获奖者」的领域——八个领域全列出来会有大半是空的
-  const filterDomains = domainsWithLaureates();
-  const tabs = [
-    { id: null, label: t.common.all },
-    ...filterDomains.map((d) => ({ id: d.id, label: pick(d, "name", lang) })),
-  ];
+  const [params, setParams] = useSearchParams();
+  const all = params.get("view") === "all";
+  const domains = domainsWithLaureates();
+  const domain = !all && domains.find(d => d.id === params.get("domain"));
+  const rounds = drawsByDomain(domain?.id).filter(d => all || d.winners.length);
+  const zh = lang === "zh";
 
   return (
-    <div className="mx-auto max-w-3xl px-6">
-      <SectionHeading
-        eyebrow={t.nav.winners}
-        title={t.winners.title}
-        description={t.winners.desc}
-      />
-
-      {list.length === 0 && !domainId ? (
-        <EmptyState className="mt-10" text={t.winners.empty} />
-      ) : (
-        <>
-          <div className="mt-8 flex flex-wrap items-center gap-2">
-            {/* 只有一个领域出过获奖者时不必显示筛选 */}
-            {filterDomains.length > 1 &&
-              tabs.map((tab) => {
-                const active = domainId === tab.id;
-                return (
-                  <button
-                    key={tab.id ?? "all"}
-                    type="button"
-                    onClick={() => setDomainId(tab.id)}
-                    className="font-sans rounded-full border px-3.5 py-1.5 text-[13px] transition-colors"
-                    style={{
-                      borderColor: active ? "var(--ink)" : "var(--line)",
-                      background: active ? "var(--ink)" : "transparent",
-                      color: active ? "var(--paper)" : "var(--muted)",
-                    }}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            <span className="font-sans ml-auto text-[12px] text-[var(--muted)]">
-              {t.winners.count(list.length)}
-            </span>
-          </div>
-
-          <div className="mt-5 space-y-4">
-            {list.map((draw) => (
-              <DrawCard key={draw.id} draw={draw} />
-            ))}
-          </div>
-        </>
-      )}
-
-      <section className="mt-14">
-        <div
-          className="rounded-2xl border px-6 py-8"
-          style={{ borderColor: "var(--line)", background: "var(--cream)" }}
-        >
-          <h3 className="font-display text-xl font-bold">{t.winners.vacancyTitle}</h3>
-          <p className="mt-3 text-[15px] leading-relaxed text-[var(--muted)]">
-            {t.winners.vacancyDesc}
-          </p>
-          <Link
-            to={charterLink.article(29)}
-            className={`${charterRefClass} mt-4 inline-block`}
-            style={{ color: "var(--gold)" }}
-          >
-            {t.charter.refArticle(29)}
-          </Link>
+    <div className="edition">
+      <SectionHeading eyebrow="The Halface Archive" title={all ? (zh ? "历期开奖" : "All rounds") : t.home.laureates}>
+        <div className="switcher">
+          <button aria-pressed={!all} onClick={() => setParams({})}>{t.draw.laureates}</button>
+          <button aria-pressed={all} onClick={() => setParams({ view: "all" })}>{zh ? "全部期次" : "All rounds"}</button>
         </div>
+      </SectionHeading>
+      <div className="archive-bar pair">
+        {!all && <select aria-label={t.home.domainsEyebrow} value={domain?.id || ""}
+          onChange={e => setParams(e.target.value ? {domain:e.target.value} : {})}>
+          <option value="">{zh ? "全部领域" : "All domains"}</option>
+          {domains.map(d => <option value={d.id} key={d.id}>{pick(d,"name",lang)}</option>)}
+        </select>}
+        <span>{t.winners.count(rounds.length)}</span>
+      </div>
+      {!rounds.length && <p className="py-10">{t.winners.empty}</p>}
+      {rounds.map(d => <DrawCard key={d.id} draw={d} compact={all} domain={domain?.id}/>)}
+      <section className="paper-note mt-12">
+        <h2 className="section-title">{t.winners.vacancyTitle}</h2>
+        <p className="my-3">{t.winners.vacancyDesc}</p>
+        <p>{t.winners.desc}</p>
+        <Link className="text-link" to={charterLink.article(29)}>{t.charter.refArticle(29)}</Link>
       </section>
     </div>
   );
