@@ -1,3 +1,5 @@
+import { SlidingPill } from "../components/SlidingPill";
+import { LeafArrow } from "../components/LeafArrow";
 import { useEffect } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
 import { SectionHeading } from "../components/SectionHeading";
@@ -10,7 +12,7 @@ function Entry({ item }) {
   return <Link className="gazette-row" to={"/bulletin/" + item.id}>
     <time>{item.date}</time>
     <span>{pick(item,"title",lang)}</span>
-    <small>{item.kind === "notice" ? t.bulletin.kindNotice : t.bulletin.kindDispatch} ↗</small>
+    <small>{item.kind === "notice" ? t.bulletin.kindNotice : t.bulletin.kindDispatch} <LeafArrow /></small>
   </Link>;
 }
 
@@ -36,12 +38,12 @@ export function BulletinPage() {
         <img src={import.meta.env.BASE_URL + (featured.cover || "prize-dispatch.jpg")} alt="" />
         <h2>{pick(featured,"title",lang)}</h2>
         {featured.summary && <p>{pick(featured,"summary",lang)}</p>}
-        <span className="text-link">{zh ? "阅读全文" : "Read the story"} ↗</span>
+        <span className="text-link">{zh ? "阅读全文" : "Read the story"} <LeafArrow /></span>
       </Link>
       <div>
         <h2 className="section-title">{zh ? "最近公告" : "Recent notices"}</h2>
         {notices.slice(0,5).map(item => <Entry key={item.id} item={item}/>)}
-        <Link className="text-link" to="/bulletin?kind=notice#issues">{zh ? "查看全部公告" : "All notices"} →</Link>
+        <Link className="text-link" to="/bulletin?kind=notice#issues">{zh ? "查看全部公告" : "All notices"} <LeafArrow>→</LeafArrow></Link>
       </div>
     </section>}
     {past.length > 0 && <section className="mt-14">
@@ -51,10 +53,10 @@ export function BulletinPage() {
     <section id="issues" className="anchor-target mt-16">
       <div className="pair flex-wrap mb-6">
         <h2 className="section-title">{zh ? "公报目录" : "Index"} · {list.length}</h2>
-        <div className="switcher">
+        <SlidingPill>
           {[[null,t.bulletin.filterAll],["notice",t.bulletin.kindNotice],["dispatch",t.bulletin.kindDispatch]].map(([id,label]) =>
             <button key={label} aria-pressed={id === kind} onClick={() => navigate("/bulletin" + (id ? "?kind=" + id : "") + "#issues")}>{label}</button>)}
-        </div>
+        </SlidingPill>
       </div>
       {list.map(item => <Entry key={item.id} item={item}/>)}
       {!list.length && <p>{t.bulletin.emptyFiltered}</p>}

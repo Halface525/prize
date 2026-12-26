@@ -1,3 +1,4 @@
+import { LeafArrow } from "./LeafArrow";
 import { Link } from "react-router";
 import { recentUpdates } from "../data/updates";
 import { formatDate } from "../utils/time";
@@ -102,7 +103,7 @@ export function RecentUpdates({ excludeDrawId = null, limit = 6 }) {
                   style={{ color: "var(--gold)" }}
                   aria-hidden="true"
                 >
-                  →
+                  <LeafArrow>→</LeafArrow>
                 </span>
               </Link>
             </li>

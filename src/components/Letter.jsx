@@ -1,3 +1,4 @@
+import { LeafArrow } from "./LeafArrow";
 import { useState } from "react";
 import { useI18n } from "../i18n";
 import { site } from "../data/site";
@@ -69,6 +70,19 @@ export function Letter() {
             <textarea {...props} rows={key === "story" ? 4 : 2} /> : <input {...props} />}
         </label>;
       })}
+      <div className="letter-notes">
+        <strong>{zh ? "写信提示" : "Notes on writing"}</strong>
+        <ul>
+          <li>{zh ? "不必正式，也不必长——写清楚发生了什么就好。" : "No need to be formal or long — just say what happened."}</li>
+          <li>{zh ? "写具体的事，而不是评价；越具体，越容易归类。" : "Describe something concrete rather than pass judgement; the more concrete, the easier it is to file."}</li>
+          <li>{zh ? "可以为自己申请，也可代为他人、动物、器物或人工智能申请。" : "Apply for yourself, or on behalf of another person, an animal, an object or an artificial intelligence."}</li>
+        </ul>
+      </div>
+      <div className="letter-sign">
+        <p>{zh ? "此致" : "Yours sincerely,"}</p>
+        <p className="sign-line">{name === "____" ? (zh ? "申请人" : "Applicant") : name}</p>
+        <p>{new Date().toLocaleDateString(zh ? "zh-CN" : "en-GB")}</p>
+      </div>
       <details open={preview} onToggle={e => setPreview(e.currentTarget.open)}>
         <summary>{zh ? "预览邮件" : "Preview email"}</summary>
         <pre>{message}</pre>
@@ -76,7 +90,7 @@ export function Letter() {
       {long && <p role="status">{zh ? "信件较长，请先复制，再粘贴到邮件正文。" : "For longer letters, copy and paste the text into your email."}</p>}
       <div className="flex flex-wrap gap-3 mt-5">
         <button className="action" onClick={copy}>{zh ? "复制申请" : "Copy letter"}</button>
-        <a className="action primary" href={long ? base : mail}>{t.apply.openMail} ↗</a>
+        <a className="action primary" href={long ? base : mail}>{t.apply.openMail} <LeafArrow /></a>
       </div>
       <p aria-live="polite">{status === "copied" ? t.apply.copied : status === "error" ? t.apply.copyFailed : ""}</p>
     </section>

@@ -1,3 +1,4 @@
+import { LeafArrow } from "../components/LeafArrow";
 import { Link, useParams } from "react-router";
 import { DrawRecord } from "../components/DrawRecord";
 import { EmptyState } from "../components/EmptyState";
@@ -24,7 +25,7 @@ export function DrawDetailPage() {
             className="font-sans text-[13px] transition-opacity hover:opacity-60"
             style={{ color: "var(--gold)" }}
           >
-            {t.winners.back}
+            <LeafArrow reverse>←</LeafArrow> {t.winners.back}
           </Link>
         </EmptyState>
       </div>
@@ -44,7 +45,7 @@ export function DrawDetailPage() {
         className="font-sans text-[13px] transition-opacity hover:opacity-60"
         style={{ color: "var(--gold)" }}
       >
-        {t.winners.back}
+        <LeafArrow reverse>←</LeafArrow> {t.winners.back}
       </Link>
 
       <div className="mt-8">
@@ -63,7 +64,7 @@ export function DrawDetailPage() {
               className="font-sans text-[13px] transition-opacity hover:opacity-60"
               style={{ color: "var(--muted)" }}
             >
-              ← {t.draw.period(older.period)}
+              <LeafArrow reverse>←</LeafArrow> {t.draw.period(older.period)}
             </Link>
           ) : (
             <span />
@@ -74,7 +75,7 @@ export function DrawDetailPage() {
               className="font-sans text-[13px] transition-opacity hover:opacity-60"
               style={{ color: "var(--muted)" }}
             >
-              {t.draw.period(newer.period)} →
+              {t.draw.period(newer.period)} <LeafArrow>→</LeafArrow>
             </Link>
           )}
         </nav>

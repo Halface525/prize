@@ -1,3 +1,4 @@
+import { LeafArrow } from "./LeafArrow";
 import { LaureateName } from "./LaureateName";
 import { Link } from "react-router";
 import { useI18n, pick } from "../i18n";
@@ -29,7 +30,7 @@ export function DrawCard({ draw, compact, domain }) {
         ))}
       </div>
       {compact && <span>{t.draw.pool} {formatAmount(draw.pool)}</span>}
-      <span aria-hidden="true">↗</span>
+      <LeafArrow />
     </Link>
   );
 }

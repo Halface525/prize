@@ -1,3 +1,4 @@
+import { LeafArrow } from "./LeafArrow";
 import { Link } from "react-router";
 import { MarkdownBody } from "./MarkdownBody";
 import { Certificate } from "./Certificate";
@@ -25,7 +26,7 @@ export function DrawRecord({ draw, content, loading, error }) {
       <div className="record-body">
         {draw.winners.map((w, i) => (
           <div className="public-metric" key={i}>
-            <Link to={"/domains/" + w.domainId} className="text-link">{domainLabel(w, lang)} ↗</Link>
+            <Link to={"/domains/" + w.domainId} className="text-link">{domainLabel(w, lang)} <LeafArrow /></Link>
             {draw.winners.length > 1 && <b>{pick(w, "name", lang)}</b>}
             <span>{pick(w, "metricLabel", lang) || t.draw.metricDefault}</span>
             <strong className="figure">{w.metric}</strong>

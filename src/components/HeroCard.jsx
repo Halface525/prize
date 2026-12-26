@@ -1,3 +1,4 @@
+import { LeafArrow } from "./LeafArrow";
 import { LaureateName } from "./LaureateName";
 import { useRef, useState } from "react";
 import { GoldButton } from "./GoldButton";
@@ -88,9 +89,11 @@ export function HeroCard() {
         <span className="font-sans text-xs tabular-nums tracking-widest">0{index+1} / 0{slides.length}</span>
         {[-1, 1].map(dir => (
           <button key={dir} type="button" aria-label={dir < 0 ? h.prev : h.next} onClick={() => step(dir)}>
-            <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
-              <path d={dir < 0 ? "M12 4l-6 6 6 6" : "M8 4l6 6-6 6"} />
-            </svg>
+            <LeafArrow reverse={dir < 0}>
+              <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
+                <path d={dir < 0 ? "M12 4l-6 6 6 6" : "M8 4l6 6-6 6"} />
+              </svg>
+            </LeafArrow>
           </button>
         ))}
       </div>

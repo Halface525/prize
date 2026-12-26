@@ -1,3 +1,5 @@
+import { SlidingPill } from "../components/SlidingPill";
+import { LeafArrow } from "../components/LeafArrow";
 import { Link, useSearchParams } from "react-router";
 import { SectionHeading } from "../components/SectionHeading";
 import { DrawCard } from "../components/DrawCard";
@@ -19,10 +21,10 @@ export function WinnersPage() {
   return (
     <div className="edition">
       <SectionHeading eyebrow="The Halface Archive" title={all ? (zh ? "历期开奖" : "All rounds") : t.home.laureates}>
-        <div className="switcher">
+        <SlidingPill>
           <button aria-pressed={!all} onClick={() => setParams({})}>{t.draw.laureates}</button>
           <button aria-pressed={all} onClick={() => setParams({ view: "all" })}>{zh ? "全部期次" : "All rounds"}</button>
-        </div>
+        </SlidingPill>
       </SectionHeading>
       <div className="archive-bar pair">
         {!all && <select aria-label={t.home.domainsEyebrow} value={domain?.id || ""}
@@ -38,7 +40,7 @@ export function WinnersPage() {
         <h2 className="section-title">{t.winners.vacancyTitle}</h2>
         <p className="my-3">{t.winners.vacancyDesc}</p>
         <p>{t.winners.desc}</p>
-        <Link className="text-link" to={charterLink.article(29)}>{t.charter.refArticle(29)}</Link>
+        <Link className="text-link" to={charterLink.article(29)}>{t.charter.refArticle(29)} <LeafArrow>→</LeafArrow></Link>
       </section>
     </div>
   );

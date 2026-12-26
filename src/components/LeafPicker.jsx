@@ -1,3 +1,5 @@
+import { SlidingPill } from "./SlidingPill";
+import { LeafArrow } from "./LeafArrow";
 import { useState } from "react";
 import { useI18n } from "../i18n";
 import { DEFAULT_LEAF, parseColor, useLeaf } from "../hooks/useLeaf";
@@ -55,16 +57,15 @@ export function LeafPicker() {
             <p className="mb-5">{text.markBody}</p>
             <h3 className="font-display text-xl font-bold text-navy">{text.leafTitle}</h3>
             <p className="mt-2 text-[15px] leading-relaxed">{text.leafNote}</p>
-            <div className="mt-4 flex flex-wrap gap-1" role="group" aria-label={text.leafPick}>
+            <SlidingPill className="swatches mt-4 flex flex-wrap gap-1" role="group" aria-label={text.leafPick}>
               {swatches.map((hex) => (
                 <button key={hex} type="button" title={hex} aria-label={hex}
                   aria-pressed={color === hex} onClick={() => choose(hex)}
                   className="grid h-11 w-11 cursor-pointer place-items-center rounded-full hover:bg-white/70">
-                  <span style={{ background: hex }} className={"h-7 w-7 rounded-full " +
-                    (color === hex ? "ring-2 ring-navy ring-offset-3 ring-offset-cream" : "")} />
+                  <span style={{ background: hex }} className="h-7 w-7 rounded-full" />
                 </button>
               ))}
-            </div>
+            </SlidingPill>
             <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-sans text-sm text-navy">
               <label className="flex h-11 items-center gap-2 rounded-lg border border-black/20 bg-white px-3 focus-within:ring-2">
                 <span className="h-4 w-4 rounded-full border border-black/15" style={{ background: color }} />
@@ -97,9 +98,9 @@ export function LeafPicker() {
           <div className="flex flex-wrap items-center gap-2 font-sans text-sm text-navy">
             <span className="mr-1">{text.leafDownload}</span>
             <a className="inline-flex h-11 items-center rounded-full border border-navy px-4 hover:bg-navy hover:text-white"
-              download={filename + ".svg"} href={url}>SVG ↓</a>
+              download={filename + ".svg"} href={url}>SVG <LeafArrow>↓</LeafArrow></a>
             <button type="button" className="h-11 cursor-pointer rounded-full border border-navy px-4 hover:bg-navy hover:text-white"
-              onClick={() => downloadPNG(url, filename).catch(() => setFailed(true))}>PNG ↓</button>
+              onClick={() => downloadPNG(url, filename).catch(() => setFailed(true))}>PNG <LeafArrow>↓</LeafArrow></button>
           </div>
         </div>
         {failed && <p role="alert" className="mt-2 text-sm text-red-800">{text.leafError}</p>}

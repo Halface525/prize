@@ -5,6 +5,7 @@ import App from "./App.jsx";
 import { I18nProvider } from "./i18n";
 import "./index.css";
 import "./editorial.css";
+import "./motion.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

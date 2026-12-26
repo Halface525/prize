@@ -1,3 +1,4 @@
+import { LeafArrow } from "./LeafArrow";
 import { plateStyle } from "../data/plates";
 import { Link } from "react-router";
 import { awardsOfDomain } from "../data/awards";
@@ -10,7 +11,7 @@ export function DomainCard({ domain }) {
   return (
     <Link to={"/domains/" + domain.id} style={plateStyle(domain)}
       className={"plate" + (domain.special ? " special" : "")}>
-      <div className="pair"><span>{domain.indexEn}</span><span>↗</span></div>
+      <div className="pair"><span>{domain.indexEn}</span><LeafArrow /></div>
       <Atlas domain={domain} />
       <div className="pair">
         <h2>{pick(domain, "name", lang)}</h2>

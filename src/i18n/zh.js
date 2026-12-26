@@ -60,12 +60,12 @@ export const zh = {
     domainsEyebrow: "领域",
     latestEyebrow: "最新",
     latestTitle: "最新一期开奖",
-    viewAllDraws: "历期开奖档案 →",
+    viewAllDraws: "历期开奖档案",
     recentEyebrow: "近况",
     recentTitle: "最近动态",
     recentKindDraw: "开奖",
     recentAwardSep: "、",
-    recentViewAll: "查看全部公报 →",
+    recentViewAll: "查看全部公报",
     ctaEyebrow: "申请",
     ctaTitle: "本奖采申请制",
     ctaDesc:
@@ -80,7 +80,7 @@ export const zh = {
     asOf: "截至",
     note1: "每期奖金总额等于开奖时刻账户的全部余额，由当期获奖者平分。",
     note1Strong: "开奖后账户归零。",
-    charterRef: "依据章程第二章「奖金」 →",
+    charterRef: "依据章程第二章「奖金」",
   },
 
   countdown: {
@@ -106,8 +106,8 @@ export const zh = {
     createdIn: (n) => `创设于第 ${n} 期`,
     noAwards: "本领域尚无奖项。委员会可于任一期开奖时创设。",
     moreAwards: (n) => `另有 ${n} 项`,
-    back: "← 返回奖项",
-    viewDomain: "查看全部 →",
+    back: "返回奖项",
+    viewDomain: "查看全部",
     awardsCount: "奖项库现有",
     awardsCountNote:
       "本数字只增不减。委员认为必要时可增设奖项，但不会撤销已入库的奖项——撤销会使既往开奖记录失去依据。",
@@ -120,7 +120,7 @@ export const zh = {
       "本奖每周五 A 股收盘后开始评选，每次获奖人数不限。开奖记录一经公示不予修改；如确有错误，以「勘误」形式另行列示，不覆盖原文。",
     empty: "尚无开奖记录。",
     count: (n) => `共 ${n} 期`,
-    back: "← 返回获奖名单",
+    back: "返回获奖名单",
     vacancyTitle: "关于空缺",
     vacancyDesc:
       "某期无人申请、或申请不足以构成获奖理由的，委员会可公示该期「空缺」。空缺按期数正常编号，不顺延、不合并。空缺本身即为该期的开奖结果。",
@@ -135,7 +135,7 @@ export const zh = {
     kindDispatch: "通讯",
     empty: "尚无公报。",
     emptyFiltered: "本类下暂无内容。",
-    back: "← 返回公报",
+    back: "返回公报",
     count: (n) => `共 ${n} 条`,
   },
 
@@ -206,7 +206,7 @@ export const zh = {
     desc: (committee) => `本章程由${committee}制定并解释。`,
     footnote:
       "对本章程条文的解释，以委员会的理解为准。委员会的理解可能随时间变化，但不溯及既往开奖记录。",
-    refArticle: (n) => `章程第 ${n} 条 →`,
+    refArticle: (n) => `章程第 ${n} 条`,
   },
 
   apply: {

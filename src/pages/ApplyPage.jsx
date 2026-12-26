@@ -1,3 +1,4 @@
+import { LeafArrow } from "../components/LeafArrow";
 import { Link } from "react-router";
 import { SectionHeading } from "../components/SectionHeading";
 import { Letter } from "../components/Letter";
@@ -47,7 +48,7 @@ export function ApplyPage() {
               className={`${charterRefClass} mt-4 inline-block`}
               style={{ color: "var(--gold)" }}
             >
-              {t.charter.refArticle(8)}
+              {t.charter.refArticle(8)} <LeafArrow>→</LeafArrow>
             </Link>
           </div>
         </section>
