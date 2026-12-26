@@ -22,41 +22,37 @@ export function Countdown({ className = "" }) {
 
   const target = nextDrawTime(now);
 
-  if (drawPhase(now) === "judging") {
-    return (
-      <div className={className}>
-        <h2 className="eyebrow">{t.home.selection}</h2>
-        <div className="status-value">{t.countdown.judging}</div>
-        <p>{t.countdown.judgingNote}</p>
-        <div className="status-foot">{t.home.schedule}</div>
-      </div>
-    );
-  }
-
+  const judging = drawPhase(now) === "judging";
   const parts = splitDuration(target - now);
 
   return (
-    <div className={className}>
-      <h2 className="eyebrow mb-4">{t.countdown.toNext}</h2>
-      <div className="clock-parts">
-        {UNIT_KEYS.map((key) => (
-          <div
-            key={key}
-            className="min-w-0 flex-1 text-center"
-          >
-            <div className="figure">
-              {String(parts[key]).padStart(2, "0")}
-            </div>
-            <div className="font-sans mt-1.5 text-[11px] tracking-[0.12em] text-[var(--muted)]">
-              {t.countdown[key]}
-            </div>
-          </div>
+    <section className={className}>
+      <svg className="week-art" viewBox="0 0 260 150" aria-hidden="true" fill="none">
+        <circle cx="167" cy="64" r="36" fill="#edb85d" />
+        {Array.from({ length: 12 }, (_, i) => (
+          <path key={i} d={`M0 ${146+i*4} Q68 ${140-i*4} 135 ${85+i*4} T280 ${59+i*7}`} stroke="#70a591" strokeWidth=".9" />
         ))}
-      </div>
-      <p className="status-foot">
-        {t.countdown.nextAt}: {formatDrawTime(target, lang)}
-        {t.countdown.beijingTime}
-      </p>
-    </div>
+        <path d="M64 42q7 -3 13 3q2 -7 10 -9M91 25q5 -2 9 2q2 -5 7 -6" stroke="#386657" strokeWidth="1.6" />
+      </svg>
+      <h2 className="eyebrow">{judging ? t.home.selection : t.countdown.toNext}</h2>
+      {judging ? (
+        <div className="status-value">{t.countdown.judging}</div>
+      ) : (
+        <div className="clock-parts">
+          {UNIT_KEYS.map(key => (
+            <div key={key}>
+              <span className="figure">{String(parts[key]).padStart(2, "0")}</span>
+              <span>{t.countdown[key]}</span>
+            </div>
+          ))}
+        </div>
+      )}
+      <p>{judging ? t.home.schedule : t.countdown.nextAt + ": " + formatDrawTime(target, lang) + t.countdown.beijingTime}</p>
+      <ol className="week-track">
+        {t.countdown.stages.map((stage, i) => (
+          <li key={stage} aria-current={i === Number(judging) ? "step" : undefined}>{stage}</li>
+        ))}
+      </ol>
+    </section>
   );
 }

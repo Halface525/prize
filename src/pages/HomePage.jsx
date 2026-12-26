@@ -55,15 +55,28 @@ function Result() {
   }
   return (
     <section className="ceremony">
-      <span className="seal"><Mark size={44} /></span>
-      <h2 className="eyebrow">{t.home.latestTitle} · {t.draw.period(latest.period)}</h2>
-      <h3>{latest.winners.map(w => pick(w, "award", lang)).join(t.home.recentAwardSep)}</h3>
-      <p>{latest.winners.map(w => pick(w, "name", lang)).join(t.home.recentAwardSep)}</p>
-      <p className="ceremony-meta">
+      <div className="seal" aria-hidden="true">
+        <svg viewBox="-60 -60 120 120" fill="none" stroke="currentColor" strokeWidth=".65">
+          {Array.from({length: 36}, (_, i) => (
+            <ellipse key={i} rx="39" ry="56" transform={`rotate(${i * 5})`} />
+          ))}
+        </svg>
+        <Mark size={50} />
+      </div>
+      <div>
+        <h2 className="eyebrow">{t.home.latestTitle} · {t.draw.period(latest.period)}</h2>
+        {latest.winners.map((winner, i) => (
+          <div className="recipient" key={i}>
+            <h3>{pick(winner, "award", lang)}</h3>
+            <p>{pick(winner, "name", lang)}</p>
+          </div>
+        ))}
+      </div>
+      <div className="ceremony-meta">
         <time dateTime={latest.date}>{formatDate(latest.date, lang)}</time>
         <span>{t.draw.pool} · {formatAmount(latest.pool)}</span>
-      </p>
-      <Link to={"/winners/" + latest.id}>{t.home.record} →</Link>
+        <Link to={"/winners/" + latest.id}>{t.home.record} →</Link>
+      </div>
     </section>
   );
 }
@@ -107,7 +120,7 @@ export function HomePage() {
     <div className="prize-home">
       <HeroCard />
       <div className="home-status">
-        <section>
+        <section className="account-slip">
           <h2 className="eyebrow">{h.account}</h2>
           <div className="status-value figure">{formatAmount(fund.balance)}</div>
           <p>{lang === "zh" ? fund.source + fund.policy : fund.sourceEn + " " + fund.policyEn}</p>

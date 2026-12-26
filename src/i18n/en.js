@@ -86,6 +86,7 @@ export const en = {
   },
 
   countdown: {
+    stages: ["Applications", "Review", "Results"],
     toNext: "Until the next round opens",
     days: "days",
     hours: "hrs",
