@@ -1,3 +1,4 @@
+import { LaureateName } from "../components/LaureateName";
 import { plateStyle } from "../data/plates";
 import { Atlas } from "../components/Atlas";
 import { drawsByDomain } from "../data/draws";
@@ -8,7 +9,7 @@ import { domains } from "../data/domains";
 import { awardsOfDomain } from "../data/awards";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useI18n, pick } from "../i18n";
-import { charterLink, charterRefClass } from "../utils/charter";
+import { charterLink } from "../utils/charter";
 
 export function DomainDetailPage() {
   const { id } = useParams();
@@ -35,6 +36,7 @@ export function DomainDetailPage() {
   }
 
   const awards = awardsOfDomain(domain.id);
+  const records = drawsByDomain(id);
   const prev = idx > 0 ? domains[idx - 1] : null;
   const next = idx >= 0 && idx < domains.length - 1 ? domains[idx + 1] : null;
 
@@ -57,80 +59,72 @@ export function DomainDetailPage() {
         </div>
         <Atlas domain={domain} />
       </header>
-      <div className="read-split">
-      <section>
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <h2 className="font-display text-xl font-bold">{t.nav.domains}</h2>
-          <span className="font-sans text-[12px] text-[var(--muted)]">
-            {t.domains.awardCount(awards.length)}
-          </span>
-        </div>
+      <div className="domain-body">
+        <section>
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <h2 className="font-display text-xl font-bold">{t.nav.domains}</h2>
+            <span className="font-sans text-[12px] text-[var(--muted)]">
+              {t.domains.awardCount(awards.length)}
+            </span>
+          </div>
 
-        {awards.length === 0 ? (
-          <EmptyState className="mt-6" text={t.domains.noAwards} />
-        ) : (
-          <ul className="mt-6 space-y-5">
-            {awards.map((a) => (
-              <li
-                key={a.id}
-                className="border-t pt-5 first:border-t-0 first:pt-0"
-                style={{ borderColor: "var(--line)" }}
-              >
-                <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1.5">
-                  <span className="font-display text-[16px] font-semibold">
-                    {pick(a, "name", lang)}
-                  </span>
-                  <span
-                    className="font-sans rounded-full px-2 py-0.5 text-[11px] text-[var(--muted)]"
-                    style={{ background: "var(--cream)" }}
-                  >
-                    {pick(a, "subject", lang)}
-                  </span>
-                  {/* createdIn 省略表示建库时已有，那批不给标记 —— 见 awards.js 顶部说明 */}
-                  {a.createdIn > 0 && (
-                    <span
-                      className="font-sans rounded-full px-2 py-0.5 text-[11px]"
-                      style={{ background: "var(--cream)", color: "var(--gold)" }}
-                    >
-                      {t.domains.createdIn(a.createdIn)}
+          {awards.length === 0 ? (
+            <EmptyState className="mt-6" text={t.domains.noAwards} />
+          ) : (
+            <ul className="mt-6 space-y-5">
+              {awards.map((a) => (
+                <li
+                  key={a.id}
+                  className="border-t pt-5 first:border-t-0 first:pt-0"
+                  style={{ borderColor: "var(--line)" }}
+                >
+                  <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1.5">
+                    <span className="font-display text-[19px] font-semibold">
+                      {pick(a, "name", lang)}
                     </span>
-                  )}
-                </div>
-                <p className="mt-2 text-[15px] leading-relaxed text-[var(--muted)]">
-                  {pick(a, "criterion", lang)}
-                </p>
-              </li>
-            ))}
-          </ul>
+                    <span
+                      className="font-sans rounded-full px-2 py-0.5 text-[11px] text-[var(--muted)]"
+                      style={{ background: "var(--cream)" }}
+                    >
+                      {pick(a, "subject", lang)}
+                    </span>
+                    {/* createdIn 省略表示建库时已有，那批不给标记 —— 见 awards.js 顶部说明 */}
+                    {a.createdIn > 0 && (
+                      <span
+                        className="font-sans rounded-full px-2 py-0.5 text-[11px]"
+                        style={{ background: "var(--cream)", color: "var(--gold)" }}
+                      >
+                        {t.domains.createdIn(a.createdIn)}
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-2 text-[15px] leading-relaxed text-[var(--muted)]">
+                    {pick(a, "criterion", lang)}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        {records.length > 0 && (
+          <section className="domain-records">
+            <h2 className="section-title">{t.home.laureates}</h2>
+            {records.map(d => d.winners.filter(w => w.domainId === id).map((w, i) => (
+              <Link key={d.id + "-" + i} to={"/winners/" + d.id}>
+                <span>{t.draw.period(d.period)}</span>
+                <strong><LaureateName name={pick(w, "name", lang)} /></strong>
+                <span>{pick(w, "award", lang)} ↗</span>
+              </Link>
+            )))}
+          </section>
         )}
-      </section>
-
-      {/* 归类说明 */}
-      <section>
-        {drawsByDomain(id).map(d => (
-          <Link className="block mb-5 text-link" key={d.id} to={"/winners/" + d.id}>
-            {t.draw.period(d.period)} · {d.winners.filter(w => w.domainId === id).map(w => pick(w,"award",lang)).join(" · ")} ↗
-          </Link>
-        ))}
-        <div
-          className="rounded-2xl border px-6 py-6 text-[14px] leading-relaxed text-[var(--muted)]"
-          style={{ borderColor: "var(--line)", background: "var(--cream)" }}
-        >
-          <MarkdownBody>
-            {lang === "zh"
-              ? "具体奖项**不设限制**，委员会可于任一期开奖时创设新奖项。已创设的奖项列入奖项库，供后续各期沿用，且**一经入库不得撤销**。"
-              : "Individual awards are **unrestricted**; the Committee may create one at any drawing. An award once in the library may be reused in later drawings and **may not be withdrawn**."}
-          </MarkdownBody>
-          <Link
-            to={charterLink.article(17)}
-            className={charterRefClass}
-            style={{ color: "var(--gold)" }}
-          >
-            {t.charter.refArticle(17)}
-          </Link>
-        </div>
-      </section>
-
+        <section className="domain-footnote">
+          <MarkdownBody>{lang === "zh"
+            ? "具体奖项**不设限制**，委员会可于任一期开奖时创设新奖项。已创设的奖项列入奖项库，供后续各期沿用，且**一经入库不得撤销**。"
+            : "Individual awards are **unrestricted**. The Committee may create one at any drawing. An award once in the library may be reused in later drawings and **may not be withdrawn**."}</MarkdownBody>
+          <Link to={charterLink.article(17)} className="text-link">{t.charter.refArticle(17)}</Link>
+        </section>
       </div>
       {/* 前后领域 */}
       {(prev || next) && (

@@ -1,3 +1,4 @@
+import { LaureateName } from "../components/LaureateName";
 import { Link } from "react-router";
 import { HeroCard } from "../components/HeroCard";
 import { Countdown } from "../components/Countdown";
@@ -74,8 +75,8 @@ function Origin() {
       </div>
       <Link className="origin-file" to={"/winners/" + first.id}>
         <div className="file-head"><span>{o.archive}</span><time>{first.date}</time></div>
-        <h3>{pick(winner, "award", lang)}</h3>
-        <p>{pick(winner, "name", lang)}</p>
+        <h3><LaureateName name={pick(winner, "name", lang)} /></h3>
+        <p>{pick(winner, "award", lang)}</p>
         <div className="file-metric">
           <span>{pick(winner, "metricLabel", lang)}</span>
           <strong className="figure">{winner.metric}</strong>
@@ -120,8 +121,8 @@ export function HomePage() {
                   <span>{t.draw.period(draw.period)}</span>
                   <LeafArrow />
                 </div>
-                <h3>{pick(winner, "award", lang)}</h3>
-                <p>{pick(winner, "name", lang)}</p>
+                <h3><LaureateName name={pick(winner, "name", lang)} /></h3>
+                <p>{pick(winner, "award", lang)}</p>
                 <time dateTime={draw.date}>{formatDate(draw.date, lang)}</time>
               </Link>
             ))}

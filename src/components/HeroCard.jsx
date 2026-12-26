@@ -1,3 +1,4 @@
+import { LaureateName } from "./LaureateName";
 import { useRef, useState } from "react";
 import { GoldButton } from "./GoldButton";
 import { formatDate } from "../utils/time";
@@ -27,11 +28,11 @@ export function HeroCard() {
       art: "laurel",
       label: h.latestTitle + "  /  " + t.draw.period(latest.period),
       title: latest.winners.length
-        ? latest.winners.map(w => pick(w, "award", lang)).join(h.recentAwardSep)
+        ? <LaureateName name={latest.winners.map(w => pick(w, "name", lang)).join(h.recentAwardSep)} />
         : t.draw.vacant,
       subtitle: formatDate(latest.date, lang),
       description: latest.winners.length
-        ? latest.winners.map(w => pick(w, "name", lang)).join(h.recentAwardSep)
+        ? latest.winners.map(w => pick(w, "award", lang)).join(h.recentAwardSep)
         : h.vacancy,
       primary: [h.record, "/winners/" + latest.id],
       secondary: [t.nav.winners, "/winners"],

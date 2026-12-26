@@ -1,3 +1,4 @@
+import { LaureateName } from "./LaureateName";
 import { Link } from "react-router";
 import { useI18n, pick } from "../i18n";
 import { formatAmount } from "../data/fund";
@@ -17,8 +18,8 @@ export function DrawCard({ draw, compact, domain }) {
         {list.map((w,i) => (
           <div className="record-line" key={i}>
             <div>
-              <h2>{pick(w, "award", lang)}</h2>
-              <p>{pick(w, "name", lang)}</p>
+              <h2><LaureateName name={pick(w, "name", lang)} /></h2>
+              <p>{pick(w, "award", lang)}</p>
             </div>
             {!compact && w.metric != null && <div>
               <strong className="figure">{w.metric}</strong>
