@@ -84,6 +84,7 @@ export const zh = {
   },
 
   countdown: {
+    stages: ["接受申请", "委员会评审", "结果公示"],
     toNext: "距下期评选开始",
     days: "天",
     hours: "时",
