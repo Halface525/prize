@@ -1,3 +1,5 @@
+import { useState, Children } from "react";
+import { useI18n } from "../i18n";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkBreaks from "remark-breaks";
@@ -54,6 +56,33 @@ const COMPONENTS = {
   p: anchored("p", paragraphAnchor),
 };
 
+function Clause({ node, children }) {
+  const {lang} = useI18n();
+  const [status, setStatus] = useState("");
+  const id = paragraphAnchor(node);
+  if (!id) return <p>{children}</p>;
+  const [title, ...body] = Children.toArray(children);
+  const url = window.location.href.split("#")[0] + "#/charter#" + id;
+  const hint = lang === "zh" ? "复制本条链接" : "Copy article link";
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(url);
+      setStatus("done");
+      setTimeout(() => setStatus(""), 2200);
+    } catch {
+      setStatus("manual");
+    }
+  }
+  return <p id={id} className="anchor-target clause">
+    <button title={hint} onClick={copy}>{title} <span aria-live="polite">{status === "done" ?
+      (lang === "zh" ? "已复制" : "Copied") : "§"}</span></button>
+    {status === "manual" && <input aria-label={hint} value={url} readOnly onFocus={e => e.target.select()}/>}
+    {body}
+  </p>;
+}
+
+const CHARTER = { ...COMPONENTS, p: Clause };
+
 /**
  * remark-math 把独占一行的 `$$...$$`（单行写法）当成行内公式解析，KaTeX 在行内模式下
  * 不认 `\tag`。这里把单行的 `$$...$$` 拆成三行块级写法，让它走 displayMode。
@@ -63,7 +92,7 @@ function normalizeDisplayMath(src) {
   return src.replace(/^\$\$(.+?)\$\$[ \t]*$/gm, (_, body) => `$$\n${body.trim()}\n$$`);
 }
 
-export function MarkdownBody({ children, className = "" }) {
+export function MarkdownBody({ children, charter = false, className = "" }) {
   return (
     <div className={`charter-body ${className}`}>
       {/* remark-math + rehype-katex：工作论文（公报·通讯）正文含 $...$ / $$...$$ 公式，
@@ -71,7 +100,7 @@ export function MarkdownBody({ children, className = "" }) {
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkBreaks, remarkMath]}
         rehypePlugins={[rehypeKatex]}
-        components={COMPONENTS}
+        components={charter ? CHARTER : COMPONENTS}
       >
         {normalizeDisplayMath(children)}
       </ReactMarkdown>

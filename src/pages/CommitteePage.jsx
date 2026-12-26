@@ -1,3 +1,5 @@
+import { useRef } from "react";
+import { Monogram } from "../components/Monogram";
 import { SectionHeading } from "../components/SectionHeading";
 import { MarkdownBody } from "../components/MarkdownBody";
 import { LeafPicker } from "../components/LeafPicker";
@@ -20,17 +22,89 @@ function SectionHead({ title, right }) {
   );
 }
 
+function Introduction({ member }) {
+  const dialog = useRef(null);
+  const { lang } = useI18n();
+  const { title, text } = member.introduction;
+  return (
+    <>
+      <button type="button" className="text-link" aria-haspopup="dialog" onClick={() => dialog.current.showModal()}>
+        {lang === "zh" ? "读《" + title + "》" : "Read the poem (Chinese)"} ↗
+      </button>
+      <dialog ref={dialog} className="poem" lang="zh" aria-labelledby={member.id + "-title"}>
+        <form method="dialog">
+          <button aria-label={lang === "zh" ? "关闭" : "Close"}>×</button>
+        </form>
+        <img src={import.meta.env.BASE_URL + member.avatar} alt="" width="62" height="62" />
+        <h2 id={member.id + "-title"}>{title}</h2>
+        <div>{member.name}</div>
+        <p>{text}</p>
+      </dialog>
+    </>
+  );
+}
+
 export function CommitteePage() {
   const { lang, t } = useI18n();
   useDocumentTitle(t.committee.pageTitle);
 
   return (
-    <div className="mx-auto max-w-3xl px-6">
+    <div className="edition committee">
       <SectionHeading
-        eyebrow={t.nav.committee}
+        eyebrow="The Selection Committee"
         title={t.committee.title}
-        description={t.committee.desc}
+        description={lang === "zh"
+          ? `委员会现有 ${committee.length} 位委员，比成立之初增加了 ${(committee.length-1)*100}%。`
+          : `The Committee now has ${committee.length} members. That’s a ${(committee.length-1)*100}% increase since its founding.`}
       />
+
+      {/* 现任委员 */}
+      <section className="mt-14">
+        <SectionHead
+          title={t.committee.membersTitle}
+          right={t.committee.memberCount(committee.length)}
+        />
+
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          {committee.map((m) => (
+            <div key={m.id} className="appointment">
+              {m.avatar ? <img className="monogram portrait" src={import.meta.env.BASE_URL + m.avatar}
+                alt={lang === "zh" ? m.name + "的头像" : m.nameEn + "’s avatar"} width="108" height="108" /> :
+                <Monogram id={m.id}/>}
+              <div className="border-l-2 pl-4" style={{ borderColor: "var(--goldlight)" }}>
+                <div className="font-display text-[25px] font-bold leading-snug">
+                  {pick(m, "name", lang)}
+                </div>
+                <div className="font-sans mt-1 text-[13px] text-[var(--muted)]">
+                  {pick(m, "role", lang)}
+                </div>
+
+                <dl className="font-sans mt-4 space-y-1.5 text-[13px]">
+                  <div className="flex gap-2">
+                    <dt className="text-[var(--muted)]">{t.committee.termLabel}</dt>
+                    <dd className="text-[var(--ink)]">{pick(m, "term", lang)}</dd>
+                  </div>
+                  <div className="flex gap-2">
+                    <dt className="text-[var(--muted)]">{t.committee.sinceLabel}</dt>
+                    <dd className="text-[var(--ink)]">{pick(m, "since", lang)}</dd>
+                  </div>
+                </dl>
+                {m.introduction && <Introduction member={m} />}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <div className="committee-columns">
+      {/* 委员会如何工作 */}
+      <section className="mt-14">
+        <SectionHead title={t.committee.workTitle} />
+        <div className="mt-5">
+          <p className="mb-4">{t.committee.desc}</p>
+          <MarkdownBody>{t.committee.workBody}</MarkdownBody>
+        </div>
+      </section>
 
       {/* 沿革 */}
       <section className="mt-12">
@@ -53,53 +127,12 @@ export function CommitteePage() {
         </ol>
       </section>
 
+      </div>
       {/* 标识 */}
       <section className="mt-14">
         <SectionHead title={t.committee.markTitle} />
 
         <LeafPicker />
-      </section>
-
-      {/* 现任委员 */}
-      <section className="mt-14">
-        <SectionHead
-          title={t.committee.membersTitle}
-          right={t.committee.memberCount(committee.length)}
-        />
-
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {committee.map((m) => (
-            <div key={m.id} className="prize-card p-6">
-              <div className="border-l-2 pl-4" style={{ borderColor: "var(--goldlight)" }}>
-                <div className="font-display text-[19px] font-bold leading-snug">
-                  {pick(m, "name", lang)}
-                </div>
-                <div className="font-sans mt-1 text-[13px] text-[var(--muted)]">
-                  {pick(m, "role", lang)}
-                </div>
-
-                <dl className="font-sans mt-4 space-y-1.5 text-[13px]">
-                  <div className="flex gap-2">
-                    <dt className="text-[var(--muted)]">{t.committee.termLabel}</dt>
-                    <dd className="text-[var(--ink)]">{pick(m, "term", lang)}</dd>
-                  </div>
-                  <div className="flex gap-2">
-                    <dt className="text-[var(--muted)]">{t.committee.sinceLabel}</dt>
-                    <dd className="text-[var(--ink)]">{pick(m, "since", lang)}</dd>
-                  </div>
-                </dl>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 委员会如何工作 */}
-      <section className="mt-14">
-        <SectionHead title={t.committee.workTitle} />
-        <div className="mt-5">
-          <MarkdownBody>{t.committee.workBody}</MarkdownBody>
-        </div>
       </section>
 
       {/* 联系 */}

@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Link, useLocation, useSearchParams } from "react-router";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
 import { SectionHeading } from "../components/SectionHeading";
 import { sortedBulletins, bulletinNumber } from "../data/bulletin";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
@@ -17,7 +17,8 @@ function Entry({ item }) {
 export function BulletinPage() {
   const {lang,t} = useI18n();
   const zh = lang === "zh";
-  const [params,setParams] = useSearchParams();
+  const [params] = useSearchParams();
+  const navigate = useNavigate();
   const kind = params.get("kind");
   const {hash} = useLocation();
   useEffect(() => {
@@ -52,7 +53,7 @@ export function BulletinPage() {
         <h2 className="section-title">{zh ? "公报目录" : "Index"} · {list.length}</h2>
         <div className="switcher">
           {[[null,t.bulletin.filterAll],["notice",t.bulletin.kindNotice],["dispatch",t.bulletin.kindDispatch]].map(([id,label]) =>
-            <button key={label} aria-pressed={id === kind} onClick={() => setParams(id ? {kind:id} : {})}>{label}</button>)}
+            <button key={label} aria-pressed={id === kind} onClick={() => navigate("/bulletin" + (id ? "?kind=" + id : "") + "#issues")}>{label}</button>)}
         </div>
       </div>
       {list.map(item => <Entry key={item.id} item={item}/>)}

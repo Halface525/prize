@@ -111,7 +111,7 @@ export function HomePage() {
         <section className="home-list">
           <div className="news-head">
             <h2>{h.laureates}</h2>
-            <Link className="home-link" to="/winners">{h.viewAllDraws}</Link>
+            <Link className="home-link" to="/winners?view=all">{h.viewAllDraws}</Link>
           </div>
           <div className="award-grid">
             {awards.map(({ draw, winner }, i) => (
