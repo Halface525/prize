@@ -23,6 +23,21 @@ export const en = {
   },
 
   home: {
+    highlights: "Highlights",
+    prev: "Previous slide",
+    next: "Next slide",
+    lastAward: "Latest award",
+    readAward: "Read the citation",
+    paper: "Working paper",
+    question: "When AI makes execution easier, what is worth doing?",
+    readPaper: "Read the paper",
+    laureates: "Past laureates",
+    selection: "Selection",
+    record: "See the record",
+    notices: "All notices",
+    account: "Prize account",
+    schedule: "Selection begins after the A-share market closes each Friday.",
+
     // 站点标语。sloganLatin 显示的是「另一种语言」的标语，
     // 所以英文页上是 Interesting is enough. + 有趣足矣，中文页反过来。
     slogan: "Interesting is enough.",

@@ -86,15 +86,15 @@ export function PillNav() {
 
   return (
     <nav className={`pill-nav ${showSurface ? "is-scrolled" : ""}`}>
-      <div className="nav-inner flex items-center justify-between gap-2 py-2 sm:gap-3">
+      <div className="nav-inner flex items-center justify-between gap-2 py-2.5 sm:gap-3 sm:py-3">
         {/* 左：标记 + 站名（站名窄屏隐藏，腾地方给右侧） */}
         <Link to="/" aria-label={lang === "zh" ? "半面奖" : "The Halface Prize"} className="flex shrink-0 items-center gap-2.5">
-          <Mark />
+          <Mark size={37} />
           <span className="hidden leading-none sm:block">
-            <span className="font-display block text-[16px] font-bold tracking-wide">
+            <span className="font-display block text-[18px] font-bold tracking-wide">
               {lang === "zh" ? site.nameZh : "Halface Prize"}
             </span>
-            <span className="font-sans mt-0.5 block text-[7px] font-medium tracking-[0.18em] text-[var(--muted)]">
+            <span className="font-sans mt-0.5 block text-[8px] font-medium tracking-[0.18em] text-[var(--muted)]">
               {lang === "zh" ? "THE HALFACE PRIZE" : "半面奖"}
             </span>
           </span>
@@ -102,18 +102,18 @@ export function PillNav() {
 
         {/* 中：导航。窄屏收进菜单 —— 英文标签比中文宽得多
             （Laureates / Gazette 尤其长），硬挤会把胶囊撑破。
-            md 断点是留了余量的：英文字符串比中文难估宽，
-            宁可在 640–768 这段用汉堡菜单，也不要赌像素。
+            900px 断点是留了余量的：英文字符串比中文难估宽，
+            宁可在 640–900 这段用汉堡菜单，也不要赌像素。
             no-scrollbar 是兜底：万一还是宽了，变成可横向滚动，
             而不是撑破布局。 */}
-        <div className="no-scrollbar hidden items-center gap-1 overflow-x-auto md:flex lg:gap-1.5">
+        <div className="no-scrollbar hidden items-center gap-1 overflow-x-auto min-[900px]:flex lg:gap-3">
           {navItems
             .filter((i) => i.id !== "apply")
             .map((item) => (
               <Link
                 key={item.id}
                 to={item.path}
-                className="font-sans shrink-0 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[14px] transition-colors lg:px-3.5"
+                className="font-sans shrink-0 whitespace-nowrap rounded-full px-2.5 py-2.5 text-[15px] transition-colors lg:px-4"
                 style={{
                   color: current === item.id ? "var(--ink)" : "var(--muted)",
                   background: current === item.id ? "var(--cream)" : "transparent",
@@ -131,13 +131,13 @@ export function PillNav() {
             type="button"
             onClick={toggle}
             title={t.nav.switchTo}
-            className="font-sans rounded-full border px-2.5 py-1.5 text-[12px] transition-colors hover:border-[var(--ink)] sm:px-3"
+            className="font-sans rounded-full border min-h-10 min-w-10 px-2.5 py-2 text-[13px] transition-colors hover:border-[var(--ink)] sm:px-3"
             style={{ borderColor: "var(--line)", color: "var(--muted)" }}
           >
             {t.short}
           </button>
 
-          <Link to="/apply" className="btn-gold !px-3 !py-1.5 !text-[13px] sm:!px-5">
+          <Link to="/apply" className="btn-gold min-h-10 !px-4 !py-2 !text-[14px] sm:!px-6">
             {t.nav.apply}
           </Link>
 
@@ -146,7 +146,7 @@ export function PillNav() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? t.common.close : t.common.menu}
             aria-expanded={open}
-            className="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full border transition-colors md:hidden"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors min-[900px]:hidden"
             style={{ borderColor: "var(--line)", color: "var(--ink)" }}
           >
             <MenuIcon open={open} />
@@ -157,7 +157,7 @@ export function PillNav() {
       {/* 窄屏展开的菜单：挂在胶囊下方，胶囊本身保持药丸形状 */}
       {open && (
         <div
-          className="absolute left-0 right-0 top-full mt-2 overflow-hidden rounded-2xl border shadow-lg md:hidden"
+          className="absolute left-0 right-0 top-full mt-2 overflow-hidden rounded-2xl border shadow-lg min-[900px]:hidden"
           style={{ borderColor: "var(--line)", background: "rgba(255,255,255,0.97)" }}
         >
           {menuItems.map((item) => {

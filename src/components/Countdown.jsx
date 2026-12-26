@@ -26,6 +26,7 @@ export function Countdown({ className = "" }) {
     return (
       <div className={className}>
         <div className="text-center">
+          <h2 className="eyebrow mb-4">{t.home.selection}</h2>
           <div
             className="font-display text-2xl font-bold leading-none sm:text-3xl"
             style={{ color: "var(--gold)" }}
@@ -33,7 +34,7 @@ export function Countdown({ className = "" }) {
             {t.countdown.judging}
           </div>
           <p className="mx-auto mt-3 max-w-[22rem] text-[13.5px] leading-relaxed text-[var(--muted)]">
-            {t.countdown.judgingNote}
+            {t.home.schedule} {t.countdown.judgingNote}
           </p>
         </div>
       </div>
@@ -44,12 +45,12 @@ export function Countdown({ className = "" }) {
 
   return (
     <div className={className}>
+      <h2 className="eyebrow mb-3 text-center">{t.countdown.toNext}</h2>
       <div className="flex items-stretch justify-center gap-2 sm:gap-3">
         {UNIT_KEYS.map((key) => (
           <div
             key={key}
-            className="min-w-[58px] rounded-xl border px-2.5 py-2.5 text-center sm:min-w-[76px] sm:px-4"
-            style={{ borderColor: "var(--line)", background: "var(--paper)" }}
+            className="min-w-0 flex-1 text-center"
           >
             <div className="figure text-2xl leading-none sm:text-3xl">
               {String(parts[key]).padStart(2, "0")}

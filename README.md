@@ -337,8 +337,8 @@ GitHub Pages 在中国大陆访问不稳定。这不影响申请——**申请�
   > 写成 `./og.png` 的后果是图**根本不出现**，同样不报错。换域名时要跟着改。
 
   早期那版米色稿留在 `design/og-card/og-card.v1.html`，未使用，仅作备份。
-- **hero 的金色飘带**目前是内联 SVG 占位（`src/components/HeroCard.jsx`），
-  要更接近参考站可以换成位图。
+- 首页宽幅插画为 `public/prize-ribbon.jpg`，叶片在 `HeroCard.jsx` 单独绘制，跟随个人叶色。轮播手动切换，最近授奖和最新一期分别取数。
+
 
 ## 一处已知未决
 
