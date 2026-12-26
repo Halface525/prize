@@ -1,3 +1,5 @@
+import { Atlas, plateStyle } from "../components/Atlas";
+import { drawsByDomain } from "../data/draws";
 import { Link, useParams } from "react-router";
 import { MarkdownBody } from "../components/MarkdownBody";
 import { EmptyState } from "../components/EmptyState";
@@ -36,7 +38,7 @@ export function DomainDetailPage() {
   const next = idx >= 0 && idx < domains.length - 1 ? domains[idx + 1] : null;
 
   return (
-    <div className="mx-auto max-w-3xl px-6">
+    <div className="edition">
       <Link
         to="/domains"
         className="font-sans text-[13px] transition-opacity hover:opacity-60"
@@ -45,39 +47,17 @@ export function DomainDetailPage() {
         {t.domains.back}
       </Link>
 
-      {/* 领域抬头 */}
-      <header className="mt-8 border-b pb-7" style={{ borderColor: "var(--line)" }}>
-        <div className="flex items-baseline gap-4">
-          <span
-            className="font-display text-3xl font-bold leading-none"
-            style={{ color: domain.special ? "var(--gold)" : "var(--line)" }}
-          >
-            {pick(domain, "index", lang)}
-          </span>
-          <div>
-            <h1 className="font-display text-3xl font-bold leading-tight sm:text-4xl">
-              {pick(domain, "name", lang)}
-            </h1>
-            <div className="font-sans mt-2 text-[11px] tracking-[0.18em] text-[var(--muted)]">
-              {(lang === "zh" ? domain.nameEn : domain.name).toUpperCase()}
-            </div>
-          </div>
+      <header className={"plate-hero" + (domain.special ? " special" : "")} style={plateStyle(domain)}>
+        <div>
+          <span>{domain.indexEn} · {lang === "zh" ? domain.nameEn : domain.name}</span>
+          <h1>{pick(domain, "name", lang)}</h1>
+          <p>{pick(domain, "covers", lang)}</p>
+          <p className="mt-5">{pick(domain, "note", lang)}</p>
         </div>
-
-        <p className="mt-5 text-[15px] text-[var(--muted)]">
-          {t.domains.covers}：{pick(domain, "covers", lang)}
-        </p>
-
-        <p
-          className="mt-4 border-l-2 pl-4 text-[16px] italic leading-relaxed text-[var(--muted)]"
-          style={{ borderColor: "var(--goldlight)" }}
-        >
-          {pick(domain, "note", lang)}
-        </p>
+        <Atlas domain={domain} />
       </header>
-
-      {/* 奖项库 */}
-      <section className="mt-10">
+      <div className="read-split">
+      <section>
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <h2 className="font-display text-xl font-bold">{t.nav.domains}</h2>
           <span className="font-sans text-[12px] text-[var(--muted)]">
@@ -125,7 +105,12 @@ export function DomainDetailPage() {
       </section>
 
       {/* 归类说明 */}
-      <section className="mt-14">
+      <section>
+        {drawsByDomain(id).map(d => (
+          <Link className="block mb-5 text-link" key={d.id} to={"/winners/" + d.id}>
+            {t.draw.period(d.period)} · {d.winners.filter(w => w.domainId === id).map(w => pick(w,"award",lang)).join(" · ")} ↗
+          </Link>
+        ))}
         <div
           className="rounded-2xl border px-6 py-6 text-[14px] leading-relaxed text-[var(--muted)]"
           style={{ borderColor: "var(--line)", background: "var(--cream)" }}
@@ -145,6 +130,7 @@ export function DomainDetailPage() {
         </div>
       </section>
 
+      </div>
       {/* 前后领域 */}
       {(prev || next) && (
         <nav

@@ -2,12 +2,12 @@
 
 @theme {
   --color-paper: #ffffff;
-  --color-cream: #f5f2ec;
-  --color-ink: #111111;
+  --color-cream: #f8f6f0;
+  --color-ink: #16264d;
   --color-gold: #a87c1f;
   --color-goldlight: #c9a961;
   --color-navy: #1b2a6b;
-  --color-muted: #6b6b6b;
+  --color-muted: #585e69;
   --color-line: #e8e5e0;
 
   --font-display: "Playfair Display", "Noto Serif SC", serif;
@@ -26,12 +26,12 @@
 
 :root {
   --paper: #ffffff;
-  --cream: #f5f2ec;
-  --ink: #111111;
-  --gold: #a87c1f;
+  --cream: #f8f6f0;
+  --ink: #16264d;
+  --gold: #80591b;
   --goldlight: #c9a961;
   --navy: #1b2a6b;
-  --muted: #6b6b6b;
+  --muted: #585e69;
   --line: #e8e5e0;
 }
 

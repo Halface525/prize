@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router";
 import { SectionHeading } from "../components/SectionHeading";
 import { DomainCard } from "../components/DomainCard";
@@ -5,7 +6,7 @@ import { MarkdownBody } from "../components/MarkdownBody";
 import { domains } from "../data/domains";
 import { awards } from "../data/awards";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
-import { useI18n } from "../i18n";
+import { useI18n, pick } from "../i18n";
 import { charterLink, charterRefClass } from "../utils/charter";
 
 /** 页尾说明，中英各一份 */
@@ -38,25 +39,40 @@ export function DomainsPage() {
   const { lang, t } = useI18n();
   useDocumentTitle(t.domains.pageTitle);
 
-  return (
-    <div className="mx-auto max-w-5xl px-6">
-      <SectionHeading
-        eyebrow={t.home.domainsEyebrow}
-        title={t.domains.title}
-        description={t.domains.desc}
-      />
+  const [sample, setSample] = useState(null);
+  const zh = lang === "zh";
 
-      <div className="mt-10 space-y-4">
+  function surprise() {
+    const options = awards.filter(a => a !== sample);
+    setSample(options[Math.floor(Math.random() * options.length)]);
+  }
+
+  return (
+    <div className="edition">
+      <SectionHeading eyebrow={"The Halface Atlas · " + t.domains.awardsCount + " " + awards.length}
+        title={zh ? "七个领域，以及一个例外。" : "Seven domains and one exception."}
+        description={zh ? "任何一件生活里的事，原则上都能归入其中。" : "In principle, there’s a place here for everything you do."}>
+        <button type="button" className="action" onClick={surprise}>
+          {sample ? (zh ? "再抽一个" : "Draw again") : (zh ? "随便看看" : "Surprise me")} ↝
+        </button>
+      </SectionHeading>
+      {sample && <section className="surprise pair" aria-live="polite">
+        <div><h2>{pick(sample, "name", lang)}</h2><p>{pick(sample, "criterion", lang)}</p></div>
+        <Link className="text-link" to={"/domains/" + sample.domain}>{t.domains.viewDomain}</Link>
+      </section>}
+
+      <div className="plates">
         {domains.map((d) => (
           <DomainCard key={d.id} domain={d} />
         ))}
       </div>
 
-      <section className="mt-16">
+      <div className="read-split mt-16"><section>
+        <p>{t.domains.desc}</p>
         <MarkdownBody>{ABOUT[lang]}</MarkdownBody>
       </section>
 
-      <section className="mt-14">
+      <section>
         <div
           className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border px-6 py-6"
           style={{ borderColor: "var(--line)", background: "var(--cream)" }}
@@ -79,6 +95,7 @@ export function DomainsPage() {
           </div>
         </div>
       </section>
+      </div>
     </div>
   );
 }
