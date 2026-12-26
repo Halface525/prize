@@ -34,6 +34,8 @@ export const zh = {
     laureates: "历届获奖者",
     selection: "评选进度",
     record: "查看本期公示",
+    vacantResult: "空缺本身即为该期的开奖结果。",
+    committeeGazette: "委员会公报",
     notices: "全部公报",
     account: "奖金账户",
     schedule: "每周五 A 股收市后开始评选。",
