@@ -59,17 +59,17 @@ body {
    顶部：无外壳，和页面融为一体
    滚动后：外壳淡入
 
-   宽度形变只在宽屏做。1140px 以下胶囊本来就是「通栏减 40px」，
+   宽度形变只在宽屏做。1240px 以下胶囊本来就是「通栏减 40px」，
    收缩空间只有 20px —— 那不读作形变，读作抖了一下。
-   窄屏就老老实实只淡入外壳。分界线取 1140px 是因为
-   min(1100px, 100% - 40px) 在那里换挡。
+   窄屏就老老实实只淡入外壳。分界线取 1240px 是因为
+   min(1200px, 100% - 40px) 在那里换挡。
 
    形变是「宽度」动画，会触发布局。所以只能阈值触发 + 一次性过渡，
    不能跟滚动位置绑定 —— 那样每一帧都要重新布局，必卡。
    阈值与迟滞在 PillNav.jsx 里。 */
 .pill-nav {
   position: fixed;
-  top: 18px;
+  top: 12px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 100;
@@ -97,15 +97,15 @@ body {
 }
 
 /* 宽屏：顶部通栏、方角；滚动后两端收进来，圆角从方到圆。
-   1100px 是写死的胶囊宽度（不是 min()，因为 min() 无法参与过渡插值）。 */
-@media (min-width: 1140px) {
+   1200px 是写死的胶囊宽度（不是 min()，因为 min() 无法参与过渡插值）。 */
+@media (min-width: 1240px) {
   .pill-nav {
     width: 100%;
     border-radius: 0;
   }
 
   .pill-nav.is-scrolled {
-    width: 1100px;
+    width: 1200px;
   }
 }
 
@@ -135,10 +135,11 @@ body {
   }
 }
 
-@media (min-width: 1140px) {
+@media (min-width: 1240px) {
   .nav-inner {
-    padding-left: 40px;
-    padding-right: 40px;
+    max-width: 1520px;
+    margin-inline: auto;
+    padding-inline: 40px;
   }
 
   .pill-nav.is-scrolled .nav-inner {
@@ -228,7 +229,7 @@ body {
   background-size: 24px 24px, 32px 32px;
 }
 
-/* 金色飘带装饰（SVG 由 HeroCard 内联） */
+/* 内页飘带装饰 */
 .hero-ribbon {
   position: absolute;
   inset: 0;

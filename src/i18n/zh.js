@@ -23,6 +23,21 @@ export const zh = {
   },
 
   home: {
+    highlights: "首页精选",
+    prev: "上一张",
+    next: "下一张",
+    lastAward: "最近一次授奖",
+    readAward: "阅读获奖理由",
+    paper: "工作论文",
+    question: "当人工智能让执行变得容易，什么值得我们去做？",
+    readPaper: "阅读论文",
+    laureates: "历届获奖者",
+    selection: "评选进度",
+    record: "查看本期公示",
+    notices: "全部公报",
+    account: "奖金账户",
+    schedule: "每周五 A 股收市后开始评选。",
+
     // 站点标语。sloganLatin 显示的是「另一种语言」的标语，
     // 所以中文页上是 有趣足矣 + Interesting is enough.，英文页反过来。
     slogan: "有趣足矣",
