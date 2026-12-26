@@ -1,3 +1,4 @@
+import { LaureateName } from "./LaureateName";
 import { Link } from "react-router";
 import { getDomain } from "../data/domains";
 import { formatAmount } from "../data/fund";
@@ -15,8 +16,11 @@ export function Certificate({ draw, home = false }) {
             return (
               <div className="recipient" key={i}>
                 {domain && <p className="award-domain">Domain {domain.indexEn} · {domain.nameEn}</p>}
-                <h3 lang="en">{pick(winner, "award", "en")}</h3>
-                <p><span lang="zh">「{winner.award}」</span> · {pick(winner, "name", lang)}</p>
+                <h3><LaureateName name={pick(winner, "name", lang)} /></h3>
+                <p className="award-names">
+                  <span lang="zh">「{winner.award}」</span>
+                  {winner.awardEn && <span lang="en"> · {winner.awardEn}</span>}
+                </p>
               </div>
             );
           })}

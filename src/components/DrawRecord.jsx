@@ -22,26 +22,26 @@ export function DrawRecord({ draw, content, loading, error }) {
       </header>
       {vacant ? <div className="paper-note"><h2 className="section-title">{t.draw.vacant}</h2>{t.draw.vacantNote}</div>
         : <Certificate draw={draw}/>}
-      <div className="read-split mt-12">
+      <div className="record-body">
+        {draw.winners.map((w, i) => (
+          <div className="public-metric" key={i}>
+            <Link to={"/domains/" + w.domainId} className="text-link">{domainLabel(w, lang)} ↗</Link>
+            {draw.winners.length > 1 && <b>{pick(w, "name", lang)}</b>}
+            <span>{pick(w, "metricLabel", lang) || t.draw.metricDefault}</span>
+            <strong className="figure">{w.metric}</strong>
+          </div>
+        ))}
         <article>
           <h2 className="section-title mb-6">{vacant ? (lang === "zh" ? "本期公示" : "Record") : t.draw.grounds}</h2>
           {loading && <p>{t.common.loading}</p>}
           {error && <p>{t.common.loadFailed} {error}</p>}
           {content && <MarkdownBody>{content}</MarkdownBody>}
         </article>
-        <aside className="paper-note settlement">
-          {draw.winners.map((w,i) => (
-            <div key={i}>
-              <Link to={"/domains/"+w.domainId} className="text-link">{domainLabel(w,lang)} ↗</Link>
-              <h3>{pick(w,"name",lang)}</h3>
-              <p>{pick(w,"metricLabel",lang) || t.draw.metricDefault}</p>
-              <strong className="figure">{w.metric}</strong>
-            </div>
-          ))}
-          <p className="pair">{t.draw.pool}<strong>{formatAmount(draw.pool)}</strong></p>
-          {!vacant && <p className="pair">{t.draw.perWinnerLabel}<strong>{formatAmount(draw.perWinner)}</strong></p>}
-          <p className="pair">{t.draw.balanceAfter}<strong>{formatAmount(draw.balanceAfter)}</strong></p>
-        </aside>
+        <dl className="settlement">
+          <div><dt>{t.draw.pool}</dt><dd>{formatAmount(draw.pool)}</dd></div>
+          {!vacant && <div><dt>{t.draw.perWinnerLabel}</dt><dd>{formatAmount(draw.perWinner)}</dd></div>}
+          <div><dt>{t.draw.balanceAfter}</dt><dd>{formatAmount(draw.balanceAfter)}</dd></div>
+        </dl>
       </div>
     </>
   );
