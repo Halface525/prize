@@ -155,6 +155,7 @@ export const en = {
       "No laureate this drawing. A vacancy is numbered in sequence and is neither postponed nor merged.",
     pool: "Prize pool",
     perWinnerLabel: "each",
+    awardShareCount: (n) => `${n} laureate${n === 1 ? "" : "s"}`,
     winnerCountBadge: (n) => `${n} laureate${n === 1 ? "" : "s"}`,
     viewDetail: "View record →",
     metricDefault: "Published figure",
