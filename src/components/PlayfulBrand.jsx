@@ -50,6 +50,7 @@ export function PlayfulBrand({ children }) {
   const mark = useRef(null);
   const [count, setCount] = useState(0);
   const [origin, setOrigin] = useState(null);
+  const [returning, setReturning] = useState(false);
   const zh = lang === "zh";
   const step = pathname === "/" ? count : 0;
 
@@ -59,38 +60,59 @@ export function PlayfulBrand({ children }) {
     return () => clearTimeout(timer);
   }, [count]);
 
+  function markPosition() {
+    const { left, top } = mark.current.getBoundingClientRect();
+    return { "--start-x": left + 22 + "px", "--start-y": top + 22 + "px" };
+  }
+
   function activate(event) {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     if (pathname === "/") {
       event.preventDefault();
       if (!step) window.scrollTo(0, 0);
     }
-    if (origin) setOrigin(null);
-    if (step === 5) return;
+    if (origin || step === 5) return;
     setCount(step + 1);
-    if (step === 4) {
-      const { left, top } = mark.current.getBoundingClientRect();
-      setOrigin({ "--start-x": left + 22 + "px", "--start-y": top + 22 + "px" });
-    }
+    if (step === 4) setOrigin(markPosition());
   }
+
+  function finishReturn() {
+    setOrigin(null);
+    setReturning(false);
+    mark.current.closest("a").focus({ preventScroll: true });
+  }
+
+  function flyHome() {
+    if (returning) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      finishReturn();
+      return;
+    }
+    // The navigation may have moved since the leaf fell.
+    setOrigin(markPosition());
+    setReturning(true);
+  }
+
+  const returnLabel = zh ? "让叶子回到标识" : "Return the leaf to the logo";
 
   return <>
     <Link to="/" aria-label={zh ? "半面奖" : "The Halface Prize"} onClick={activate}
       className="prize-brand flex shrink-0 items-center gap-2.5">
       <span ref={mark} className="relative block size-[37px]">
         <img src={bare} width="37" height="37" alt="" />
-        {(!origin || step !== 5) && <Leaf />}
+        {!origin && <Leaf />}
         <span role="status" className="leaf-hint">
           {step >= 2 && <span key={step}>{hints[step - 2][zh ? 0 : 1]}</span>}
         </span>
       </span>
       {children}
     </Link>
-    {step === 5 && createPortal(<LeafRain />, document.body)}
-    {origin && step === 5 && createPortal(
-      <button className="fallen-leaf" style={origin}
-        aria-label={zh ? "让叶子回到标识" : "Return the leaf to the logo"}
-        onClick={() => { setOrigin(null); mark.current.closest("a").focus({preventScroll:true}); }}>
+    {count === 5 && createPortal(<LeafRain />, document.body)}
+    {origin && createPortal(
+      <button className={returning ? "fallen-leaf returning" : "fallen-leaf"} style={origin}
+        disabled={count === 5} title={returnLabel} aria-label={returnLabel}
+        onClick={flyHome}
+        onAnimationEnd={event => { if (event.animationName === "fly-home") finishReturn(); }}>
         <Leaf />
       </button>, document.body)}
   </>;

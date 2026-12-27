@@ -120,10 +120,13 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: #fbf9f2;
+  background: transparent;
+  border: none;
+  -webkit-tap-highlight-color: transparent;
   cursor: pointer;
 }
 .fallen-leaf svg { position: absolute; width: 98px; max-width: none; top: -34px; left: -35px; pointer-events: none; }
+.fallen-leaf:disabled, .fallen-leaf.returning { pointer-events: none; }
 .leaf-hint {
   position: absolute;
   top: calc(100% + 19px);
@@ -169,6 +172,13 @@
   .prize-brand svg { transition: transform .45s ease; }
   .prize-brand:hover svg { transform: rotate(16deg) scale(1.14); }
   .fallen-leaf { animation: drift-down 2.2s ease-in-out both; }
+  .fallen-leaf.returning { animation: fly-home .95s cubic-bezier(.38,0,.24,1) both; }
+  @keyframes fly-home {
+    0% { transform: rotate(0); }
+    35% { left: 20vw; bottom: 38dvh; transform: rotate(58deg) scale(.92); background: transparent; }
+    72% { left: calc(var(--start-x) + 14px); bottom: 76dvh; transform: rotate(-22deg) scale(.62); }
+    100% { left: calc(var(--start-x) - 24px); bottom: calc(100dvh - var(--start-y) - 24px); transform: rotate(0) scale(.38); background: transparent; }
+  }
   @keyframes drift-down {
     0% { left: calc(var(--start-x) - 24px); bottom: calc(100dvh - var(--start-y) - 24px); transform: scale(.38); background: transparent; }
     32% { left: 25vw; bottom: 64dvh; transform: rotate(75deg); }
