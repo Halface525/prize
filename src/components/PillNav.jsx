@@ -2,7 +2,7 @@ import { SlidingPill } from "./SlidingPill";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { footerItems, navItems, site } from "../data/site";
-import { Mark } from "./Mark";
+import { PlayfulBrand } from "./PlayfulBrand";
 import { useI18n } from "../i18n";
 
 function MenuIcon({ open }) {
@@ -91,8 +91,7 @@ export function PillNav() {
     <nav className={`pill-nav ${showSurface ? "is-scrolled" : ""}`}>
       <div className="nav-inner flex items-center justify-between gap-2 py-2.5 sm:gap-3 sm:py-3">
         {/* 左：标记 + 站名（站名窄屏隐藏，腾地方给右侧） */}
-        <Link to="/" aria-label={lang === "zh" ? "半面奖" : "The Halface Prize"} className="flex shrink-0 items-center gap-2.5">
-          <Mark size={37} />
+        <PlayfulBrand>
           <span className="hidden leading-none sm:block">
             <span className="font-display block text-[18px] font-bold tracking-wide">
               {lang === "zh" ? site.nameZh : "Halface Prize"}
@@ -101,7 +100,7 @@ export function PillNav() {
               {lang === "zh" ? "THE HALFACE PRIZE" : "半面奖"}
             </span>
           </span>
-        </Link>
+        </PlayfulBrand>
 
         {/* 中：导航。窄屏收进菜单 —— 英文标签比中文宽得多
             （Laureates / Gazette 尤其长），硬挤会把胶囊撑破。

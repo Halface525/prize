@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link } from "react-router";
+import { FooterNote } from "./FooterNote";
+import { Link, useLocation } from "react-router";
 import { footerItems, site } from "../data/site";
 // 委员人数从名单里现算，不写死 —— 写死的那个数会永远停在旧值上。
 import { committee as members } from "../data/committee";
@@ -7,10 +7,7 @@ import { useI18n } from "../i18n";
 
 export function SiteFooter() {
   const { lang, t } = useI18n();
-  const [quip] = useState(() => Math.floor(Math.random()*3));
-  const notes = lang === "zh"
-    ? ["委员会已读至页末。", "本页没有下一页。委员会对此没有异议。", "本行不计入任何人的工作量。"]
-    : ["The Committee has read this far.", "There is no next page. The Committee has no objection.", "This line counts towards nobody’s workload."];
+  const { pathname } = useLocation();
   const year = new Date().getFullYear();
   const committee = lang === "zh" ? site.committee : site.committeeEn;
   const founded = lang === "zh" ? site.founded : site.foundedEn;
@@ -75,7 +72,7 @@ export function SiteFooter() {
           <p className="font-sans mt-1.5 text-[12px] leading-relaxed text-white/75">
             {t.footer.disclaimer}
           </p>
-          <p className="mt-6 italic text-white/75">{notes[quip]}</p>
+          <FooterNote key={pathname} path={pathname} />
         </div>
       </div>
     </footer>

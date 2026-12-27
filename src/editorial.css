@@ -15,6 +15,18 @@
 .edition :is(button, input, select) { min-height: 44px; }
 .edition .action { display: inline-flex; gap: 10px; align-items: center; justify-content: center; min-height: 46px; padding: 10px 22px; border: 1px solid var(--ink); border-radius: 32px; font: 500 15px/1.5 var(--font-sans); }
 .edition .action:hover, .edition .primary { background: var(--ink); color: white; }
+.keepsake {
+  width: min(660px, 94vw);
+  max-height: 92dvh;
+  margin: auto;
+  border-radius: 18px;
+  padding: 12px clamp(12px, 3vw, 28px) 24px;
+  color: var(--ink);
+  background: white;
+  overscroll-behavior: contain;
+}
+.keepsake::backdrop { background: rgb(12 22 47 / 58%); }
+html:has(.keepsake[open]) { overflow: hidden; }
 .edition .primary:hover { background: var(--navy); }
 .edition :is(a,button):focus-visible { outline: 3px solid #bc934c; outline-offset: 4px; }
 .edition .text-link { color: var(--gold); font: 500 14px/1.6 var(--font-sans); }

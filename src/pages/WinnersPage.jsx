@@ -3,6 +3,7 @@ import { LeafArrow } from "../components/LeafArrow";
 import { Link, useSearchParams } from "react-router";
 import { SectionHeading } from "../components/SectionHeading";
 import { DrawCard } from "../components/DrawCard";
+import { Keepsake } from "../components/Keepsake";
 import { drawsByDomain, domainsWithLaureates } from "../data/draws";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useI18n, pick } from "../i18n";
@@ -36,6 +37,13 @@ export function WinnersPage() {
       </div>
       {!rounds.length && <p className="py-10">{t.winners.empty}</p>}
       {rounds.map(d => <DrawCard key={d.id} draw={d} compact={all} domain={domain?.id}/>)}
+      <section className="pair mt-10 flex-wrap gap-4 border-y border-line py-6">
+        <div>
+          <h2 className="section-title">{zh ? "名单上没有你？" : "Didn’t see your name?"}</h2>
+          <p className="mt-2 text-sm">{zh ? "这件事也值得留个纪念。" : "That, too, is worth commemorating."}</p>
+        </div>
+        <Keepsake />
+      </section>
       <section className="paper-note mt-12">
         <h2 className="section-title">{t.winners.vacancyTitle}</h2>
         <p className="my-3">{t.winners.vacancyDesc}</p>

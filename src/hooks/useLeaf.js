@@ -20,7 +20,7 @@ export function initialLeaf() {
 }
 
 // Only substitute validated hex values into the master artwork.
-export function markURL(color) {
-  const svg = artwork.replace(DEFAULT_LEAF, parseColor(color) || DEFAULT_LEAF);
+export function markURL(color, withLeaf = true) {
+  const svg = artwork.replace(DEFAULT_LEAF, withLeaf ? parseColor(color) || DEFAULT_LEAF : "none");
   return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
 }
