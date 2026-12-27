@@ -5,7 +5,7 @@ import { useI18n } from "../i18n";
 import { DEFAULT_LEAF, parseColor, useLeaf } from "../hooks/useLeaf";
 import { Mark } from "./Mark";
 
-const swatches = [DEFAULT_LEAF, "#96A349", "#BC934C", "#C64A35", "#B95780", "#7656AD", "#3377B6", "#16264D"];
+const swatches = [DEFAULT_LEAF, "#96A349", "#BC934C", "#C64A35", "#7656AD", "#3377B6", "#16264D"];
 
 async function downloadPNG(url, filename) {
   const image = new Image();
@@ -50,18 +50,18 @@ export function LeafPicker() {
               className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
               onChange={(e) => choose(e.target.value)} />
           </label>
-          <div className="min-w-0">
+          <div className="leaf-settings min-w-0">
             <div className="mark-parts" aria-hidden="true">
               <i /> + <i /> + <i style={{background:color}} />
             </div>
             <p className="mb-5">{text.markBody}</p>
             <h3 className="font-display text-xl font-bold text-navy">{text.leafTitle}</h3>
             <p className="mt-2 text-[15px] leading-relaxed">{text.leafNote}</p>
-            <SlidingPill className="swatches mt-4 flex flex-wrap gap-1" role="group" aria-label={text.leafPick}>
+            <SlidingPill className="swatches mt-4" role="group" aria-label={text.leafPick}>
               {swatches.map((hex) => (
                 <button key={hex} type="button" title={hex} aria-label={hex}
                   aria-pressed={color === hex} onClick={() => choose(hex)}
-                  className="grid h-11 w-11 cursor-pointer place-items-center rounded-full hover:bg-white/70">
+                  className="grid cursor-pointer place-items-center rounded-full hover:bg-white/70">
                   <span style={{ background: hex }} className="h-7 w-7 rounded-full" />
                 </button>
               ))}
@@ -69,7 +69,7 @@ export function LeafPicker() {
             <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-sans text-sm text-navy">
               <label className="flex h-11 items-center gap-2 rounded-lg border border-black/20 bg-white px-3 focus-within:ring-2">
                 <span className="h-4 w-4 rounded-full border border-black/15" style={{ background: color }} />
-                <input aria-label="HEX" className="w-[8ch] font-mono uppercase outline-none"
+                <input aria-label="HEX" className="w-[8ch] font-mono text-base uppercase outline-none"
                   value={draft ?? color} spellCheck={false} autoComplete="off"
                   aria-invalid={invalid} aria-describedby={invalid ? "hex-error" : undefined}
                   onChange={(e) => {

@@ -11,7 +11,26 @@
 .sliding-pill > :is(a, button) { position: relative; }
 .switcher .pill-marker { background: var(--ink); }
 .switcher button { color: white; mix-blend-mode: difference; }
-.swatches .pill-marker { background: none; outline-offset: -5px; outline: 2px solid var(--ink); border: none; z-index: 1; }
+.leaf-settings { container-type: inline-size; }
+.swatches { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); max-width: 336px; }
+.swatches .pill-marker { background: none; z-index: 1; }
+.swatches .pill-marker::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 38px;
+  height: 38px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+@container (max-width: 307px) {
+  .swatches { margin-inline: -12px; }
+}
+@container (max-width: 255px) {
+  .swatches { display: flex; flex-wrap: wrap; justify-content: center; margin-inline: auto; max-width: 192px; }
+  .swatches button { width: 25%; }
+}
 .mobile-menu a[aria-current] { background: var(--cream); }
 .nav-track a:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; }
 .sliding-pill button:focus-visible { outline: 2px solid #8d823f; outline-offset: -2px; }

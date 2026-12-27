@@ -19,6 +19,17 @@
 .edition :is(a,button):focus-visible { outline: 3px solid #bc934c; outline-offset: 4px; }
 .edition .text-link { color: var(--gold); font: 500 14px/1.6 var(--font-sans); }
 .edition .text-link:hover { text-decoration: underline; text-underline-offset: 5px; }
+/* Extend the mobile hit area without moving the text or the ticket perforation. */
+@media (max-width: 760px) {
+  :is(a.home-link, .vacancy-strip a, .edition a.text-link, .edition a[href*="#/charter#art-"]) {
+    position: relative;
+  }
+  :is(a.home-link, .vacancy-strip a, .edition a.text-link, .edition a[href*="#/charter#art-"])::before {
+    content: "";
+    position: absolute;
+    inset: -11px 0;
+  }
+}
 .paper-note { background: var(--cream); padding: clamp(22px,3vw,36px); border-radius: 18px; line-height: 1.85; }
 .plates { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(14px,1.5vw,24px); }
 .plate, .plate-hero { background: var(--plate); padding: clamp(18px,2vw,28px); border-radius: 10px; isolation: isolate; }
