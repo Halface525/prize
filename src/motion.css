@@ -124,27 +124,48 @@
   cursor: pointer;
 }
 .fallen-leaf svg { position: absolute; width: 98px; max-width: none; top: -34px; left: -35px; pointer-events: none; }
-.fallen-leaf span {
+.leaf-hint {
   position: absolute;
-  left: 50px;
-  top: 50%;
-  transform: translateY(-50%);
+  top: calc(100% + 19px);
+  left: -6px;
+  pointer-events: none;
+}
+.leaf-hint > span {
+  display: block;
   width: max-content;
-  max-width: 62vw;
+  max-width: min(78vw, 320px);
   text-align: left;
   font-size: 14px;
-  padding: 6px 12px;
+  line-height: 1.6;
+  padding: 8px 14px;
   color: var(--ink);
   background: var(--cream);
-  border-radius: 12px;
-  pointer-events: none;
-  animation: leaf-note 5s both;
+  border: 1px solid #bc934c80;
+  border-radius: 4px 14px 14px;
+  box-shadow: 0 4px 16px #16264d14;
 }
-@keyframes leaf-note {
-  0%, 40%, 100% { opacity: 0; }
-  50%, 92% { opacity: 1; }
+.leaf-rain {
+  position: fixed;
+  z-index: 109;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.leaf-rain svg {
+  position: absolute;
+  top: -52px;
+  animation: leaf-shower linear both;
+}
+@keyframes leaf-shower {
+  from { transform: translate(0, 0) rotate(var(--turn)); }
+  25% { transform: translate(var(--wind), 28dvh) rotate(calc(var(--turn) + 90deg)) rotateY(60deg); }
+  50% { transform: translate(calc(-1 * var(--wind)), 57dvh) rotate(calc(var(--turn) + 150deg)); }
+  75% { transform: translate(var(--wind), 83dvh) rotate(calc(var(--turn) + 265deg)) rotateY(70deg); }
+  to { transform: translate(0, calc(100dvh + 64px)) rotate(calc(var(--turn) + 360deg)); }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .leaf-hint > span { animation: hint-in .24s ease-out; }
+  @keyframes hint-in { from { opacity: 0; transform: translateY(-5px); } }
   .prize-brand svg { transition: transform .45s ease; }
   .prize-brand:hover svg { transform: rotate(16deg) scale(1.14); }
   .fallen-leaf { animation: drift-down 2.2s ease-in-out both; }
@@ -156,5 +177,5 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fallen-leaf span { animation: none; }
+  .leaf-rain { display: none; }
 }
