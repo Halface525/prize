@@ -38,11 +38,20 @@ function Assert-LastExitCode([string]$What) {
     if ($LASTEXITCODE -ne 0) { throw "$What 失败（退出码 $LASTEXITCODE）" }
 }
 
+function Assert-PrizeDomain([string]$Path) {
+    if (-not (Test-Path -LiteralPath $Path -PathType Leaf) -or
+        (Get-Content -LiteralPath $Path -Raw -ErrorAction Stop).Trim() -cne "prize.halface.org") {
+        throw "域名文件缺失或不匹配，停止部署：$Path"
+    }
+}
+Assert-PrizeDomain "public/CNAME"
+
 # 1. 构建（先删干净，避免上一次的产物混进来）
 Write-Host "[1/4] 构建中…" -ForegroundColor Cyan
 Remove-Item -Recurse -Force dist -ErrorAction SilentlyContinue
 npm run build
 Assert-LastExitCode "构建"
+Assert-PrizeDomain "dist/CNAME"
 
 if (-not (Test-Path "dist/index.html")) {
     Write-Error "构建失败：dist/index.html 不存在。"
@@ -71,6 +80,9 @@ try {
     # 归到你自己的 GitHub 账号名下，而不是某个写死的邮箱
     git commit --quiet -m $Message
     Assert-LastExitCode "git commit"
+    $PublishedDomain = git show HEAD:CNAME
+    Assert-LastExitCode "检查已提交的 CNAME"
+    if ($PublishedDomain -cne "prize.halface.org") { throw "发布提交域名不匹配，停止推送" }
 
     # 3. 推送（强制覆盖是预期的：这个分支只装产物，历史没有意义）
     Write-Host "[3/4] 推送到 $RepoUrl …" -ForegroundColor Cyan
