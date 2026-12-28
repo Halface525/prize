@@ -18,6 +18,14 @@
 /** kind: "notice"（公告） | "dispatch"（通讯，含谈话记录与介绍） */
 export const bulletins = [
   {
+    id: "2026-12-28-mark",
+    kind: "notice",
+    date: "2026-12-28",
+    title: "关于半面奖启用新徽记的公告",
+    titleEn: "Notice of a new mark for the Halface Prize",
+    file: "content/bulletin/2026-12-28-mark.md",
+  },
+  {
     id: "2026-12-28-domain",
     kind: "notice",
     date: "2026-12-28",
