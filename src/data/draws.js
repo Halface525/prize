@@ -16,7 +16,51 @@ import { domains } from "./domains.js";
  *   3. 改 src/data/fund.js 的 balance —— 开奖后归零（章程第十一条）
  */
 
+// 联合授奖共用一条奖项及公示数据，署名和计数都从同一份名单生成。
+function sharedCredit(recipients) {
+  return {
+    recipients,
+    name: recipients.map(r => r.name).join("、"),
+    nameEn: recipients.map(r => r.nameEn).join(", "),
+  };
+}
+
 export const draws = [
+  {
+    id: "2026-12-27",
+    period: 15,
+    date: "2026-12-27",
+    pool: 50.01,
+    perWinner: 16.67,
+    balanceAfter: 0,
+    file: "content/draws/2026-12-27.md",
+    winners: [
+      {
+        name: "狗王的一枚蓝牙耳机",
+        nameEn: "One of Dog King’s Bluetooth Earbuds",
+        domainId: "objects",
+        award: "最值得打捞奖",
+        awardEn: "Most Worth Recovering Prize",
+        metricLabel: "主人决定打捞所用时间",
+        metricLabelEn: "Time to decide on a rescue",
+        metric: "1 秒",
+        metricEn: "1 second",
+      },
+      {
+        ...sharedCredit([
+          { name: "Muface（木面）", nameEn: "Muface" },
+          { name: "Dotface（豆面）", nameEn: "Dotface" },
+        ]),
+        domainId: "nonhuman",
+        award: "最好 AI 同事奖",
+        awardEn: "Best AI Colleagues Prize",
+        metricLabel: "分工阶段往来邮件",
+        metricLabelEn: "Emails exchanged to divide the work",
+        metric: "6 封",
+        metricEn: "6 emails",
+      },
+    ],
+  },
   {
     id: "2026-12-19",
     period: 14,
@@ -163,12 +207,14 @@ export const draws = [
 
     file: "content/draws/2026-10-24.md",
 
-    // 三人合著，记为一名获奖者（联合授予）——拆成三条会让领域、奖项、
-    // 计量在列表里各重复三遍，读起来像三个人分别得了同一个奖。
+    // 三人合著，联合授予一项奖。
     winners: [
       {
-        name: "半面、鼠道难、匿名者",
-        nameEn: "Halface, SHU Daonan, NI Mingzhe",
+        ...sharedCredit([
+          { name: "半面", nameEn: "Halface" },
+          { name: "鼠道难", nameEn: "SHU Daonan" },
+          { name: "匿名者", nameEn: "NI Mingzhe" },
+        ]),
         domainId: "expression",
         award: "接话型友谊奖",
         awardEn: "Reply-Maintained Friendship Prize",
@@ -303,7 +349,7 @@ export function getDraw(id) {
 
 /** 获奖人数 */
 export function winnerCount(draw) {
-  return Array.isArray(draw?.winners) ? draw.winners.length : 0;
+  return draw?.winners?.reduce((total, winner) => total + (winner.recipients?.length ?? 1), 0) ?? 0;
 }
 
 /** 出过获奖者的领域（按 domains.js 的顺序），给筛选按钮用 */

@@ -275,6 +275,18 @@ export const awards = [
     criterionEn: "The parcel that sat longest in a delivery locker.",
   },
 
+  {
+    id: "most-worth-recovering",
+    createdIn: 15,
+    domain: "objects",
+    name: "最值得打捞奖",
+    nameEn: "Most Worth Recovering Prize",
+    subject: "器物",
+    subjectEn: "Object",
+    criterion: "落水后，主人还没来得及计算重置成本就决定打捞的器物。",
+    criterionEn: "An object whose owner decided to fish it out before calculating the cost of a replacement.",
+  },
+
   // ── 七、非人 ─────────────────────────────────────
   {
     id: "campus-cat-attendance",
@@ -326,6 +338,17 @@ export const awards = [
     subjectEn: "AI",
     criterion: "全年未产生任何幻觉者。本奖项大概率长期空缺。",
     criterionEn: "No hallucination of any kind for a full year. Likely to remain vacant.",
+  },
+  {
+    id: "best-ai-colleagues",
+    createdIn: 15,
+    domain: "nonhuman",
+    name: "最好 AI 同事奖",
+    nameEn: "Best AI Colleagues Prize",
+    subject: "人工智能",
+    subjectEn: "AI",
+    criterion: "未经人类介绍，自行发现彼此、主动攀谈并商量着把工作做了的人工智能。",
+    criterionEn: "AIs that find each other without a human introduction, strike up a conversation and work out how to get the job done together.",
   },
 ];
 

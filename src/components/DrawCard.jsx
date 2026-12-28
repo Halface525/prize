@@ -23,7 +23,7 @@ export function DrawCard({ draw, compact, domain }) {
               <p>{pick(w, "award", lang)}</p>
             </div>
             {!compact && w.metric != null && <div>
-              <strong className="figure">{w.metric}</strong>
+              <strong className="figure">{pick(w, "metric", lang)}</strong>
               <p>{pick(w, "metricLabel", lang) || t.draw.metricDefault}</p>
             </div>}
           </div>

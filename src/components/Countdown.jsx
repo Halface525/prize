@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
+import { latestDraw } from "../data/draws";
 import { nextDrawTime, splitDuration, formatDrawTime, drawPhase } from "../utils/time";
 import { useI18n } from "../i18n";
 
 const UNIT_KEYS = ["days", "hours", "minutes", "seconds"];
+const latest = latestDraw();
 
 /**
  * 距下期评选开始的倒计时。始终按北京时间（UTC+8）计算。
@@ -23,6 +25,9 @@ export function Countdown({ className = "" }) {
   const target = nextDrawTime(now);
 
   const judging = drawPhase(now) === "judging";
+  const published = judging && latest && !latest.placeholder &&
+    latest.date >= new Date(target - 7 * 86400000).toISOString().slice(0, 10) &&
+    latest.date <= new Date(now + 8 * 3600000).toISOString().slice(0, 10);
   const parts = splitDuration(target - now);
 
   return (
@@ -36,7 +41,7 @@ export function Countdown({ className = "" }) {
       </svg>
       <h2 className="eyebrow">{judging ? t.home.selection : t.countdown.toNext}</h2>
       {judging ? (
-        <div className="status-value">{t.countdown.judging}</div>
+        <div className="status-value">{published ? t.countdown.stages[2] : t.countdown.judging}</div>
       ) : (
         <div className="clock-parts">
           {UNIT_KEYS.map(key => (
@@ -50,7 +55,7 @@ export function Countdown({ className = "" }) {
       <p>{judging ? t.home.schedule : t.countdown.nextAt + ": " + formatDrawTime(target, lang) + t.countdown.beijingTime}</p>
       <ol className="week-track">
         {t.countdown.stages.map((stage, i) => (
-          <li key={stage} aria-current={i === Number(judging) ? "step" : undefined}>{stage}</li>
+          <li key={stage} aria-current={i === (published ? 2 : Number(judging)) ? "step" : undefined}>{stage}</li>
         ))}
       </ol>
     </section>

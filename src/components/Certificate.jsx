@@ -2,6 +2,7 @@ import { LeafArrow } from "./LeafArrow";
 import { LaureateName } from "./LaureateName";
 import { Link } from "react-router";
 import { getDomain } from "../data/domains";
+import { winnerCount } from "../data/draws";
 import { formatAmount } from "../data/fund";
 import { formatDate } from "../utils/time";
 import { useI18n, pick } from "../i18n";
@@ -28,7 +29,7 @@ export function Certificate({ draw, home = false }) {
         </div>
         <div className="certificate-amount">
           <strong className="figure">{formatAmount(draw.perWinner)}</strong>
-          <p>{t.draw.pool} {formatAmount(draw.pool)} ÷ {t.draw.awardShareCount(draw.winners.length)}</p>
+          <p>{t.draw.pool} {formatAmount(draw.pool)} ÷ {t.draw.awardShareCount(winnerCount(draw))}</p>
         </div>
       </div>
       <div className="ceremony-meta">

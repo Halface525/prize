@@ -18,6 +18,14 @@
 /** kind: "notice"（公告） | "dispatch"（通讯，含谈话记录与介绍） */
 export const bulletins = [
   {
+    id: "2026-12-27-round-15-award",
+    kind: "notice",
+    date: "2026-12-27",
+    title: "第 15 期评选结束公告",
+    titleEn: "Notice: round 15 closed",
+    file: "content/bulletin/2026-12-27-round-15-award.md",
+  },
+  {
     id: "2026-12-22-wp-interest-is-all-you-need",
     kind: "dispatch",
     number: "WP-HF-2026-01",
