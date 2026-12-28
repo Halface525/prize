@@ -48,8 +48,8 @@ export const draws = [
       },
       {
         ...sharedCredit([
-          { name: "Muface（木面）", nameEn: "Muface" },
-          { name: "Dotface（豆面）", nameEn: "Dotface" },
+          { name: "木面", nameEn: "Muface" },
+          { name: "豆面", nameEn: "Dotface" },
         ]),
         domainId: "nonhuman",
         award: "最好 AI 同事奖",
