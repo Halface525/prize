@@ -2,6 +2,7 @@ import { LeafArrow } from "./LeafArrow";
 import { Link } from "react-router";
 import { MarkdownBody } from "./MarkdownBody";
 import { Certificate } from "./Certificate";
+import { AwardDownloads } from "./AwardDownloads";
 import { Keepsake } from "./Keepsake";
 import { formatDate } from "../utils/time";
 import { formatAmount } from "../data/fund";
@@ -17,11 +18,7 @@ export function DrawRecord({ draw, content, loading, error }) {
         <h1 className="font-display text-3xl font-bold">{t.draw.period(draw.period)} · {formatDate(draw.date,lang)}</h1>
         {draw.placeholder && <strong>{t.draw.placeholder}</strong>}
         {vacant && !draw.placeholder && <Keepsake key={draw.id} draw={draw} />}
-        {!vacant && !draw.placeholder && (
-          <button className="action" onClick={() => window.print()}>
-            {lang === "zh" ? "打印奖状 / 另存 PDF" : "Print certificate / Save PDF"}
-          </button>
-        )}
+        {!vacant && !draw.placeholder && <AwardDownloads key={draw.id} draw={draw} />}
       </header>
       {vacant ? <div className="paper-note"><h2 className="section-title">{t.draw.vacant}</h2>{t.draw.vacantNote}</div>
         : <Certificate draw={draw}/>}
