@@ -10,10 +10,10 @@
  * （draws.js 的 balanceAfter）。流水是另一回事，本奖不公示。
  */
 export const fund = {
-  // 第 14 期结转 ¥50，第 15 期开奖前追加 ¥0.01，三名获奖者各得 ¥16.67。
-  balance: 0,
+  // 2026-12-28 存入 ¥12.30，用于第 16 期（2027-01-01 评选，01-02 公示）。
+  balance: 12.3,
   currencyMark: "¥",
-  updatedAt: "2026-12-27",
+  updatedAt: "2026-12-28",
   source: "全部来源于半面的个人储蓄。",
   sourceEn: "Funded entirely from the personal savings of Halface.",
   policy: "本奖不接受任何社会捐助。",
