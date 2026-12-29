@@ -177,6 +177,42 @@ html:has(.keepsake[open]) { overflow: hidden; }
 .notice-heading,.story-heading { padding: clamp(22px,4vw,50px); background: #f1f4f7; border-radius: 16px; }
 .story-heading { background: var(--cream); }
 .reader h1 { font-size: clamp(28px,3.2vw,46px); margin: 18px 0; }
+.cover-story .film-cover { aspect-ratio: 16 / 9; mix-blend-mode: normal; }
+.address-reader { max-width: 1040px; }
+.address-reader .story-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+  padding: 0;
+  background: none;
+  margin: 28px 0 18px;
+}
+.address-film video {
+  width: 100%;
+  max-height: 68svh;
+  aspect-ratio: 16/9;
+  background: #10182a;
+  border-radius: clamp(10px,1.4vw,20px);
+}
+.film-info,.address-intro {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 20px;
+  padding: 16px 0;
+}
+.film-info { font: 500 14px/1.65 var(--font-sans); color: var(--muted); }
+.address-reader footer.film-info { border-top: 1px solid var(--line); margin-top: 40px; }
+.address-film details { border-block: 1px solid var(--line); }
+.address-film summary { cursor: pointer; padding: 14px 0; font-weight: 600; }
+.chapter-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(340px,100%),1fr)); padding-bottom: 16px; }
+.chapter-list button { display: flex; gap: 16px; padding: 10px; align-items: baseline; text-align: left; border-radius: 8px; }
+.chapter-list button span { color: #825a1d; font: 500 14px var(--font-sans); font-variant-numeric: tabular-nums; }
+.chapter-list button:is(:hover,[aria-current]) { background: var(--cream); }
+.address-intro h1 { margin: 0; font: 700 clamp(22px, 3vw, 34px)/1.4 var(--font-display); }
 @media (max-width: 960px) {
   .gazette { grid-template-columns: 1fr; gap: 36px; }
 }

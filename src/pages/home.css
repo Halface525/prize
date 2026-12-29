@@ -28,6 +28,36 @@
   transition: opacity .4s ease;
 }
 .cover-art img.is-active { opacity: 1; }
+.cover-art img[data-image="new-year"] {
+  object-fit: cover;
+  object-position: 43% bottom;
+  mask-image: none;
+}
+.cover-copy[data-slide="new-year"] { max-width: 60%; }
+.cover-copy[data-slide="new-year"] .feature-title {
+  font-size: clamp(37px, 4.3vw, 67px);
+  letter-spacing: .015em;
+}
+.cover-copy[data-slide="new-year"] .cover-desc { color: var(--ink); text-wrap: balance; }
+.cover-copy[data-slide="new-year"] .eyebrow { text-wrap: balance; }
+.cover-copy[data-slide="new-year"] .btn-gold {
+  background: var(--ink);
+  gap: 9px;
+  font-variant-numeric: tabular-nums;
+}
+.cover-copy[data-slide="new-year"] .btn-gold:hover { background: #304571; }
+@media (min-width: 761px) {
+  .prize-cover[data-art="new-year"] .cover-art {
+    background: var(--paper) left top / 230% auto no-repeat;
+  }
+  .cover-art img[data-image="new-year"] {
+    left: auto;
+    width: 76%;
+    object-position: 50% 87%;
+    mask-image: linear-gradient(90deg, transparent, black 25%);
+  }
+  .cover-copy[data-slide="new-year"] .cover-desc { max-width: 20em; }
+}
 .prize-cover[data-art="laurel"] { background: #0c1932; }
 .prize-cover[data-art="laurel"] .cover-copy { color: #fff8e8; }
 .prize-cover[data-art="laurel"] .eyebrow { color: #f4d38f; }
@@ -317,6 +347,16 @@
   }
   .cover-controls { bottom: 16px; right: auto; left: 6%; }
   .cover-copy .btn-ghost, .cover-copy .btn-gold { padding-inline: 17px; }
+  .prize-cover[data-art="new-year"] .cover-art { inset: 0; width: 100%; height: 100%; }
+  .cover-copy[data-slide="new-year"] { max-width: 100%; }
+  .cover-copy[data-slide="new-year"] .feature-title { font-size: clamp(26px, 7.7vw, 43px); }
+  .cover-copy[data-slide="new-year"] .eyebrow { letter-spacing: .12em; }
+  .prize-cover[data-art="new-year"] .cover-controls { left: auto; right: 6%; }
+}
+@media (max-width: 365px) {
+  .cover-copy[data-slide="new-year"] :is(.btn-ghost,.btn-gold) { padding-inline: 10px; font-size: 13px; }
+  .cover-copy[data-slide="new-year"] .btn-gold { gap: 5px; }
+  .cover-art img[data-image="new-year"] { object-position: 37% bottom; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cover-copy.is-active { animation: none; }

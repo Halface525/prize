@@ -8,7 +8,9 @@ import { latestDraw } from "../data/draws";
 import { sortedBulletins } from "../data/bulletin";
 
 const latest = latestDraw();
-const dispatch = sortedBulletins("dispatch")[0];
+const dispatches = sortedBulletins("dispatch");
+const dispatch = dispatches.find(item => !item.film);
+const special = dispatches[0]?.film ? dispatches[0] : null;
 
 export function HeroCard() {
   const { lang, t } = useI18n();
@@ -16,6 +18,16 @@ export function HeroCard() {
   const touch = useRef(null);
   const h = t.home;
   const slides = [
+    special && {
+      art: "new-year",
+      image: special.landscape,
+      label: pick(special, "edition", lang),
+      title: pick(special, "title", lang),
+      description: pick(special, "summary", lang),
+      primary: [<><svg width="13" height="14" viewBox="0 0 13 14" fill="currentColor" aria-hidden="true"><path d="M1 1v12l11-6z" /></svg>
+        {lang === "zh" ? "观看影片" : "Watch"} · {special.duration}</>, "/bulletin/" + special.id + "#watch"],
+      secondary: [lang === "zh" ? "阅读献词" : "Read", "/bulletin/" + special.id + "#text"],
+    },
     {
       art: "ribbon",
       label: "The Halface Prize",
@@ -64,19 +76,21 @@ export function HeroCard() {
         if (e.key === "ArrowRight") step(1);
         if (e.key === "ArrowLeft") step(-1);
       }}>
-      <div className="cover-art">
-        {slides.map(({ art }, i) => (
-          <img key={art} src={import.meta.env.BASE_URL + "prize-" + art + ".jpg"}
+      <div className="cover-art" style={special ? {
+        "--paper": `url("${import.meta.env.BASE_URL + special.landscape}")`,
+      } : undefined}>
+        {slides.map(({ art, image }, i) => (
+          <img key={art} data-image={art} src={import.meta.env.BASE_URL + (image || "prize-" + art + ".jpg")}
             alt="" fetchPriority={i ? "low" : "high"} className={i === index ? "is-active" : ""} />
         ))}
       </div>
       <div aria-live="polite" aria-atomic="true" className="relative grid min-w-0 pointer-events-none">
         {slides.map((slide, i) => (
-          <div key={slide.label} aria-hidden={index !== i}
+          <div key={slide.art} data-slide={slide.art} aria-hidden={index !== i}
             className={"cover-copy" + (i === index ? " is-active" : "")}>
             <div className="eyebrow">{slide.label}</div>
-            <h1 className={i ? "feature-title" : ""}>{slide.title}</h1>
-            <p className="cover-sub">{slide.subtitle}</p>
+            <h1 className={slide.art === "ribbon" ? "" : "feature-title"}>{slide.title}</h1>
+            {slide.subtitle && <p className="cover-sub">{slide.subtitle}</p>}
             <p className="cover-desc">{slide.description}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <GoldButton className="pointer-events-auto" to={slide.primary[1]}>{slide.primary[0]}</GoldButton>

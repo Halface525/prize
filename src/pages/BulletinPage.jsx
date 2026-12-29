@@ -34,11 +34,11 @@ export function BulletinPage() {
     <SectionHeading eyebrow="The Halface Bulletin" title={t.home.gazette}/>
     {featured && <section className="gazette">
       <Link className="cover-story" to={"/bulletin/" + featured.id}>
-        <div className="pair"><span>{t.bulletin.kindDispatch} / {bulletinNumber(featured)}</span><time>{featured.date}</time></div>
-        <img src={import.meta.env.BASE_URL + (featured.cover || "prize-dispatch.jpg")} alt="" />
+        <div className="pair"><span>{featured.edition ? pick(featured, "edition", lang) : t.bulletin.kindDispatch + " / " + bulletinNumber(featured)}</span><time>{featured.date}</time></div>
+        <img className={featured.film ? "film-cover" : ""} src={import.meta.env.BASE_URL + (featured.cover || "prize-dispatch.jpg")} alt="" />
         <h2>{pick(featured,"title",lang)}</h2>
         {featured.summary && <p>{pick(featured,"summary",lang)}</p>}
-        <span className="text-link">{zh ? "阅读全文" : "Read the story"} <LeafArrow /></span>
+        <span className="text-link">{featured.film ? (zh ? "观看影片与阅读献词" : "Watch and read") : (zh ? "阅读全文" : "Read the story")} <LeafArrow /></span>
       </Link>
       <div>
         <h2 className="section-title">{zh ? "最近公告" : "Recent notices"}</h2>
