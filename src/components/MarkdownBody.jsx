@@ -92,7 +92,7 @@ function normalizeDisplayMath(src) {
   return src.replace(/^\$\$(.+?)\$\$[ \t]*$/gm, (_, body) => `$$\n${body.trim()}\n$$`);
 }
 
-export function MarkdownBody({ children, charter = false, className = "" }) {
+export function MarkdownBody({ children, charter = false, className = "", components }) {
   return (
     <div className={`charter-body ${className}`}>
       {/* remark-math + rehype-katex：工作论文（公报·通讯）正文含 $...$ / $$...$$ 公式，
@@ -100,7 +100,7 @@ export function MarkdownBody({ children, charter = false, className = "" }) {
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkBreaks, remarkMath]}
         rehypePlugins={[rehypeKatex]}
-        components={charter ? CHARTER : COMPONENTS}
+        components={charter ? CHARTER : { ...COMPONENTS, ...components }}
       >
         {normalizeDisplayMath(children)}
       </ReactMarkdown>

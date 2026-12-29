@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router";
-import { useLeaf, markURL } from "../hooks/useLeaf";
+import { useLeaf, markURL, LEAF_PATH } from "../hooks/useLeaf";
 import { useI18n } from "../i18n";
 
 const bare = markURL(null, false);
@@ -29,18 +29,16 @@ function LeafRain() {
   return <div className="leaf-rain" aria-hidden="true">
     {drops.map((style, i) => (
       <svg key={i} style={style} viewBox="124 108 44 67" fill={i % 4 ? color : "#BC934C"}>
-        <path d={leafPath} />
+        <path d={LEAF_PATH} />
       </svg>
     ))}
   </div>;
 }
 
-const leafPath = "M126 173 C124 135 133 120 164 110 C168 146 155 164 126 173Z";
-
 function Leaf() {
   const { color } = useLeaf();
   return <svg viewBox="0 0 240 240" aria-hidden="true">
-    <path d={leafPath} fill={color}/>
+    <path d={LEAF_PATH} fill={color}/>
   </svg>;
 }
 

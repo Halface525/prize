@@ -22,7 +22,7 @@ export function AddressFilm({ item }) {
       video.scrollIntoView({ block: "center" });
       // Native controls remain available when the browser requires a second tap.
       video.play().catch(() => {});
-    } else if (hash === "#text") {
+    } else if (hash === "#text" || hash === "#paper") {
       video.pause();
     }
   }, [hash, key]);

@@ -1,6 +1,9 @@
 import { useEffect } from "react";
 import { LeafArrow } from "../components/LeafArrow";
 import { AddressFilm } from "../components/AddressFilm";
+import { IllustratedParagraph } from "../components/NewYearSketches";
+import { PencilPaper } from "../components/PencilPaper";
+import "./new-year.css";
 import { Link, useLocation, useParams } from "react-router";
 import { MarkdownBody } from "../components/MarkdownBody";
 import { EmptyState } from "../components/EmptyState";
@@ -11,6 +14,7 @@ import { useI18n, pick, localizedPath } from "../i18n";
 import { formatDate } from "../utils/time";
 
 const KIND_LABEL_KEY = { notice: "kindNotice", dispatch: "kindDispatch" };
+const ADDRESS_COMPONENTS = { p: IllustratedParagraph };
 
 export function BulletinItemPage() {
   const { id } = useParams();
@@ -18,14 +22,15 @@ export function BulletinItemPage() {
   const { lang, t } = useI18n();
 
   const item = getBulletin(id);
+  const newYear = id === "2027-01-01-new-year";
   const { data, loading, error } = useArticle(item ? localizedPath(item.file, lang) : null);
 
   useDocumentTitle(item ? pick(item, "title", lang) : t.bulletin.pageTitle);
 
   useEffect(() => {
-    if (item?.film && hash === "#text" && data) {
-      document.getElementById("text")?.scrollIntoView();
-    }
+    if (!item?.film || !data) return;
+    if (hash === "#text") document.getElementById("text")?.scrollIntoView();
+    if (hash === "#paper") document.getElementById("paper")?.scrollIntoView({ block: "center", behavior: "instant" });
   }, [item, hash, key, data]);
 
   if (!item) {
@@ -69,7 +74,8 @@ export function BulletinItemPage() {
           </p>
         )}
 
-        {data && <MarkdownBody>{data.content}</MarkdownBody>}
+        {data && <MarkdownBody components={newYear ? ADDRESS_COMPONENTS : undefined}>{data.content}</MarkdownBody>}
+        {newYear && data && <PencilPaper />}
         {item.credits && <footer className="film-info">
           <span>{lang === "zh" ? "合成旁白 MiniMax · 配乐与拟音 Sound" : "AI narration by MiniMax · Score and effects by Sound"}</span>
           <a className="text-link" href={import.meta.env.BASE_URL + item.credits} target="_blank" rel="noreferrer">

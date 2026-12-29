@@ -1,0 +1,86 @@
+/* 半面奖二〇二七年新年献词 */
+.sketched-line { position: relative; }
+.margin-sketch {
+  display: block;
+  width: 103px;
+  margin: 24px auto 30px;
+  pointer-events: none;
+}
+.margin-sketch.mountains { width: min(210px, 80%); }
+.margin-sketch.earbud { transform: rotate(-10deg); }
+.margin-sketch.chair { transform: rotate(-3deg); width: 97px; }
+.margin-sketch.window { transform: rotate(2deg); width: 116px; }
+
+@media (min-width: 1110px) {
+  .margin-sketch {
+    position: absolute;
+    margin: 0;
+    top: 0;
+    left: calc(100% + clamp(30px, 4.5vw, 70px));
+    width: 120px;
+  }
+  .margin-sketch.mountains, .margin-sketch.chair {
+    left: auto;
+    right: calc(100% + clamp(24px, 3vw, 50px));
+  }
+  .margin-sketch.mountains { width: clamp(135px, 50vw - 420px, 210px); }
+  .margin-sketch.chair { width: 120px; right: calc(100% + 54px); }
+  .margin-sketch.earbud { top: -15px; }
+  .margin-sketch.window { width: 125px; }
+}
+
+.pencil-paper {
+  isolation: isolate;
+  container-type: inline-size;
+  margin-block: clamp(24px, 4vw, 44px);
+  position: relative;
+  background: #f8f5e9 center / cover;
+  box-shadow: 0 2px 3px #633d100d, 0 10px 26px #583c1509;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.pencil-paper canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cg stroke='%2337312a' stroke-width='1.2' stroke-linejoin='round'%3E%3Cpath d='M2 30l3-9L24 2l6 6-19 19z' fill='%23f0d2a6'/%3E%3Cpath d='M5 21L24 2l6 6-19 19-1-3-3-1z' fill='%23ce9f49'/%3E%3Cpath d='M2 30l1-4 3 3z' fill='%2337312a'/%3E%3Cpath d='M24 2l6 6-4 4-6-6z' fill='%2316264d'/%3E%3Cpath d='M8 23L22 9'/%3E%3C/g%3E%3C/svg%3E") 2 30, crosshair;
+}
+.paper-prompt, .paper-leaf { position: absolute; pointer-events: none; }
+.paper-prompt {
+  left: 7%;
+  top: 10%;
+  font: 400 clamp(18px, 3vw, 24px)/1.65 "STXingkai", "Kaiti SC", KaiTi, "Segoe Print", var(--font-body);
+  letter-spacing: .08em;
+  transform: rotate(-3deg);
+  color: #655f53;
+  transition: opacity .5s;
+}
+.paper-prompt:lang(en) { font-family: "Segoe Print", cursive; letter-spacing: 0; }
+.paper-prompt svg { width: 4em; margin-top: .4em; }
+.paper-prompt.has-ink { opacity: 0; }
+
+.paper-leaf {
+  width: clamp(25px, 4vw, 32px);
+  bottom: 6%;
+  right: 6%;
+  transform-origin: 5% 95%;
+  filter: drop-shadow(0 1px 1px #50350515);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .paper-leaf { animation: leave-the-page 4.6s ease-in-out both; }
+}
+@keyframes leave-the-page {
+  0% { transform: scale(0) rotate(-35deg); opacity: 0; }
+  16% { transform: scale(1.06) rotate(12deg); opacity: 1; }
+  23% { transform: rotate(-6deg); }
+  41% { transform: translate(-12cqw, -13cqw) rotate(-76deg) rotateY(50deg); }
+  58% { transform: translate(-5cqw, -28cqw) rotate(12deg) rotateY(-8deg); }
+  79% { transform: translate(-23cqw, -48cqw) rotate(-100deg) rotateY(54deg); opacity: 1; }
+  100% { transform: translate(-54cqw, -67cqw) rotate(-25deg) rotateY(-50deg) scale(.63); opacity: 0; }
+}
+@media print {
+  .paper-prompt, .paper-leaf { display: none; }
+  .margin-sketch { visibility: visible !important; }
+}

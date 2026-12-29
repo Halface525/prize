@@ -2,6 +2,7 @@ import { createContext, useContext } from "react";
 import artwork from "../../public/mark.svg?raw";
 
 export const DEFAULT_LEAF = "#39836B";
+export const LEAF_PATH = "M126 173 C124 135 133 120 164 110 C168 146 155 164 126 173Z";
 export const LEAF_KEY = "halface-prize-leaf";
 export const LeafContext = createContext(null);
 export const useLeaf = () => useContext(LeafContext);
