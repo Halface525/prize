@@ -30,8 +30,10 @@ export function BulletinItemPage() {
   useEffect(() => {
     if (!item?.film || !data) return;
     if (hash === "#text") document.getElementById("text")?.scrollIntoView();
-    if (hash === "#paper") document.getElementById("paper")?.scrollIntoView({ block: "center", behavior: "instant" });
-  }, [item, hash, key, data]);
+    if (newYear && (hash === "#paper" || hash.startsWith("#sketch-"))) {
+      document.getElementById(hash.slice(1))?.scrollIntoView({ block: "center", behavior: "instant" });
+    }
+  }, [item, hash, key, data, newYear]);
 
   if (!item) {
     return (

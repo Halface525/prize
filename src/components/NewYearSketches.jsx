@@ -1,101 +1,59 @@
 import { useEffect, useId, useRef } from "react";
+import { useLeaf, LEAF_PATH } from "../hooks/useLeaf";
+import { sketches } from "../data/newYearSketches";
 
-// 复用影片 snow.py 和 plates.py 的笔画。用原稿里的短语定位，增删段落时插图仍跟着句子走。
-const sketches = [
-  {
-    name: "mountains",
-    cues: ["没有留下照片的旅行", "Journeys we took no pictures of."],
-    viewBox: "75 50 820 410",
-    weight: 8,
-    lines: [
-      "M128 384 193 319 224 273 248 290 293 253 309 211 380 152 419 144 442 122 452 126 505 196 544 242",
-      "M474 159 512 119 522 122 578 181 627 206 669 232",
-      "M339 184 368 211 392 182 412 208 433 178 458 192 472 157",
-      "M495 143 513 159 527 144 548 155",
-      "M358 387 436 303 491 211 527 227 575 265 618 245 693 225 730 239 828 318 862 344",
-      "M96 393 170 375 249 371 330 378 419 405 490 422 529 422",
-      "M425 407 521 393 612 389 786 415 864 439",
-      "M576 388 576 355 618 323 659 353 658 394",
-      "M566 358 617 319 669 357",
-      "M608 389 607 366 625 366 626 390",
-      "M267 372 268 307 252 331 261 331 245 352 289 351 275 330 281 330 268 307",
-      "M307 376 308 331 297 347 302 347 292 362 322 361 314 347 317 347 308 331",
-      "M658 117 Q678 113 691 128 Q701 108 724 109",
-      "M748 82 Q762 78 772 89 Q780 75 796 74",
-    ],
-  },
-  {
-    name: "earbud",
-    cues: ["关于一枚蓝牙耳机的申请", "an entry about a Bluetooth earbud"],
-    viewBox: "-90 -110 220 210",
-    weight: 3.5,
-    lines: [
-      "M35 -43 A55 44 0 1 1 -57 -63",
-      "M-57 -63 C-45 -82 25 -101 52 -49",
-      "M52 -49 C59 6 25 43 9 78 L-16 70 3 9",
-      "M-28 -42 a20 17 0 1 1 -40 0 a20 17 0 1 1 40 0",
-      "M-13 61 11 68",
-      "M82 -43 a9 6 0 1 1 -18 0 a9 6 0 1 1 18 0 l2 -38 q4 9 16 9",
-      "M111 -20 a6 4 0 1 1 -12 0 a6 4 0 1 1 12 0 l2 -24 q4 6 10 6",
-    ],
-  },
-  {
-    name: "chair",
-    cues: ["然后等待人们来信", "and waited for letters."],
-    viewBox: "-104 -104 212 220",
-    weight: 3.7,
-    lines: [
-      "M-54 -84 -47 21 53 19 54 86",
-      "M-47 21 -52 86",
-      "M-51 -51 16 -62 21 16",
-      "M-89 92 Q-48 86 11 89 T94 86",
-      "M-61 98 7 95",
-    ],
-  },
-  {
-    name: "window",
-    cues: ["新年快乐。", "Happy New Year."],
-    viewBox: "-113 -106 226 212",
-    weight: 3.2,
-    lines: [
-      "M-85 -80 H85 V80 H-85 Z",
-      "M-78 -73 H78 V73 H-78 Z",
-      "M0 -73 V73",
-      "M-78 -9 H78",
-      "M-98 84 H98",
-      "M47 -26 A18 18 0 1 1 38 -60 C36 -45 35 -38 47 -26",
-      "M-56 -58 v17 M-65 -49 h18",
-      "M-30 -36 v11 M-35 -31 h10",
-      "M-72 45 -43 15 -10 45",
-      "M-67 41 V73 H-16 V40",
-      "M-39 47 h13 v14 h-13 Z",
-    ],
-  },
-];
+// 按笔画长度分配时间，画完后只让几处小景动一下。
+function draw(svg, scene) {
+  const animations = [];
+  const lines = svg.querySelector(".pencil-lines");
+  const strokes = Array.from(lines.children);
+  const lengths = strokes.map(path => path.getTotalLength());
+  const total = lengths.reduce((sum, length) => sum + length, 0);
+  let delay = 0;
+  function play(target, frames, duration, offset = 0) {
+    animations.push(target.animate(frames, { delay: delay + offset, duration, fill: "backwards" }));
+  }
+  strokes.forEach((path, index) => {
+    const duration = 1270 * lengths[index] / total + 55;
+    play(path, { strokeDashoffset: [1, 0] }, duration);
+    delay += duration + 36;
+  });
 
-function MarginSketch({ sketch }) {
+  if (scene === "bell") {
+    play(lines, { transform: [0, -13, 10, -6, 3, 0].map(a => `rotate(${a}deg)`) }, 1150);
+  } else if (scene === "ant") {
+    play(lines, { transform: [0, 4, 6, 6, 11, 15].map((x, i) =>
+      `translate(${x}px, ${i === 1 || i === 4 ? -3 : 0}px)`) }, 850);
+  } else if (scene === "dinner") {
+    strokes.slice(-2).forEach((path, i) => play(path, {
+      transform: ["translateY(0)", "translate(4px,-8px)", "translateY(-14px)", "translateY(0)"],
+      opacity: [1, .62, 0, 1],
+    }, 1750, i * 290));
+  } else if (scene === "tree") {
+    play(svg.querySelector(".new-bud"), {
+      transform: ["scale(0)", "scale(1.12)", "scale(1)"],
+    }, 850);
+  } else if (scene === "window") {
+    play(svg.querySelector("rect"), { opacity: [0, 1] }, 850);
+  }
+  return animations;
+}
+
+function MarginSketch({ sketch, left }) {
   const ref = useRef(null);
   const filter = useId();
+  const { color } = useLeaf();
+  const { name, weight = 3.7, viewBox = "-110 -100 220 200" } = sketch;
   useEffect(() => {
     const svg = ref.current;
     if (!window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const animations = [];
+    let animations = [];
     svg.style.visibility = "hidden";
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       observer.disconnect();
       svg.style.visibility = "";
-      const strokes = Array.from(svg.querySelectorAll("path"));
-      const lengths = strokes.map(path => path.getTotalLength());
-      const total = lengths.reduce((sum, length) => sum + length, 0);
-      let delay = 0;
-      strokes.forEach((path, index) => {
-        const duration = 1550 * lengths[index] / total + 55;
-        animations.push(path.animate({ strokeDashoffset: [1, 0] }, { duration, delay, fill: "backwards" }));
-        delay += duration + 36;
-      });
-      const light = svg.querySelector("rect");
-      if (light) animations.push(light.animate({ opacity: [0, 1] }, { duration: 850, delay, fill: "backwards" }));
+      animations = draw(svg, name);
     }, { rootMargin: "0px 0px -8% 0px" });
     observer.observe(svg);
     return () => {
@@ -103,26 +61,35 @@ function MarginSketch({ sketch }) {
       observer.disconnect();
       animations.forEach(animation => animation.cancel());
     };
-  }, []);
+  }, [name]);
 
-  return <svg ref={ref} aria-hidden="true" className={"margin-sketch " + sketch.name} viewBox={sketch.viewBox}>
+  return <svg ref={ref} aria-hidden="true" className={"margin-sketch " + name}
+    data-side={left ? "left" : "right"} viewBox={viewBox}>
     <defs>
       <filter id={filter}>
         <feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="3" result="grain" />
-        <feDisplacementMap in="SourceGraphic" in2="grain" scale={sketch.weight * 1.15}
+        <feDisplacementMap in="SourceGraphic" in2="grain" scale={weight * 1.15}
           xChannelSelector="R" yChannelSelector="G" />
       </filter>
     </defs>
-    {sketch.name === "window" && <rect x="-78" y="-73" width="156" height="146" fill="#ffdf93" />}
-    <g fill="none" stroke="#454039" strokeWidth={sketch.weight} strokeLinecap="round" strokeLinejoin="round"
-      filter={`url(#${filter})`}>
+    {name === "window" && <rect x="-78" y="-73" width="156" height="146" fill="#ffdf93" />}
+    <g className="pencil-lines" fill="none" stroke="#454039" strokeWidth={weight}
+      strokeLinecap="round" strokeLinejoin="round" filter={`url(#${filter})`}>
       {sketch.lines.map(d => <path key={d} d={d} pathLength="1" strokeDasharray="1 1" />)}
     </g>
+    {name === "tree" && <g transform="translate(46 -27) scale(.47) translate(-126 -173)">
+      <path className="new-bud" d={LEAF_PATH} fill={color} />
+    </g>}
   </svg>;
 }
 
 export function IllustratedParagraph({ children }) {
-  const sketch = typeof children === "string" && sketches.find(s => s.cues.some(cue => children.includes(cue)));
-  if (!sketch) return <p>{children}</p>;
-  return <p className="sketched-line">{children}<MarginSketch sketch={sketch} /></p>;
+  const index = typeof children === "string"
+    ? sketches.findIndex(s => s.cues.some(cue => children.includes(cue))) : -1;
+  if (index < 0) return <p>{children}</p>;
+  const sketch = sketches[index];
+  return <p className="sketched-line" id={"sketch-" + sketch.name}>
+    {children}
+    <MarginSketch key={sketch.name} sketch={sketch} left={index % 2 === 1} />
+  </p>;
 }

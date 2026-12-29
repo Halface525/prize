@@ -2,29 +2,38 @@
 .sketched-line { position: relative; }
 .margin-sketch {
   display: block;
-  width: 103px;
-  margin: 24px auto 30px;
+  width: 86px;
+  margin: 17px auto 23px;
   pointer-events: none;
 }
-.margin-sketch.mountains { width: min(210px, 80%); }
+.margin-sketch.mountains { width: min(190px, 80%); }
+.margin-sketch:is(.letters,.ticket,.ant,.city,.afternoon) { width: 116px; }
+.margin-sketch:is(.penny,.bell,.three) { width: 74px; }
+.margin-sketch.bell .pencil-lines { transform-origin: 50% 15%; }
+.margin-sketch.ant, .margin-sketch.dinner { overflow: visible; }
+.margin-sketch .new-bud { transform-box: fill-box; transform-origin: left bottom; }
+.margin-sketch:is(.guitar,.receipt,.blank) { transform: rotate(5deg); }
+.margin-sketch:is(.ticket,.map,.calendar) { transform: rotate(-6deg); }
 .margin-sketch.earbud { transform: rotate(-10deg); }
-.margin-sketch.chair { transform: rotate(-3deg); width: 97px; }
-.margin-sketch.window { transform: rotate(2deg); width: 116px; }
+.margin-sketch.chair { transform: rotate(-3deg); }
+.margin-sketch.window { transform: rotate(2deg); width: 99px; }
 
 @media (min-width: 1110px) {
   .margin-sketch {
     position: absolute;
     margin: 0;
     top: 0;
-    left: calc(100% + clamp(30px, 4.5vw, 70px));
-    width: 120px;
+    --offset: calc(100% + clamp(24px, 3vw, 50px));
+    left: var(--offset);
+    width: 114px;
   }
-  .margin-sketch.mountains, .margin-sketch.chair {
+  .margin-sketch[data-side="left"] {
     left: auto;
-    right: calc(100% + clamp(24px, 3vw, 50px));
+    right: var(--offset);
   }
   .margin-sketch.mountains { width: clamp(135px, 50vw - 420px, 210px); }
-  .margin-sketch.chair { width: 120px; right: calc(100% + 54px); }
+  .margin-sketch:is(.letters,.ticket,.ant,.city,.afternoon) { width: clamp(130px, 50vw - 425px, 156px); }
+  .margin-sketch:is(.penny,.bell,.three) { width: 96px; }
   .margin-sketch.earbud { top: -15px; }
   .margin-sketch.window { width: 125px; }
 }
