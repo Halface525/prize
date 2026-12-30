@@ -1,0 +1,3 @@
+# 构建中间产物：PDF 的正式副本在 public/content/bulletin/；PNG 图由 scripts/make_figures.py 重生成，站点用的是 public/content/bulletin/ 下的副本
+*/src/*/*.pdf
+*/figures/*/*.png
