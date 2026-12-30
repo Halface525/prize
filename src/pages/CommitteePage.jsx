@@ -90,6 +90,11 @@ export function CommitteePage() {
                     <dd className="text-[var(--ink)]">{pick(m, "since", lang)}</dd>
                   </div>
                 </dl>
+                {m.homepage && (
+                  <a className="text-link inline-flex min-h-11 items-center gap-1" href={m.homepage} target="_blank" rel="noopener noreferrer">
+                    {lang === "zh" ? "个人主页" : "Personal website"} <LeafArrow />
+                  </a>
+                )}
                 {m.introduction && <Introduction member={m} />}
               </div>
             </div>

@@ -17,6 +17,7 @@ export const committee = [
     // 中文一格统一用「半面」，英文一格统一用「Halface」
     name: "半面",
     nameEn: "Halface",
+    homepage: "https://halface.org/",
     role: "设立人 · 委员",
     roleEn: "Founder · Member",
     term: "长期",
