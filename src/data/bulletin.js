@@ -32,7 +32,13 @@ export const bulletins = [
     cover: "media/new-year-2027/cover.webp",
     landscape: "media/new-year-2027/landscape.webp",
     film: "media/new-year-2027/film-720p.mp4",
-    credits: "media/new-year-2027/credits.txt",
+    footage: [
+      ["Amit Haware", "The Himalayan - Mt.Everest Base Camp trek HD Time Lapse"],
+      ["jendall", "Timelapse of Swiss mountains"],
+      ["Ajith Samuel", "Time-lapse of a flower blooming"],
+      ["MGA Photography (Mike Abbott)", "Overhead view of waves on the shore"],
+      ["Asanagi", "Shibuya crossing time-lapse 2019-01-05", "CC0"],
+    ],
     duration: "27:12",
     chapters: [
       [0, "序言", "Prologue"],

@@ -46,7 +46,7 @@ export function AddressFilm({ item }) {
         <Link to="#text" className="text-link">{zh ? "阅读献词" : "Read"} <LeafArrow>↓</LeafArrow></Link>
       </div>
       <details>
-        <summary>{zh ? "影片章节" : "Film chapters"}</summary>
+        <summary>{zh ? "影片章节与制作信息" : "Chapters and credits"}</summary>
         <div className="chapter-list">
           {item.chapters.map(([s, title, titleEn], i) => (
             <button type="button" key={s} aria-current={i === current ? "true" : undefined}
@@ -54,6 +54,20 @@ export function AddressFilm({ item }) {
               <span>{timestamp(s)}</span>{zh ? title : titleEn}
             </button>
           ))}
+        </div>
+        <div className="border-t border-[var(--line)] py-4 font-sans text-sm leading-relaxed text-[var(--muted)]">
+          <p>{zh ? "合成旁白 MiniMax · 配乐与拟音 Sound" : "AI narration by MiniMax · Score and effects by Sound"}</p>
+          <p className="my-2">{zh ? "实景片段经剪辑、变速、调色、裁切或与手绘动画合成，未使用原声。" : "Footage was trimmed, retimed, color graded, cropped or combined with pencil animation. No source audio was used."}</p>
+          <ul>
+            {item.footage.map(([author, title, license]) => (
+              <li key={title}>{author} · <a className="text-link" target="_blank" rel="noreferrer"
+                href={"https://commons.wikimedia.org/wiki/File:" + title.replaceAll(" ", "_") + ".webm"}>{title}</a>
+                {" · "}{license === "CC0"
+                  ? <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>
+                  : <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>}
+              </li>
+            ))}
+          </ul>
         </div>
       </details>
     </section>

@@ -78,12 +78,6 @@ export function BulletinItemPage() {
 
         {data && <MarkdownBody components={newYear ? ADDRESS_COMPONENTS : undefined}>{data.content}</MarkdownBody>}
         {newYear && data && <PencilPaper />}
-        {item.credits && <footer className="film-info">
-          <span>{lang === "zh" ? "合成旁白 MiniMax · 配乐与拟音 Sound" : "AI narration by MiniMax · Score and effects by Sound"}</span>
-          <a className="text-link" href={import.meta.env.BASE_URL + item.credits} target="_blank" rel="noreferrer">
-            {lang === "zh" ? "实景素材署名" : "Footage credits"} <LeafArrow>↗</LeafArrow>
-          </a>
-        </footer>}
       </div>
     </div>
   );
