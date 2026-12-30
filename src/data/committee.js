@@ -29,6 +29,7 @@ export const committee = [
     id: "anonymous",
     name: "匿名者",
     nameEn: "Anonymous",
+    homepage: "https://github.com/nimingzhe-ding",
     role: "委员",
     roleEn: "Member",
     term: "长期",
